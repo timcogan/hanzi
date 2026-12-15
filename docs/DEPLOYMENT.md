@@ -1,47 +1,54 @@
-# Static deployment
+# Deploying Hanzi to Cloudflare
 
-The intended origin is `https://hanzi.cogan.dev/`. The application uses root-relative paths. A default repository subdirectory such as `owner.github.io/hanzi/` would need a base-path change throughout the build, route handling, worker and audio paths.
+The intended production origin is `https://hanzi.cogan.dev/`. It needs the root of a dedicated HTTPS origin. [Workers Static Assets](https://developers.cloudflare.com/workers/static-assets/) serves the contents of `dist/`. The [Wrangler configuration](../wrangler.json) names the Worker `hanzi`. It has no application code on the server, bindings or database.
 
-## Before the first push
+GitHub Actions builds and tests the site. Cloudflare hosts it. Keep GitHub Pages and Cloudflare's separate Git integration disabled for this repository so there is only one release path.
 
-Check the [email address Git will publish](https://docs.github.com/en/account-and-profile/how-tos/email-preferences/setting-your-commit-email-address) with `git var GIT_AUTHOR_IDENT` and `git var GIT_COMMITTER_IDENT`. Use your GitHub-provided private address if you prefer. Check `git remote -v` locally and keep credentials out of remote URLs.
+## Verify a release locally
 
-Review `git status --short` and `git diff --cached --check`. Include the source, media, tests, manifests, licenses and workflow. Exclude learner exports, local credentials, browser traces, dependencies and build output. To check the exact files ready to commit, run the following from the project root in a POSIX shell with Node 24 and the Playwright browsers installed.
+Use Node.js 24. From the repository root, run
 
 ```sh
-(
-  set -e
-  release_dir=$(mktemp -d)
-  echo "$release_dir"
-  git checkout-index --all --prefix="$release_dir/"
-  cd "$release_dir"
-  npm ci --ignore-scripts --no-audit
-  npm audit --audit-level=high
-  npm audit signatures
-  npm test
-  npm run build
-  npm run test:e2e
-)
+npm ci --ignore-scripts --no-audit
+npm audit --audit-level=high
+npm audit signatures
+npm test
+npm run build
+npm run check:cloudflare
+./node_modules/.bin/playwright install --with-deps chromium webkit
+npm run test:e2e
 ```
 
-The temporary directory contains only the staged snapshot at extraction time. Remove that directory after testing. Follow the [test guide](TESTING.md) for browser prerequisites and manual release checks.
+The Wrangler check performs a dry run. The [browser tests](TESTING.md) start a local Cloudflare emulator on port 4173. To explore the built site separately, run `npm run preview:cloudflare` and open the local URL it prints. These checks require no Cloudflare credentials. The test suite uses temporary browser profiles, so your progress stays separate.
 
-## GitHub Pages
+Before pushing, review the staged changes and the author and committer of the commits you plan to publish. Use your [GitHub noreply address](https://docs.github.com/en/account-and-profile/how-tos/email-preferences/setting-your-commit-email-address) for private email. Keep `.env`, `.dev.vars`, `.wrangler/`, browser traces, progress exports and credentials outside Git. Never put them in `public/` or `dist/`.
 
-1. Put this project at the root of the desired GitHub repository. The [workflow](../.github/workflows/pages.yml) checks pull requests and main-branch pushes. It publishes only a successful main build, including manual workflow runs on main. Coordinate the initial push with repository owners.
-2. Under **Settings → Pages → Build and deployment**, select **GitHub Actions**. Allow the `github-pages` environment to deploy from main. The workflow builds on Node 24, checks the data, runs unit and browser tests and uploads only `dist/`. Only the deployment job receives Pages write and OIDC permissions. See [GitHub's Pages workflow instructions](https://docs.github.com/en/pages/getting-started-with-github-pages/using-custom-workflows-with-github-pages).
-3. Verify control of the domain with GitHub and set **Custom domain** to `hanzi.cogan.dev` in Pages settings. The repository also includes [public/CNAME](../public/CNAME). Actions deployments require the Pages setting. The file alone cannot configure GitHub or DNS.
-4. Following [GitHub's custom subdomain guide](https://docs.github.com/en/pages/configuring-a-custom-domain-for-your-github-pages-site/managing-a-custom-domain-for-your-github-pages-site), configure one CNAME at `hanzi` in the `cogan.dev` zone pointing to the repository owner's default Pages hostname, such as `OWNER.github.io`. Use the actual account or organization, with no scheme or repository path. Check for conflicts with existing records before making changes.
-5. Check `dig +short CNAME hanzi.cogan.dev`. After DNS verification and certificate provisioning, enable **Enforce HTTPS**. Test the root, a direct lesson URL, a sound, the offline cache and the notices under **About**. Microphone recording and the service worker require a secure context outside localhost.
+## One-time setup
 
-The deployed provenance manifest records educational review status and is linked from **About Hanzi**. No cron, daily commit, API key or running server is required. Repository creation, remote publication, DNS and certificate activation are separate hosting steps.
+1. In the Cloudflare account that owns `cogan.dev`, create a dedicated Worker named `hanzi` under **Workers & Pages**. Check for an existing Worker with that name before deploying. If one exists, confirm it belongs to this project. Keep the production domain disconnected until the verified version is ready. An administrator can also create the Worker from the verified local build with `./node_modules/.bin/wrangler login` followed by `./node_modules/.bin/wrangler deploy --config wrangler.json`. That second command uploads a real deployment.
+2. Create a [Cloudflare API token](https://developers.cloudflare.com/workers/authorization/workers/) with the **Editor** role scoped to the existing Worker `hanzi`. The administrator manages the domain separately. The automation needs no permission to edit DNS or routes. Keep the token out of the repository and chat.
+3. In GitHub **Settings → Environments**, create `cloudflare-production`. Restrict deployment branches to the branch `main`. Add the token as an **environment secret** named `CLOUDFLARE_API_TOKEN`. Protect the main branch and review changes to the workflow and lockfile.
+4. When ready to enable deployments, open **Settings → Secrets and variables → Actions → Variables** in GitHub. Add the Cloudflare account ID as the **repository variable** `CLOUDFLARE_ACCOUNT_ID`. The job condition reads this variable before entering the environment. If the variable is absent, publication is skipped and verification still runs.
+5. Push to `main`, or run **Actions → Test and publish Hanzi → Run workflow** on `main`. Wait for both jobs to pass. The automated deployment leaves the custom domain under your control. The [workers.dev](https://developers.cloudflare.com/workers/configuration/routing/workers-dev/) address and preview URLs are disabled.
+6. For `hanzi.cogan.dev`, disable automatic Web Analytics beacon injection, Rocket Loader and other rules that rewrite HTML, scripts or styles. Review any inherited zone settings. Injected code can violate the content security policy or change the bytes needed by the offline cache. Allow ordinary HTTPS access to the static files without an interstitial challenge.
+7. In Cloudflare, open **Workers & Pages → hanzi → Settings → Domains & Routes → Add → Custom Domain**. Enter `hanzi.cogan.dev`. Verify any conflicting DNS record before replacing it. [Cloudflare creates the DNS record and certificate](https://developers.cloudflare.com/workers/configuration/routing/custom-domains/). Leave the domain in the dashboard. Wrangler intentionally omits routes so subsequent releases only update the Worker.
 
-## Other static hosts
+## Release behavior
 
-Run `npm ci --ignore-scripts`, `npm test` and `npm run build`. Serve the contents of `dist/` from a dedicated HTTPS origin with directory indexes and correct MIME types for JS, JSON, WOFF2, MP3 and WebP. Routes have their own index files. Keep the root index, worker, non-hashed audio, manifests and artwork revalidatable. Long-lived immutable caching is appropriate for Vite's hashed files. A rollback can redeploy the prior known-good artifact. Close existing tabs before retesting a worker update. Export local progress before any operation that clears site storage.
+The [workflow](../.github/workflows/deploy.yml) runs validation, dependency audits, tests, compilation and a Wrangler dry run on pull requests, pushes to main and manual runs. On main it uploads the verified static directory as the `hanzi-site` artifact for three days. The publication job downloads the same artifact on a fresh runner. Only its final Wrangler step receives the token. GitHub repository permissions are read-only. No production credentials are used to build or test pull requests.
 
-## Release security checks
+[Static headers](https://developers.cloudflare.com/workers/static-assets/headers/) come from `dist/_headers`. The server serves a route like `/review` from `review/index.html` and returns 404 for missing assets. The offline installer requests `/` directly because `/index.html` can redirect. Audio, the lesson graph and fonts are bundled on the same origin.
 
-Compare the response headers on the actual host with `dist/_headers`. Use `curl -fsSI https://hanzi.cogan.dev/` and repeat for `/learn/` and `/sw.js`. The preview sends these headers directly. A static host must support that file format or apply the rules through its own configuration. Do not assume GitHub Pages applies the file. Where a header is missing, use a host or edge service with explicit header control if you need that protection. See the [browser fallback and limits](../SECURITY.md).
+## Check the live site
 
-Disable script injection and automatic rewriting of the HTML, JavaScript and stylesheets. Verify that the browser accepts the integrity hashes and installs the worker from a fresh profile. Restrict writes to the deployment branch and protect the Pages environment. Review action and dependency updates before merging.
+After Cloudflare issues the certificate, compare the response headers to `dist/_headers`. Use GET requests to check that each canonical URL returns 200 directly.
+
+```sh
+for path in / /review '/learn?id=%E6%9C%A8' /sw.js /audio/mu4.mp3; do
+  curl -fsS -D - -o /dev/null "https://hanzi.cogan.dev$path"
+done
+```
+
+In a fresh browser profile, open a direct lesson link and play a recording. Confirm that all automatic requests go to Hanzi, that the service worker takes control, and that reloading Review and playing a recording still work offline. Check the notices under **About Hanzi**. See [security and privacy](../SECURITY.md) for storage and hosting limitations.
+
+To pause further releases, remove the repository variable and check for in-flight jobs. To recover from a bad release, roll back to the last known good version in the Worker's **Deployments** tab, then fix or revert the change on main. Close old tabs and reload to let the service worker switch versions. Clearing browser storage also removes learning progress.

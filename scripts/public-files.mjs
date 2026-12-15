@@ -24,7 +24,6 @@ export function checkPublicFiles(root = 'public') {
   }
 
   const manifest = (path) => JSON.parse(read(path).toString('utf8'))
-  read('CNAME')
   read('fonts/NOTO-LICENSE.txt')
   read('fonts/MA-SHAN-ZHENG-LICENSE.txt')
   for (const item of manifest('assets.json').assets) {

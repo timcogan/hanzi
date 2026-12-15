@@ -50,6 +50,12 @@ Hanzi prepares the prompt locally, even offline. The news prompt asks the assist
 
 The static build includes fonts, lessons, illustrations and audio. No application backend, analytics SDK, advertisement, cloud account, microphone upload or remote synthesis is used. The host still receives ordinary requests for public site files. Browser storage can be cleared or evicted. Keep a personal export.
 
+## Hosting
+
+[GitHub Actions](.github/workflows/deploy.yml) checks the app on pull requests and pushes to main. The [deployment guide](docs/DEPLOYMENT.md) covers the one-time Cloudflare setup for `hanzi.cogan.dev`. Until the deployment variable is set, the workflow runs verification only. Production serves the tested `dist/` directory as static files.
+
+After building, use `npm run preview:cloudflare` to test locally or `npm run check:cloudflare` to check the deployment bundle without uploading it. Neither command needs a Cloudflare account.
+
 ## Project guides
 
 | Guide | Contents |
@@ -61,7 +67,7 @@ The static build includes fonts, lessons, illustrations and audio. No applicatio
 | [Character goal](docs/COMMON.md) | Official list, dictionary coverage, limitations and reproduction |
 | [Audio](docs/AUDIO.md) | Recording attribution, synthesis, pitch detection and limitations |
 | [Provenance](docs/PROVENANCE.md) and [licenses](ATTRIBUTION.md) | Sources, usage rights, review status and notices |
-| [Testing](docs/TESTING.md) and [deployment](docs/DEPLOYMENT.md) | Automated checks, manual verification and GitHub Pages for hanzi.cogan.dev |
+| [Testing](docs/TESTING.md) and [deployment](docs/DEPLOYMENT.md) | Automated checks, manual verification and Cloudflare Workers Static Assets for hanzi.cogan.dev |
 | [Contributing](CONTRIBUTING.md) and [roadmap](ROADMAP.md) | Contributions and outstanding work |
 
 Application code is [MIT licensed](LICENSE). Educational materials use [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) with separate notices for upstream data, audio, fonts and libraries. See [attribution](ATTRIBUTION.md) before redistributing.

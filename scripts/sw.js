@@ -68,7 +68,7 @@ self.addEventListener('fetch', (event) => {
   event.respondWith(
     (async () => {
       const cache = await caches.open(version)
-      const hit = await cache.match(page ? '/index.html' : request.url)
+      const hit = await cache.match(page ? '/' : request.url)
       if (!hit) return fetch(request)
       const range = request.headers.get('Range')
       return range && url.pathname.endsWith('.mp3') ? partial(hit, range) : hit

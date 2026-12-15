@@ -50,11 +50,12 @@ const files = readdirSync('dist', { recursive: true, withFileTypes: true })
   .map((file) => (file.parentPath + '/' + file.name).replaceAll('\\', '/').slice(4))
   .filter(
     (path) =>
-      !['/_headers', '/CNAME', '/sw.js'].includes(path) &&
+      !['/_headers', '/sw.js'].includes(path) &&
       (path === '/index.html' || !path.endsWith('/index.html')),
   )
   .sort()
-const assets = files.map((path) => [path, integrity(path)])
+// Cloudflare redirects /index.html to /. Fetch the canonical URL and verify the built file.
+const assets = files.map((path) => [path === '/index.html' ? '/' : path, integrity(path)])
 const template = read('scripts/sw.js')
 const manifest = JSON.stringify(assets)
 const routes = JSON.stringify(['/', ...pages.map((page) => '/' + page)])

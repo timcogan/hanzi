@@ -2,6 +2,27 @@ import { test, expect } from '@playwright/test'
 import { createHash } from 'node:crypto'
 import { readFileSync } from 'node:fs'
 
+test('Cloudflare serves the exact app shell and installs the offline cache from a deep link', async ({
+  page,
+  request,
+}) => {
+  const html = readFileSync('dist/index.html')
+  for (const path of ['/', '/review', '/learn?id=木']) {
+    const response = await request.get(path, { maxRedirects: 0 })
+    expect(response.status(), path).toBe(200)
+    expect((await response.body()).equals(html), path).toBe(true)
+    expect(response.headers()['content-security-policy']).toContain("frame-ancestors 'none'")
+  }
+  for (const path of ['/_headers', '/wrangler.json', '/CNAME', '/audio/missing.mp3']) {
+    expect((await request.get(path)).status(), path).toBe(404)
+  }
+  await page.goto('/review')
+  await page.waitForFunction(() => !!navigator.serviceWorker?.controller)
+  await expect(page.getByRole('main')).toBeVisible()
+  const cached = await page.evaluate(async () => (await caches.match('/'))?.text())
+  expect(cached).toBe(html.toString('utf8'))
+})
+
 test('production limits permissions, loads pinned first-party assets and keeps searches local', async ({
   page,
   context,
