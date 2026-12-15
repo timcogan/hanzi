@@ -4,11 +4,9 @@ import test from 'node:test'
 import { disclosures } from '../scripts/disclosures.mjs'
 
 test('the course attribution links to About on the published domain', () => {
-  const host = readFileSync('public/CNAME', 'utf8').trim()
   const { sources } = JSON.parse(disclosures['provenance.json']())
   const course = sources.find((source) => source.id === 'mandarin')
-  assert.equal(new URL(course.url).origin, 'https://' + host)
-  assert.equal(course.url, 'https://' + host + '/about')
+  assert.equal(course.url, 'https://hanzi.cogan.dev/about')
 })
 
 test('the public notices include client libraries, generated helpers and font licenses', () => {

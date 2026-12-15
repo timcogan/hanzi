@@ -9,11 +9,12 @@ npm audit signatures
 npm run validate
 npm test
 npm run build
+npm run check:cloudflare
 ./node_modules/.bin/playwright install --with-deps chromium webkit
 npm run test:e2e
 ```
 
-Installation and the npm audits contact package registries. The audit checks advisories and the separate signatures command verifies package signatures. The build runs the curriculum validator and TypeScript before Vite and static packaging. Playwright serves that build on loopback port 4173. Stop any preview already using the same port. On a machine with the necessary OS libraries, `./node_modules/.bin/playwright install chromium webkit` suffices. The tests use local fixtures.
+Installation and the npm audits contact package registries. The audit checks advisories and the separate signatures command verifies package signatures. The build runs the curriculum validator and TypeScript before Vite and static packaging. The Cloudflare check runs Wrangler in dry-run mode without publishing. Playwright starts the local Wrangler emulator on loopback port 4173 with the production routing and header configuration. Stop any preview already using the same port. On a machine with the necessary OS libraries, `./node_modules/.bin/playwright install chromium webkit` suffices. The tests use local fixtures.
 
 | Check | Coverage |
 | --- | --- |
@@ -30,11 +31,11 @@ Installation and the npm audits contact package registries. The audit checks adv
 | [App browser tests](../tests/app.spec.ts) | End-to-end session and due review, script and language switching, dark mode, unrestricted study, download and import, offline route and audio ranges, viewport width and axe checks |
 | [Completion tests](../src/engine/complete.test.ts) and [review list browser tests](../tests/review-list.spec.ts) | Select and remove characters, undo removal, follow related character links, verify the static component list, mark a lesson Done without awarding a grade, resume after a reload and finish the last character |
 | [Audio browser tests](../tests/audio.spec.ts) | Denied, late and unsupported microphone access, failed media loads, actual MediaRecorder and Web Audio analysis of an injected oscillator stream where supported, local replay and cleanup |
-| [Privacy tests](../tests/privacy.spec.ts) | Production headers and meta policy, integrity attributes, traffic during a sample session, frame fallback, oversized imports and deletion of recovery copies |
+| [Privacy tests](../tests/privacy.spec.ts) | Exact HTML on deep links, offline installation in the Cloudflare emulator, missing asset responses, production headers and meta policy, integrity attributes, traffic during a sample session, frame fallback, oversized imports and deletion of recovery copies |
 | [Public file tests](../tests/public-files.test.mjs) | Rejection of unexpected files, symbolic links and changed audio bytes before packaging |
 | [Disclosures](../tests/disclosures.test.mjs) | Distribution of local license notices |
 
-The browser projects use Chromium desktop and WebKit with an iPhone 13 profile. The offline test shuts down a separate origin after its service worker takes control. Axe scans the Chromium pages for WCAG 2.0 and 2.1 A/AA rules. Automated tests cannot establish full accessibility, subjective pronunciation accuracy or physical device compatibility. Failed cases retain traces under `test-results/`. Run `npx playwright show-trace path/to/trace.zip` locally.
+The browser projects use Chromium desktop and WebKit with an iPhone 13 profile. The offline test also starts a separate Vite origin that redirects `/index.html` to `/` and shuts down that origin after its service worker takes control. Axe scans the Chromium pages for WCAG 2.0 and 2.1 A/AA rules. Automated tests cannot establish full accessibility, subjective pronunciation accuracy or physical device compatibility. Failed cases retain traces under `test-results/`. Run `npx playwright show-trace path/to/trace.zip` locally.
 
 ## Manual release checks
 

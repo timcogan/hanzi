@@ -273,13 +273,33 @@ test('export, destructive reset, invalid import, valid import and restore', asyn
 test('offline reload, deep links, MP3 byte ranges and labeled local speech', async ({ page }) => {
   // WebKit's network emulation can block the worker itself. Shut down the
   // origin for real, including keep-alive sockets, after worker installation.
-  const server = await preview({ preview: { port: 0, host: '127.0.0.1' } })
+  const server = await preview({
+    preview: { port: 0, host: '127.0.0.1' },
+    plugins: [
+      {
+        name: 'cloudflare-index-redirect',
+        configurePreviewServer(server) {
+          // A redirected request would fail the worker's strict installation policy.
+          server.middlewares.use((req, res, next) => {
+            if (req.url !== '/index.html') return next()
+            res.writeHead(307, { Location: '/' })
+            res.end()
+          })
+        },
+      },
+    ],
+  })
   const address = server.httpServer.address()
   if (!address || typeof address === 'string') throw new Error('No preview server')
   const root = 'http://127.0.0.1:' + address.port
   try {
     await page.goto(root + '/')
     await page.waitForFunction(() => !!navigator.serviceWorker?.controller)
+    const cached = await page.evaluate(async () => [
+      (await caches.match('/'))?.status,
+      !!(await caches.match('/index.html')),
+    ])
+    expect(cached).toEqual([200, false])
   } finally {
     if ('closeAllConnections' in server.httpServer) server.httpServer.closeAllConnections()
     await server.close()

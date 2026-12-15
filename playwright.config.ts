@@ -10,8 +10,10 @@ export default defineConfig({
   ],
   workers: 2,
   webServer: {
-    // Serve the finished build independently of any local preview on another port.
-    command: 'npm run preview -- --host 127.0.0.1 --port 4173 --strictPort --bypass-lock',
+    // Exercise the production routes and _headers with a local Cloudflare runtime.
+    command:
+      'npm run preview:cloudflare -- --port 4173 --inspector-port 0 --no-show-interactive-dev-session',
+    env: { WRANGLER_SEND_METRICS: 'false' },
     url: 'http://127.0.0.1:4173',
   },
 })
