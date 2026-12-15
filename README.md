@@ -52,7 +52,7 @@ The static build includes fonts, lessons, illustrations and audio. No applicatio
 
 ## Hosting
 
-[GitHub Actions](.github/workflows/deploy.yml) checks the app on pull requests and pushes to main. The [deployment guide](docs/DEPLOYMENT.md) covers the one-time Cloudflare setup for `hanzi.cogan.dev`. Until the deployment variable is set, the workflow runs verification only. Production serves the tested `dist/` directory as static files.
+[GitHub Actions](.github/workflows/deploy.yml) checks the app on pull requests and pushes to `main`. The [deployment guide](docs/DEPLOYMENT.md) explains how to publish `dist/` at `hanzi.cogan.dev` with Cloudflare Workers Builds or the optional GitHub Actions deployment job. Enable only one publisher.
 
 After building, use `npm run preview:cloudflare` to test locally or `npm run check:cloudflare` to check the deployment bundle without uploading it. Neither command needs a Cloudflare account.
 
