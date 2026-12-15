@@ -1,0 +1,9 @@
+# The course keeps compact, hand-edited lesson and vocabulary rows.
+src/data/characters.ts
+src/data/examples.ts
+src/data/lexicon.ts
+
+# Keep dictionary extracts byte-for-byte reproducible.
+src/data/common-data.json
+src/data/common-ids.json
+src/data/word-context.json

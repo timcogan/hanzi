@@ -1,0 +1,334 @@
+{
+  "voice": "Piper zh_CN-chaowen-medium",
+  "modelCard": "https://huggingface.co/rhasspy/piper-voices/blob/8906ee338f2b6ae9049217f711d93875525f4eb6/zh/zh_CN/chaowen/medium/MODEL_CARD",
+  "url": "https://huggingface.co/rhasspy/piper-voices/tree/8906ee338f2b6ae9049217f711d93875525f4eb6/zh/zh_CN/chaowen/medium",
+  "hashes": {
+    "chaowen.onnx": "83a5268616ad0aa2d3e2b67158824b5e23b24e0973473ce28859c059457b824e",
+    "config.json": "48477042ba5f07dc1f10ac535a25f21bb6a0f9c40581d2f6d0ce5f51a1d347a6"
+  },
+  "training": [
+    {
+      "credit": "Nabu Casa Voice Datasets, zh_CN/chaowen",
+      "url": "https://github.com/OHF-Voice/voice-datasets",
+      "license": "https://creativecommons.org/publicdomain/zero/1.0/"
+    },
+    {
+      "credit": "Base model hifi_tts_92, reader Cori Samuel. Hi-Fi Multi-Speaker English TTS Dataset, NVIDIA Corporation, E. Bakhturina, V. Lavrukhin, B. Ginsburg, Y. Zhang, 2021.",
+      "modelCard": "https://huggingface.co/rhasspy/piper-voices/blob/8906ee338f2b6ae9049217f711d93875525f4eb6/en/en_US/hifi_tts_92/medium/MODEL_CARD",
+      "url": "https://www.openslr.org/109",
+      "license": "https://creativecommons.org/licenses/by/4.0/"
+    }
+  ],
+  "method": "Synthetic Mandarin generated offline with ONNX Runtime 1.32.0. Explicit surface tone prompts, peak normalization, MP3 encoding. No weights distributed.",
+  "license": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "scope": "Applies only to rights Mandarin contributors hold in the synthetic examples. The training datasets retain their own licenses. No rights over a person's voice or identity are granted.",
+  "credit": "Mandarin contributors. Synthetic speech examples.",
+  "review": "Draft, pending fluent human listening review. Inputs do not certify the produced pronunciation.",
+  "scales": [
+    0.32,
+    1.17,
+    0.2
+  ],
+  "clips": [
+    {
+      "id": "tts-日月",
+      "file": "tts-日月.mp3",
+      "text": "日月",
+      "spoken": "ri4 yue4",
+      "sha256": "6e06572070a3111c8926900a1421c284eef444275bc868a2c49e1fa163517115"
+    },
+    {
+      "id": "tts-小山",
+      "file": "tts-小山.mp3",
+      "text": "小山",
+      "spoken": "xiao3 shan1",
+      "sha256": "d500e97f6d70f0e9a036358b6846fe4b93db3f57c5e21a7ae868a6fb98e6a176"
+    },
+    {
+      "id": "tts-青草",
+      "file": "tts-青草.mp3",
+      "text": "青草",
+      "spoken": "qing1 cao3",
+      "sha256": "0d8fa1ffac5ab92f8e7421b4b4c7e3785184fa0198b2f83a017098f962dda14e"
+    },
+    {
+      "id": "tts-清水",
+      "file": "tts-清水.mp3",
+      "text": "清水",
+      "spoken": "qing1 shui3",
+      "sha256": "45be3d1ef202a4243d5902901305f97f5dd8595e869ee36a51c98e11288b6930",
+      "scales": [
+        0.36,
+        1.1,
+        0.2
+      ]
+    },
+    {
+      "id": "tts-大夫",
+      "file": "tts-大夫.mp3",
+      "text": "大夫",
+      "spoken": "dai4 fu5",
+      "sha256": "6788eb06b3e59a14689b67c52f1a0a0c685b9d10d4a654d0e16bd0b989825938"
+    },
+    {
+      "id": "tts-这是木头。",
+      "file": "tts-这是木头。.mp3",
+      "text": "这是木头。",
+      "spoken": "zhe4 shi4 mu4 tou5",
+      "sha256": "0c2a7c2b4e902539c9d23222f6e09420a7dbdae61841ca5eb8c0c1445a2e7c44"
+    },
+    {
+      "id": "tts-这里有树木。",
+      "file": "tts-这里有树木。.mp3",
+      "text": "这里有树木。",
+      "spoken": "zhe4 li2 you3 shu4 mu4",
+      "sha256": "66869431d9a5799bf926709b9061da32ed6d4a7763ece81682b4bd222507bc0b"
+    },
+    {
+      "id": "tts-山很大。",
+      "file": "tts-山很大。.mp3",
+      "text": "山很大。",
+      "spoken": "shan1 hen3 da4",
+      "sha256": "6343d3832762b0b52ef54017e75cab7c3ceff4934628a7ec8535729437bd053b"
+    },
+    {
+      "id": "tts-我喝水。",
+      "file": "tts-我喝水。.mp3",
+      "text": "我喝水。",
+      "spoken": "wo3 he1 shui3",
+      "sha256": "8eace9da89a5f3654ef0b582727735656c0d0f9d228747ed8a6daa1921387c96"
+    },
+    {
+      "id": "tts-火很大。",
+      "file": "tts-火很大。.mp3",
+      "text": "火很大。",
+      "spoken": "huo2 hen3 da4",
+      "sha256": "ecfc7a875c40cbb212b3107467832a70a46a98b76f52f26d639cad82e074455e",
+      "scales": [
+        0.36,
+        1.1,
+        0.2
+      ]
+    },
+    {
+      "id": "tts-这是火山。",
+      "file": "tts-这是火山。.mp3",
+      "text": "这是火山。",
+      "spoken": "zhe4 shi4 huo3 shan1",
+      "sha256": "2c23ec44890419f36d725d1f86f66fcca36f9e5b97374231196888c20089e07f"
+    },
+    {
+      "id": "tts-今天是几月几日？",
+      "file": "tts-今天是几月几日？.mp3",
+      "text": "今天是几月几日？",
+      "spoken": "jin1 tian1 shi4 ji3 yue4 ji3 ri4",
+      "sha256": "255c415af5559bf976b4ecef8e8439585271ef9b495a97068d0a86ea9f5c23d8"
+    },
+    {
+      "id": "tts-今天是三月一日。",
+      "file": "tts-今天是三月一日。.mp3",
+      "text": "今天是三月一日。",
+      "spoken": "jin1 tian1 shi4 san1 yue4 yi1 ri4",
+      "sha256": "dd347d8445985eab79b197c99b22571c6a558a2854f1da5b21f4a68d261c9fa2"
+    },
+    {
+      "id": "tts-月亮很大。",
+      "file": "tts-月亮很大。.mp3",
+      "text": "月亮很大。",
+      "spoken": "yue4 liang5 hen3 da4",
+      "sha256": "ad0d2e24c0109cb1f7da99a92c830bceeb30c41253cbbf8a8a8c686b38ae08e2"
+    },
+    {
+      "id": "tts-我喝一口水。",
+      "file": "tts-我喝一口水。.mp3",
+      "text": "我喝一口水。",
+      "spoken": "wo3 he1 yi4 kou2 shui3",
+      "sha256": "5fd9a14382d4bcc8fc4a991a1c60ac6e48cc4c7121ddf619f3e0578fa8ab243f",
+      "scales": [
+        0.36,
+        1.31,
+        0.2
+      ]
+    },
+    {
+      "id": "tts-这里有人吗？",
+      "file": "tts-这里有人吗？.mp3",
+      "text": "这里有人吗？",
+      "spoken": "zhe4 li2 you3 ren2 ma5",
+      "sha256": "88943c4f5a56459b8dac64b27d8beb8e75214f76d93537febb4b971c85b36d50"
+    },
+    {
+      "id": "tts-山上有树林。",
+      "file": "tts-山上有树林。.mp3",
+      "text": "山上有树林。",
+      "spoken": "shan1 shang4 you3 shu4 lin2",
+      "sha256": "8fc5f200783c1c04d6dda8956552ffbc5945a4341eb1b37768a0bdce8a7787ee"
+    },
+    {
+      "id": "tts-火很小。",
+      "file": "tts-火很小。.mp3",
+      "text": "火很小。",
+      "spoken": "huo3 hen2 xiao3",
+      "sha256": "3710d00619545f4aa81c05be178f0eba61dbca84d08156334d7c9cd128579feb"
+    },
+    {
+      "id": "tts-明天喝茶吗？",
+      "file": "tts-明天喝茶吗？.mp3",
+      "text": "明天喝茶吗？",
+      "spoken": "ming2 tian1 he1 cha2 ma5",
+      "sha256": "1e8d6e48fc49a54a59a07a77b16239119950ad19e8d8af2a38a4e3e57677e4ad"
+    },
+    {
+      "id": "tts-今天天气很好。",
+      "file": "tts-今天天气很好。.mp3",
+      "text": "今天天气很好。",
+      "spoken": "jin1 tian1 tian1 qi4 hen2 hao3",
+      "sha256": "8d1d3fe528bf3e462c9487e4b95358603587d03e4b0ccb974054d70af54ed2dd"
+    },
+    {
+      "id": "tts-你好！",
+      "file": "tts-你好！.mp3",
+      "text": "你好！",
+      "spoken": "ni2 hao3",
+      "sha256": "eb527d23552aac538ff095e96a587b80874d197f8e4bf58bf94e1a0447346415"
+    },
+    {
+      "id": "tts-你好吗？",
+      "file": "tts-你好吗？.mp3",
+      "text": "你好吗？",
+      "spoken": "ni2 hao3 ma5",
+      "sha256": "84ca336496d2310fdbb32392314c5230125f7a759cef4e35b83554e9357f3163"
+    },
+    {
+      "id": "tts-我很好。",
+      "file": "tts-我很好。.mp3",
+      "text": "我很好。",
+      "spoken": "wo3 hen2 hao3",
+      "sha256": "298e9d53e269956423a3bb715e58b493ece234a3ca7f3e02686af2f9725bd80d"
+    },
+    {
+      "id": "tts-这是茶。",
+      "file": "tts-这是茶。.mp3",
+      "text": "这是茶。",
+      "spoken": "zhe4 shi4 cha2",
+      "sha256": "88f6acba80048c5bedfab8f674bfd0ce63419ae11d8440965f087a31471abf74"
+    },
+    {
+      "id": "tts-我有水。",
+      "file": "tts-我有水。.mp3",
+      "text": "我有水。",
+      "spoken": "wo3 you2 shui3",
+      "sha256": "803631428bab8db33af5bee244cdafe8fe1fb56f9ac3d74d8722a36ed7919c0a"
+    },
+    {
+      "id": "tts-你想喝水吗？",
+      "file": "tts-你想喝水吗？.mp3",
+      "text": "你想喝水吗？",
+      "spoken": "ni2 xiang3 he1 shui3 ma5",
+      "sha256": "f8af404bef17dac88ad19e76632735db7f1adb68fe16fdc7b9e4f265f1c00abc"
+    },
+    {
+      "id": "tts-我想喝水。",
+      "file": "tts-我想喝水。.mp3",
+      "text": "我想喝水。",
+      "spoken": "wo2 xiang3 he1 shui3",
+      "sha256": "caf91bc715b5a96d853e7e97465f34ec83fbb2832637516062c721b283107bb0"
+    },
+    {
+      "id": "tts-我不想喝水。",
+      "file": "tts-我不想喝水。.mp3",
+      "text": "我不想喝水。",
+      "spoken": "wo3 bu4 xiang3 he1 shui3",
+      "sha256": "d0e0da61165d22ebcff369ca09c35ab9754ed349f46239a926de8b0becb30a8f"
+    },
+    {
+      "id": "tts-我想喝茶。",
+      "file": "tts-我想喝茶。.mp3",
+      "text": "我想喝茶。",
+      "spoken": "wo2 xiang3 he1 cha2",
+      "sha256": "ba0c3d8677edfbf9a0caba57952726d7df6f1847d29e803e640458cdec401576",
+      "scales": [
+        0.36,
+        1.1,
+        0.2
+      ]
+    },
+    {
+      "id": "tts-我今天想喝茶。",
+      "file": "tts-我今天想喝茶。.mp3",
+      "text": "我今天想喝茶。",
+      "spoken": "wo3 jin1 tian1 xiang3 he1 cha2",
+      "sha256": "5617df04e3939ad8b2f481858c6b33cbb506f268f64c88f445be220b76ee72e4"
+    },
+    {
+      "id": "tts-山上有青草。",
+      "file": "tts-山上有青草。.mp3",
+      "text": "山上有青草。",
+      "spoken": "shan1 shang4 you3 qing1 cao3",
+      "sha256": "b70c5bb362e06728a9ed0c5ef405096a690041a66ed556f3c99d59d29a14f281"
+    },
+    {
+      "id": "tts-水很清。",
+      "file": "tts-水很清。.mp3",
+      "text": "水很清。",
+      "spoken": "shui2 hen3 qing1",
+      "sha256": "bffaeaaa3e7cc5771c8eb623d203eadc7a51185d52cf36572eb80fa8d91ef600"
+    },
+    {
+      "id": "tts-今天是晴天。",
+      "file": "tts-今天是晴天。.mp3",
+      "text": "今天是晴天。",
+      "spoken": "jin1 tian1 shi4 qing2 tian1",
+      "sha256": "d5d19f192c5f2cff0e4b155d365abf973ff745ce1aa09505f60e48e70456b86a"
+    },
+    {
+      "id": "tts-我今天心情很好。",
+      "file": "tts-我今天心情很好。.mp3",
+      "text": "我今天心情很好。",
+      "spoken": "wo3 jin1 tian1 xin1 qing2 hen2 hao3",
+      "sha256": "7141b65165c1b19b51b53e504eda332f8b7feec8154b2bb9e8f0e849add226c0"
+    },
+    {
+      "id": "tts-请喝茶。",
+      "file": "tts-请喝茶。.mp3",
+      "text": "请喝茶。",
+      "spoken": "qing3 he1 cha2",
+      "sha256": "e497679bd856d48c29300f6e05733f84275ef329e81dbc8bb737f22a2d0f6d9e"
+    },
+    {
+      "id": "tts-你的眼睛很大。",
+      "file": "tts-你的眼睛很大。.mp3",
+      "text": "你的眼睛很大。",
+      "spoken": "ni3 de5 yan3 jing5 hen3 da4",
+      "sha256": "900648a1aec67a276f20f72fb564f82df27de18bc1d8944ccba6f2ed605cf392"
+    },
+    {
+      "id": "tts-你有茶吗？",
+      "file": "tts-你有茶吗？.mp3",
+      "text": "你有茶吗？",
+      "spoken": "ni2 you3 cha2 ma5",
+      "sha256": "b04777279fd851392c4d9ebec76621a4695db39ebe6aff5778733ccc70c02fa5"
+    },
+    {
+      "id": "tts-我有茶。",
+      "file": "tts-我有茶。.mp3",
+      "text": "我有茶。",
+      "spoken": "wo2 you3 cha2",
+      "sha256": "13c4c0d0bac613aca2c23597b8a530b1058d4a620d0c2ff14adb429fc93b3a2e"
+    },
+    {
+      "id": "tts-你是大夫吗？",
+      "file": "tts-你是大夫吗？.mp3",
+      "text": "你是大夫吗？",
+      "spoken": "ni3 shi4 dai4 fu5 ma5",
+      "sha256": "b70a0e6aaf484469665b697169be49f15a02b355879110b8d0bcc804ed68067b"
+    },
+    {
+      "id": "tts-我是大夫。",
+      "file": "tts-我是大夫。.mp3",
+      "text": "我是大夫。",
+      "spoken": "wo3 shi4 dai4 fu5",
+      "sha256": "7c06cb992164691b0ec34d161f45d1e7326306a26d6906da5d67d2d3ad8ec2ce"
+    }
+  ]
+}

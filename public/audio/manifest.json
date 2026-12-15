@@ -1,0 +1,1377 @@
+{
+  "credit": "Audio-CMN (CC BY-SA 4.0, 2015), Chen Wang, Yue Tan, Nicolas Vion, Hugo Pierre Lopez.",
+  "url": "https://github.com/hugolpz/audio-cmn/tree/3b48e380c5eb5d23c1d3d815d52c182a812c81c8",
+  "license": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "changes": "Selected files and omitted the cmn- prefix. Removed six optional demographic and location tags from the syllables. Audio frames, authorship, copyright and license notices are unchanged. sourceSha256 identifies the upstream file where metadata changed.",
+  "originals": {
+    "syllabs": {
+      "speaker": "Chen Wang",
+      "notice": "© 2013 Wang Chen, Lopez Hugo, Vion Nicolas. CC BY-SA 3.0 per embedded SWAC metadata.",
+      "license": "https://creativecommons.org/licenses/by-sa/3.0/"
+    },
+    "hsk": {
+      "speaker": "Yue Tan",
+      "notice": "© 2009 Yue Tan, Shtooka project, cmn-caen-tan. CC BY-SA 3.0 US.",
+      "license": "https://creativecommons.org/licenses/by-sa/3.0/us/"
+    }
+  },
+  "review": "Selected by syllable or word identifier, pending individual human listening review.",
+  "recordings": [
+    {
+      "id": "cmn-ba1",
+      "file": "ba1.mp3",
+      "source": "64k/syllabs/cmn-ba1.mp3",
+      "sha256": "81779598cdaba39e7d52ae51eee4b75100d6bed4ee706d2898a14c73d26592c3",
+      "sourceSha256": "7130b5cadc1c890e3795fb877749ba3eedaa54efca989ce6c857637fb2378637"
+    },
+    {
+      "id": "cmn-ba2",
+      "file": "ba2.mp3",
+      "source": "64k/syllabs/cmn-ba2.mp3",
+      "sha256": "43f1f92bcb30b8e1a10cd9f330958f425491fa56cae89a5cd329888d32bdd948",
+      "sourceSha256": "495e13eb10477711c148e71559f693e93dd7d8ab4bea246b589689969c8a2ecb"
+    },
+    {
+      "id": "cmn-ba3",
+      "file": "ba3.mp3",
+      "source": "64k/syllabs/cmn-ba3.mp3",
+      "sha256": "9465fd46c71a19c912c84286ec332ccb86823adf271c9a1984a340258c91be16",
+      "sourceSha256": "de392ab460800aef910539409e2feab0bcdd8e6201d51dc465db7ff74770dd1d"
+    },
+    {
+      "id": "cmn-ba4",
+      "file": "ba4.mp3",
+      "source": "64k/syllabs/cmn-ba4.mp3",
+      "sha256": "98e14e0c8afb4d13622c15e108cb82e70f2fec9f2e3cc2ef06d609c47f9f305f",
+      "sourceSha256": "84dacefee66455ce86eb7782f919d37669858b00eed8959a0ae4da9fc6c5a220"
+    },
+    {
+      "id": "cmn-bu1",
+      "file": "bu1.mp3",
+      "source": "64k/syllabs/cmn-bu1.mp3",
+      "sha256": "d721433ee482fb4d98654adff224d9dfa436ea38b31bbe95c90585c53e7dab3f",
+      "sourceSha256": "37a469153522886115eaa899f6c4299fc2c78d8079fbe24ae832ea93382a64c8"
+    },
+    {
+      "id": "cmn-bu2",
+      "file": "bu2.mp3",
+      "source": "64k/syllabs/cmn-bu2.mp3",
+      "sha256": "d62fd0e4a2c2d5aa5012c91cd667919afb4b50ae3baa2c1f6b50eb4bc0be4f58",
+      "sourceSha256": "708232fb7474dfc7dac5a2a487ef2a720bb1dbba2dd00534e484752666005235"
+    },
+    {
+      "id": "cmn-bu3",
+      "file": "bu3.mp3",
+      "source": "64k/syllabs/cmn-bu3.mp3",
+      "sha256": "874d0b34533eedff9ce9f0ff6083138ff16be1d967e059a6b842c74b56b58ede",
+      "sourceSha256": "5ef3bbd2d513d7f4b3eb3faa4418630bae58b31b47346614e9e68e648ac8d6ae"
+    },
+    {
+      "id": "cmn-bu4",
+      "file": "bu4.mp3",
+      "source": "64k/syllabs/cmn-bu4.mp3",
+      "sha256": "3d1d07095099423f0eb241bdb33116925fe15eeaab1bcf8f9006998e193b63b2",
+      "sourceSha256": "e1acafa396b42cfbc81ba7952c2577049bd4cd82316953224a4c79b471949916"
+    },
+    {
+      "id": "cmn-cao1",
+      "file": "cao1.mp3",
+      "source": "64k/syllabs/cmn-cao1.mp3",
+      "sha256": "edb053b3298de3a471a3fc787a42861daec79d0ae640b1d3c3b2569e3692ae75",
+      "sourceSha256": "ec4bb805d295f9f923756a0db115398e605cb78fdd36b00ed1df67d2de63d111"
+    },
+    {
+      "id": "cmn-cao2",
+      "file": "cao2.mp3",
+      "source": "64k/syllabs/cmn-cao2.mp3",
+      "sha256": "6693756054d21aff4efe1d9c32691bf901a42457e6e9573f4962e7039c333ef0",
+      "sourceSha256": "63b025785aa9232b48a877b96d237ba9b0cdd43830e4f8a60c84d283ae7d589a"
+    },
+    {
+      "id": "cmn-cao3",
+      "file": "cao3.mp3",
+      "source": "64k/syllabs/cmn-cao3.mp3",
+      "sha256": "1c63fad9d972343eff5dff7582725d4e0deebdab6b5870ee1b06bd512d2b144a",
+      "sourceSha256": "c4633e02bb90d3bffea182ac65b6dcbe49a96ebe107bd7c5fbf890a3b5cc3ebe"
+    },
+    {
+      "id": "cmn-cao4",
+      "file": "cao4.mp3",
+      "source": "64k/syllabs/cmn-cao4.mp3",
+      "sha256": "66591e71e8a7dffcfdf806be2b0e4d786b0eaf0f42ad4ec4dbe8dccc9bbae0b6",
+      "sourceSha256": "bb186a27710874a8b1e38f2df314af3246fba61ce4ae3d4385c93a13bd2aac42"
+    },
+    {
+      "id": "cmn-cha1",
+      "file": "cha1.mp3",
+      "source": "64k/syllabs/cmn-cha1.mp3",
+      "sha256": "853e9df16183f6317d3a5a4ffbad868be81f14c69062de2fcf2d76d909216e69",
+      "sourceSha256": "a2787e579b1f0e326b1c94f20cca97468312ff8c5a4d7dba38a026912d0b1d0e"
+    },
+    {
+      "id": "cmn-cha2",
+      "file": "cha2.mp3",
+      "source": "64k/syllabs/cmn-cha2.mp3",
+      "sha256": "28db6626abcd152e7836c18fb820df0fe44f01cd3fb3221572361d3f51db166d",
+      "sourceSha256": "7f94986a49694342b977be9f4c0d9b6a6b64477840ca4ccd21edd1cb63e1de93"
+    },
+    {
+      "id": "cmn-cha3",
+      "file": "cha3.mp3",
+      "source": "64k/syllabs/cmn-cha3.mp3",
+      "sha256": "2248c7f0c86a4deb30697860f34a3c77cf58b4eb59ab70d03f263e5aa8059bef",
+      "sourceSha256": "29ee287a8506fb25a7f06be4e25c075a514248bea854c643de3b54b769089406"
+    },
+    {
+      "id": "cmn-cha4",
+      "file": "cha4.mp3",
+      "source": "64k/syllabs/cmn-cha4.mp3",
+      "sha256": "a90d9374a02d678e3de89cf119975bdbbabbaa543cdedf9305630c65e8921cb9",
+      "sourceSha256": "b27cd08c6099fcede2113b7d654675dff8b42ba02484c2803c9036e6255747b6"
+    },
+    {
+      "id": "cmn-da1",
+      "file": "da1.mp3",
+      "source": "64k/syllabs/cmn-da1.mp3",
+      "sha256": "9ff5279befa18dd3ad9d22103c1cf5430b42e6dad9612d31537abeaa07cd75f5",
+      "sourceSha256": "aa93315239346fa7674294cd3066a673a0f4aec640bf8fab6c83e55f06c42533"
+    },
+    {
+      "id": "cmn-da2",
+      "file": "da2.mp3",
+      "source": "64k/syllabs/cmn-da2.mp3",
+      "sha256": "dce72f3b4ba87db62894240dde28cc58a8a3d5971e07142fd1547150ce534075",
+      "sourceSha256": "a159c0c7b4bc10ea6d066fe81f580f74bc4aee775731b46a4c254eb90357cf91"
+    },
+    {
+      "id": "cmn-da3",
+      "file": "da3.mp3",
+      "source": "64k/syllabs/cmn-da3.mp3",
+      "sha256": "157e16f551a6b77cdaf9869d48bdeb5928fc172360a05dd3482fed1c23fd5dfc",
+      "sourceSha256": "90581852ee3871ea69c3d0cc46e1ebaf89c4b7680013e29c832d26efed330255"
+    },
+    {
+      "id": "cmn-da4",
+      "file": "da4.mp3",
+      "source": "64k/syllabs/cmn-da4.mp3",
+      "sha256": "f18ba00ab54fb1354654b83398647cbb7b1dc58eec18b3748c3505623e2e9994",
+      "sourceSha256": "033350136f17ce98a81fad8bc8a15d26510b0578e2055e8e9ad9c721a81c844e"
+    },
+    {
+      "id": "cmn-dai1",
+      "file": "dai1.mp3",
+      "source": "64k/syllabs/cmn-dai1.mp3",
+      "sha256": "5db796b17132d65658601c4368eeaa88e6f3c32e3e004fb447e92ad7aa88ba48",
+      "sourceSha256": "306172f9733d26a4f263b65d6d9937ae0f14d585d9c26457e0a1342c8694f448"
+    },
+    {
+      "id": "cmn-dai2",
+      "file": "dai2.mp3",
+      "source": "64k/syllabs/cmn-dai2.mp3",
+      "sha256": "49553b04afe5d56094362273034169f96b3cb983d56423f26bb05ca5df382901",
+      "sourceSha256": "5697fa9b1c657742f39b5be8a0fb469b8530087f737b9b38ac10e29c1351615f"
+    },
+    {
+      "id": "cmn-dai3",
+      "file": "dai3.mp3",
+      "source": "64k/syllabs/cmn-dai3.mp3",
+      "sha256": "ff1e1905b3cf6ef5699f9aa98f52ff1e489ae768e5f2762d7808292d8528aa8d",
+      "sourceSha256": "0bd400060e9549c4357a6a1ff3777f438f9ce3f6463f5ee0afbe3d5a481f2ae6"
+    },
+    {
+      "id": "cmn-dai4",
+      "file": "dai4.mp3",
+      "source": "64k/syllabs/cmn-dai4.mp3",
+      "sha256": "e84ce22b863fefb85ebb1af30f4489935ad5844ac25e428d22142f17ba7609df",
+      "sourceSha256": "4382917121e5b6dabc6406b3c2ba77e1205629a27e4ce27a622cfe3be799fa6e"
+    },
+    {
+      "id": "cmn-fu1",
+      "file": "fu1.mp3",
+      "source": "64k/syllabs/cmn-fu1.mp3",
+      "sha256": "e0016651cff3d9af70f7ce7f875029d635dee0b8bc90a0f4e9d29fcac833ad15",
+      "sourceSha256": "ad3e9d7392fe52d58193e462e66e761addcfeb5a016502507804712a6a09d669"
+    },
+    {
+      "id": "cmn-fu2",
+      "file": "fu2.mp3",
+      "source": "64k/syllabs/cmn-fu2.mp3",
+      "sha256": "33dd4150b16eba6ad64fb91def63d29fc19416ed3d9eaddacd4f375d880137c3",
+      "sourceSha256": "8928eca374572070b77a86e73372133c0b0902d9af28020180098f0c61cc3de6"
+    },
+    {
+      "id": "cmn-fu3",
+      "file": "fu3.mp3",
+      "source": "64k/syllabs/cmn-fu3.mp3",
+      "sha256": "4d4242301198e05d3bfe15ae4766b3dd524ed13ff069a0d1cc1f6ab2887d83b4",
+      "sourceSha256": "22025ddd4d6c318dbe0a0107f0515d46a099c2e879a4737bc08ea26bd5f06792"
+    },
+    {
+      "id": "cmn-fu4",
+      "file": "fu4.mp3",
+      "source": "64k/syllabs/cmn-fu4.mp3",
+      "sha256": "1f89750529ddb1a7f7822b09a4fa905c6684208caafabb0d30b6f4a4cc3bc4a7",
+      "sourceSha256": "7868eddedd7ab822326d25fad0af16d9605c26d775d9a407a732fe0c261f354a"
+    },
+    {
+      "id": "cmn-hao1",
+      "file": "hao1.mp3",
+      "source": "64k/syllabs/cmn-hao1.mp3",
+      "sha256": "5bae1b744f92cd666886795f3f4b0112a07ee1ac918a8f1bd5b45099dbdcee7a",
+      "sourceSha256": "2b38e262e016a0ed0ed8775a70d2b72d2f88909195262ff3edb4a622b3ba50fb"
+    },
+    {
+      "id": "cmn-hao2",
+      "file": "hao2.mp3",
+      "source": "64k/syllabs/cmn-hao2.mp3",
+      "sha256": "bed658a689a1c86006d522452e6c0bd18b7054574f7e8ce2c37d311999d8be7d",
+      "sourceSha256": "3b2e1cab71dc8deebe041142fa411fbc138e9d17c46a08050ce0d2c2e2f8583c"
+    },
+    {
+      "id": "cmn-hao3",
+      "file": "hao3.mp3",
+      "source": "64k/syllabs/cmn-hao3.mp3",
+      "sha256": "9d9f31f30e39d7252380fa07f3d6cf75653062df7cf37ebe0d69c25ecd2d64d3",
+      "sourceSha256": "75f0e255a3b2bf249385db25aa0c5e0de76b48ce00efb619824354f427c58d0e"
+    },
+    {
+      "id": "cmn-hao4",
+      "file": "hao4.mp3",
+      "source": "64k/syllabs/cmn-hao4.mp3",
+      "sha256": "2bb43caf7b5bc88a70d0397f2a7dd97d1a6af036fce45228fb9fcd15acc5c6fb",
+      "sourceSha256": "5386e9fac04be136fdf93f77c71cfe93f99ac81315ee6c24f353eed3f4a3f805"
+    },
+    {
+      "id": "cmn-he1",
+      "file": "he1.mp3",
+      "source": "64k/syllabs/cmn-he1.mp3",
+      "sha256": "23d5a3a96ea4cd4f34ae92922afd2ee0ecb1d3538bec15130a4fd4014e2a77dc",
+      "sourceSha256": "6ba3fec9323dba6540fb91aeb5f908aff4ba9a18f4675be17fffd70faf2781b6"
+    },
+    {
+      "id": "cmn-he2",
+      "file": "he2.mp3",
+      "source": "64k/syllabs/cmn-he2.mp3",
+      "sha256": "378d0d8e5c74e4758d7b386822ffd6cc22dd4b63cbda73aeeafb935f808c1820",
+      "sourceSha256": "010a2aee776cf3001be63b6f8d997cbcf72d0ed0e6b311640202ba31ed9b0201"
+    },
+    {
+      "id": "cmn-he3",
+      "file": "he3.mp3",
+      "source": "64k/syllabs/cmn-he3.mp3",
+      "sha256": "98d2bfd954274cbe480a084ad76ea0940cd2b6c182ab96b26d454926dcf8f53e",
+      "sourceSha256": "7bc58b510787827f2c7c3008fb5c83923f5f97fbb73895b208d085ee7a0093ca"
+    },
+    {
+      "id": "cmn-he4",
+      "file": "he4.mp3",
+      "source": "64k/syllabs/cmn-he4.mp3",
+      "sha256": "df1bcc73c79a71f4a180d30e0761bc33b4cb07ce405fd7bf1fab0f3e48ed5854",
+      "sourceSha256": "00bd7d45aecb09e689c5640ce8c40d857f3d760b2c7a5e7b86fdca169941ad06"
+    },
+    {
+      "id": "cmn-hen1",
+      "file": "hen1.mp3",
+      "source": "64k/syllabs/cmn-hen1.mp3",
+      "sha256": "54bb186f56127c30aa2663895dc41dd7e61bbeb864ed7d305e8ab8c201279896",
+      "sourceSha256": "0730d327d8e371ff3e3408ef34fa8f30f42a7b84cec94ef7087ace41713ee764"
+    },
+    {
+      "id": "cmn-hen2",
+      "file": "hen2.mp3",
+      "source": "64k/syllabs/cmn-hen2.mp3",
+      "sha256": "05b0122543f8a1bd0e10c209b99a4d5a12b77957131c40ddf284ab1b404d9b8c",
+      "sourceSha256": "1bf5a9153fef6337a4350fbecad99ee4e76c7ebb93070975c75e252c3edbad9c"
+    },
+    {
+      "id": "cmn-hen3",
+      "file": "hen3.mp3",
+      "source": "64k/syllabs/cmn-hen3.mp3",
+      "sha256": "d47c4150c27240048ce880d6e17c2759bfe708cdb850eed7daab2d3a1b89b35b",
+      "sourceSha256": "c4a6f8ee84fb792584037b3291353e06f0d0b520761e86bf0fc95a4c5f8e722e"
+    },
+    {
+      "id": "cmn-hen4",
+      "file": "hen4.mp3",
+      "source": "64k/syllabs/cmn-hen4.mp3",
+      "sha256": "6318d2ae2b426fd49b55cf23cdd0f2d3f2ca666043329c08120a2c298ffb165c",
+      "sourceSha256": "e179aadba355525aedcd31b7c6d653be3d940935b7fcb6f75eb550dd7aa77b94"
+    },
+    {
+      "id": "cmn-huo1",
+      "file": "huo1.mp3",
+      "source": "64k/syllabs/cmn-huo1.mp3",
+      "sha256": "464368b1b58ccc37ea9f4fa54e3200ae16925958e893c9c5809133230ebcd62b",
+      "sourceSha256": "fe69a4567b6b32e126af7c878013056ed06e73cd431cf4f237e26ea3c6f4bd13"
+    },
+    {
+      "id": "cmn-huo2",
+      "file": "huo2.mp3",
+      "source": "64k/syllabs/cmn-huo2.mp3",
+      "sha256": "cfe66a371197bdbedaa9765593cdded7637815ef90ca89cafe15a68e15567844",
+      "sourceSha256": "d17609373c12745ecae711555fbc806fb18ae047cadb83dd0e7ebeb8b951261a"
+    },
+    {
+      "id": "cmn-huo3",
+      "file": "huo3.mp3",
+      "source": "64k/syllabs/cmn-huo3.mp3",
+      "sha256": "b7c133db80bf5158ac11334c4761791978444410009122da8cceb46e2f28c0d8",
+      "sourceSha256": "b328045401f14acad9d7119fddc1b06dc2dc8862df3415ebe2369f5a3f5e5f62"
+    },
+    {
+      "id": "cmn-huo4",
+      "file": "huo4.mp3",
+      "source": "64k/syllabs/cmn-huo4.mp3",
+      "sha256": "633e549de035e559dd4e2c1e58772de440c78d9acf3c6fc78137609341543a47",
+      "sourceSha256": "1c8978bee276d14fbd21dcccb411cd20a34822f394cf0a46e1779ca49e27855b"
+    },
+    {
+      "id": "cmn-ji1",
+      "file": "ji1.mp3",
+      "source": "64k/syllabs/cmn-ji1.mp3",
+      "sha256": "4f2c24230b50cbcc42c33b720cbe50e42e0a5648c9d496d6ddfb9e5e89525206",
+      "sourceSha256": "86633a0e9d816cf86120a94c0bb726aad6265aa97d95297d7ad5eec6142ac411"
+    },
+    {
+      "id": "cmn-ji2",
+      "file": "ji2.mp3",
+      "source": "64k/syllabs/cmn-ji2.mp3",
+      "sha256": "a07628aad33c63e785e0b3566081f3ce275c39da929a2a2469dd077df42df86e",
+      "sourceSha256": "61fbef56134b68f991b261d24c3e2c92a96ec276aff5b484d85ae45780952d2a"
+    },
+    {
+      "id": "cmn-ji3",
+      "file": "ji3.mp3",
+      "source": "64k/syllabs/cmn-ji3.mp3",
+      "sha256": "6482897f153d8d524268db0b4a854601cfea839b1d354e5cd6960b517ba1c9ad",
+      "sourceSha256": "ff3a610c740a73bbc6937a19c98628bd9d5f6a5e6168363f62d8831e726b905c"
+    },
+    {
+      "id": "cmn-ji4",
+      "file": "ji4.mp3",
+      "source": "64k/syllabs/cmn-ji4.mp3",
+      "sha256": "d92cb82af3dad898e70ae171705dc90c1f57bb2957b8a4be31ae99a609cb5b35",
+      "sourceSha256": "7094f14c27c357db4e2aed62c381291be13651f96f713c06fd0f4b5e2f2aa5c6"
+    },
+    {
+      "id": "cmn-jin1",
+      "file": "jin1.mp3",
+      "source": "64k/syllabs/cmn-jin1.mp3",
+      "sha256": "3e9a3f4bf87348cfc3c20ec5f3e58f0a8b82e09d216dc7f713778c484e67f792",
+      "sourceSha256": "8eec7f0c73332a6f47456d93dd0869c1c5a022f09e72a0a2df95e63e2ddb6117"
+    },
+    {
+      "id": "cmn-jin2",
+      "file": "jin2.mp3",
+      "source": "64k/syllabs/cmn-jin2.mp3",
+      "sha256": "7d75ddce49fd94661b1def2cd56c9c00e6a3779f25e55ff4d22cfdf8986b7b77",
+      "sourceSha256": "2ed67b6da9d69d276cc4219f365ad72da94f1e36c00c0858458bd71220ba990e"
+    },
+    {
+      "id": "cmn-jin3",
+      "file": "jin3.mp3",
+      "source": "64k/syllabs/cmn-jin3.mp3",
+      "sha256": "876568e85be273511dc6e7439c4226c675dd1815d643ffece8146a47033f5dcb",
+      "sourceSha256": "2386819ba0fcc5a3a6a8b4afef7ce711e20e171857197cd2075478cf725c1b9c"
+    },
+    {
+      "id": "cmn-jin4",
+      "file": "jin4.mp3",
+      "source": "64k/syllabs/cmn-jin4.mp3",
+      "sha256": "9f562e536e7d5a034aa4bb8889fe92398d343086f117b197220293519ea7c295",
+      "sourceSha256": "67f0b5c951c998ac7910cbedb215b5a19f6b5425797490b09b1b45f3a4caf1f9"
+    },
+    {
+      "id": "cmn-jing1",
+      "file": "jing1.mp3",
+      "source": "64k/syllabs/cmn-jing1.mp3",
+      "sha256": "376db80efc5cd515bc77ca361f29e256015e6ab9d050961f553dc6c5931383ac",
+      "sourceSha256": "33138dd60adea7f9ccd12a09b86d320eda12cfd82863959b3c2197f9d21f1b77"
+    },
+    {
+      "id": "cmn-jing2",
+      "file": "jing2.mp3",
+      "source": "64k/syllabs/cmn-jing2.mp3",
+      "sha256": "b477b3d94e8cba6d7e21f4b93612228199bef0496a062434a1e91e8442616b81",
+      "sourceSha256": "3dcb37639f8d685326270cffe9ff89d1b09ac386c55b8563b5acd74284008ccb"
+    },
+    {
+      "id": "cmn-jing3",
+      "file": "jing3.mp3",
+      "source": "64k/syllabs/cmn-jing3.mp3",
+      "sha256": "e22fb06f4ab3f494dabf0ac5269e571d8c500385946414d269dfde7329ff498e",
+      "sourceSha256": "b5d2a368d38caa6a183224e99ae635ef0a0cc08c4953c232000edb2dd8fdaca2"
+    },
+    {
+      "id": "cmn-jing4",
+      "file": "jing4.mp3",
+      "source": "64k/syllabs/cmn-jing4.mp3",
+      "sha256": "402d8e357f3b00585e2620bcec99493f0c60e90a5049b9c72ecc91bea7ea7672",
+      "sourceSha256": "2e111a99c95a4c54a9d03b0a5b56cfc92642f1dfc937410fe7815d3c192cdfcb"
+    },
+    {
+      "id": "cmn-kou1",
+      "file": "kou1.mp3",
+      "source": "64k/syllabs/cmn-kou1.mp3",
+      "sha256": "238c0b3a0c5c88eb32b2f3e9e0d0af29c8887fb54a065388d3a2a0f7ce9dbec6",
+      "sourceSha256": "8304e169beb28afdbf1461dc6c5313ee0f57909c1c80507afe459c5b6a4191b3"
+    },
+    {
+      "id": "cmn-kou2",
+      "file": "kou2.mp3",
+      "source": "64k/syllabs/cmn-kou2.mp3",
+      "sha256": "a791dac71628a9084966fe0ff6f7486cdcad7db7acff57c4a7079acd668e4774",
+      "sourceSha256": "4c92e61250fc3a37c57ccdeb87d6b4f67289e8d03ba34f5044fcf511d63c4df1"
+    },
+    {
+      "id": "cmn-kou3",
+      "file": "kou3.mp3",
+      "source": "64k/syllabs/cmn-kou3.mp3",
+      "sha256": "fb3d8175c4705008e601bdb09b5506c2634e6c6ffcecd5be77dbd7c61035469b",
+      "sourceSha256": "5127b7991ea5d030f9f329e5e462e60db482257cf793f5c2ca2c238d1600113a"
+    },
+    {
+      "id": "cmn-kou4",
+      "file": "kou4.mp3",
+      "source": "64k/syllabs/cmn-kou4.mp3",
+      "sha256": "c9ef7bd8031cac1362e32b088e7a1edc74cf5763b1cc3438dfbd065ccba91fc7",
+      "sourceSha256": "9798300289005b65b4a5d8aeb680f687fc633f3b8c87ac0d3f3f73e4cf9c761f"
+    },
+    {
+      "id": "cmn-li1",
+      "file": "li1.mp3",
+      "source": "64k/syllabs/cmn-li1.mp3",
+      "sha256": "f97235440c8b035c3d1b40fcabdfd0a959c271e4638657354c6d2d0a9e4da8fd",
+      "sourceSha256": "c965cb2653b6d2331f0fd7091004cbecc636e9b7e9d46f5562ade7f9dfd6512c"
+    },
+    {
+      "id": "cmn-li2",
+      "file": "li2.mp3",
+      "source": "64k/syllabs/cmn-li2.mp3",
+      "sha256": "18ae861a03f9adb5b5fc248ce2d1d287f379f1ef6fa502d6d1bb6effd56488a4",
+      "sourceSha256": "fe89848863298170ae50cdeb860cf333bcb3410bd563e7fd4f70105df43f2804"
+    },
+    {
+      "id": "cmn-li3",
+      "file": "li3.mp3",
+      "source": "64k/syllabs/cmn-li3.mp3",
+      "sha256": "5d61d47a044cd56a511ab79cf1f63948b1b725aa57783ef93ef4aab86e4c0b01",
+      "sourceSha256": "d4c9af22af657fe004f0e58903f5b81d985a89a99e27500c0d67d12c0489e92c"
+    },
+    {
+      "id": "cmn-li4",
+      "file": "li4.mp3",
+      "source": "64k/syllabs/cmn-li4.mp3",
+      "sha256": "3a5d43019479b1fb265ece7fdf1d498fed300ae0124f87fd568af083980b6c59",
+      "sourceSha256": "22977f2045d2c622d026aff7920c4f35444d7cef7ed1ee7f53bf3f6ae5e6c369"
+    },
+    {
+      "id": "cmn-liang1",
+      "file": "liang1.mp3",
+      "source": "64k/syllabs/cmn-liang1.mp3",
+      "sha256": "fa8bd6b08e6038a6e2bfae69a236701ba6ea6f8f8c813613b3c956603e2841c5",
+      "sourceSha256": "a2644a66202c3b386899d61e79a44fcb2d1adc7a45d5cfbfe5f8cfcb53deebf3"
+    },
+    {
+      "id": "cmn-liang2",
+      "file": "liang2.mp3",
+      "source": "64k/syllabs/cmn-liang2.mp3",
+      "sha256": "abb747ba40fbf10c3248f0d58d101a039aa07905c888cc4ebf0a944e56e39e2c",
+      "sourceSha256": "dfb6115478361b4d8f42c5f6a280c1cfbeed715ec41b54611c470b957afb2d5d"
+    },
+    {
+      "id": "cmn-liang3",
+      "file": "liang3.mp3",
+      "source": "64k/syllabs/cmn-liang3.mp3",
+      "sha256": "d4a46908b620fcb8b71ad195f8ce07da18d3960db35b0616334e218b56c5ff79",
+      "sourceSha256": "fcf7dc985e51fb67d2e98d3147233a16ba17293ec8ada1abde93e74ade5bc124"
+    },
+    {
+      "id": "cmn-liang4",
+      "file": "liang4.mp3",
+      "source": "64k/syllabs/cmn-liang4.mp3",
+      "sha256": "3b79957ca7978415e46bdee29314d9e94503df8ec2e9d482b4686709399a212b",
+      "sourceSha256": "b36e658d9e15153eb7ae74d10e87ea655513751d885c3cbd6a13af62d938cdaf"
+    },
+    {
+      "id": "cmn-lin1",
+      "file": "lin1.mp3",
+      "source": "64k/syllabs/cmn-lin1.mp3",
+      "sha256": "000eda4f8160ea510565a986237b4fdc00aaa68b564b36ccb6cfc8c28e0a5ded",
+      "sourceSha256": "0068f499d68672eebef72b35ecacfa8257dd6a2ed9c5d37aeae32a1d6d1e1b31"
+    },
+    {
+      "id": "cmn-lin2",
+      "file": "lin2.mp3",
+      "source": "64k/syllabs/cmn-lin2.mp3",
+      "sha256": "00f5110c89991cf5b2493c2cc3d03d91fb60984220df1881a809245bf6483b9d",
+      "sourceSha256": "2c381c9d5577ac7e85ef977e4d5e11a999c815b909e15cdd46957677e6f6eee9"
+    },
+    {
+      "id": "cmn-lin3",
+      "file": "lin3.mp3",
+      "source": "64k/syllabs/cmn-lin3.mp3",
+      "sha256": "f0594cf66a37efa2e99974c73e678ffb89ba6d82424e0e5171a58387af9d48fc",
+      "sourceSha256": "d7c3c27baa606ed8b04626b7255485cf851ee9c9a2c6b40fa358a7e7d7fcc3a8"
+    },
+    {
+      "id": "cmn-lin4",
+      "file": "lin4.mp3",
+      "source": "64k/syllabs/cmn-lin4.mp3",
+      "sha256": "1cffa9d9d6947824c8556cd928040fd8f1da78a78cf43288f920cafdd578c19f",
+      "sourceSha256": "d5c4a055be76354bc747061a5a91210f0aa68002cdda14ff253192689eed6376"
+    },
+    {
+      "id": "cmn-ma1",
+      "file": "ma1.mp3",
+      "source": "64k/syllabs/cmn-ma1.mp3",
+      "sha256": "85390792a58918221fe8d912ad11bb25d9d8b560489ea75008222306e6a80884",
+      "sourceSha256": "6a3194446f891fceb224d2a2497c284203566a2859cc7e0ac2fe4060be69ec3f"
+    },
+    {
+      "id": "cmn-ma2",
+      "file": "ma2.mp3",
+      "source": "64k/syllabs/cmn-ma2.mp3",
+      "sha256": "7a71fd0f32b4ca3457b311127ec35d4991c8f0ac8aa3003589bae7883a1a7676",
+      "sourceSha256": "d5a70e8c3970a93af83d63c64848e387f00f73f0a99f6390fc4b3ed27ee1ad22"
+    },
+    {
+      "id": "cmn-ma3",
+      "file": "ma3.mp3",
+      "source": "64k/syllabs/cmn-ma3.mp3",
+      "sha256": "571352b13b12d864cdfc95514732710b265022c820d22acc7c4a1b0a77342c19",
+      "sourceSha256": "43facf87d5b0c09c132f80dc2ed44f7dfc8821588594a318f962c01f02b65fc9"
+    },
+    {
+      "id": "cmn-ma4",
+      "file": "ma4.mp3",
+      "source": "64k/syllabs/cmn-ma4.mp3",
+      "sha256": "c5aa335fd969ea98d35512d9aed2ea2177d136abbd1f21f447628bd6f27d4a8a",
+      "sourceSha256": "f5bcdc8c05cd3db9b002b51a2455777e1ae73234650e2e478bd36ce0f99be29b"
+    },
+    {
+      "id": "cmn-ming1",
+      "file": "ming1.mp3",
+      "source": "64k/syllabs/cmn-ming1.mp3",
+      "sha256": "12253e5732d9665c19749bf603e9ae97894b53480034a1bf2d215388bc803820",
+      "sourceSha256": "b2ef4252d9e9446f032e536a51f7642064490520050f8e32cdb6f2169b060700"
+    },
+    {
+      "id": "cmn-ming2",
+      "file": "ming2.mp3",
+      "source": "64k/syllabs/cmn-ming2.mp3",
+      "sha256": "35db0d52ee4eb43eb7b723cdee54db09099c0cdaf03f9c7d4b93c0ed1744af6c",
+      "sourceSha256": "8ed61a5fee02ebe07b375492aa6383e3751ff183984e14f451a753473bef212f"
+    },
+    {
+      "id": "cmn-ming3",
+      "file": "ming3.mp3",
+      "source": "64k/syllabs/cmn-ming3.mp3",
+      "sha256": "6a39562e01523fc0108a1a1f002d2a9eef1d7213c84377d0719cfb788edb9cae",
+      "sourceSha256": "c6b55f2f2db8dc92f9d03b9655320e54af997a545d76873d2305df80ef5e2bdc"
+    },
+    {
+      "id": "cmn-ming4",
+      "file": "ming4.mp3",
+      "source": "64k/syllabs/cmn-ming4.mp3",
+      "sha256": "8c94ef1dd8d445c5c5a0120850dc107ca5f6bc2018e48b710255100b08a7c4ce",
+      "sourceSha256": "e5dd84220bb2ac286885cca69f32896ac73cc24b6bcfeaf232403394811967fc"
+    },
+    {
+      "id": "cmn-mu1",
+      "file": "mu1.mp3",
+      "source": "64k/syllabs/cmn-mu1.mp3",
+      "sha256": "6ec199003eff711f2bfae1056bc5574921d89e659bc6a5b2dff0e859db9f27f0",
+      "sourceSha256": "22b810988b21fae32d5779170d9246112d7934f3e3991daad7d5ed0be2f41879"
+    },
+    {
+      "id": "cmn-mu2",
+      "file": "mu2.mp3",
+      "source": "64k/syllabs/cmn-mu2.mp3",
+      "sha256": "0e609ca93a00d4c84d8f364ab071be00666d3361d8a5490979a23b5e68efa5db",
+      "sourceSha256": "52a65cb1c869d6eea7edf5115a59559b5ed6ba14d202ff69d9cd20839e5d6052"
+    },
+    {
+      "id": "cmn-mu3",
+      "file": "mu3.mp3",
+      "source": "64k/syllabs/cmn-mu3.mp3",
+      "sha256": "91185a134dbace6a803e7ffd9d3df3518a19af4fc0642eeecdf0f96fac3d27f5",
+      "sourceSha256": "6df7020d7134ac77eca3ae34261d133d574a1c180d3e91d85e9f1582cd2bcae3"
+    },
+    {
+      "id": "cmn-mu4",
+      "file": "mu4.mp3",
+      "source": "64k/syllabs/cmn-mu4.mp3",
+      "sha256": "121a9264682638f6c750cca072d3569b747cc3f55b928c6c0c419fe30382d865",
+      "sourceSha256": "ce16b52e705e0af16716b617ad5319aa14f164d63f48846f1028de89ad319666"
+    },
+    {
+      "id": "cmn-ni1",
+      "file": "ni1.mp3",
+      "source": "64k/syllabs/cmn-ni1.mp3",
+      "sha256": "e3a73dcdb0e1fb8e1bd736e7b9695f32282036ceb7ef46e9adda9b78860b271b",
+      "sourceSha256": "5f0389d8daf2c3d58a38cb2dc8c2961cc0a430487aeaff30835464df7890ad7f"
+    },
+    {
+      "id": "cmn-ni2",
+      "file": "ni2.mp3",
+      "source": "64k/syllabs/cmn-ni2.mp3",
+      "sha256": "104a0d177078fab4acce80e5aa53d84e4fdb863837c4d6d095c4f919dcb2a5af",
+      "sourceSha256": "682ba5fd2287d0af1d44c64e28c551c786d03e86165d9be23fd03c98be336b26"
+    },
+    {
+      "id": "cmn-ni3",
+      "file": "ni3.mp3",
+      "source": "64k/syllabs/cmn-ni3.mp3",
+      "sha256": "018641b1bc93932543dc1905c875f07b90b822a43de045b41d0053fe5ba02ecc",
+      "sourceSha256": "0cdb538793b73cdd13273e2ca9198179cd712272af87afc89647b63146f94f3b"
+    },
+    {
+      "id": "cmn-ni4",
+      "file": "ni4.mp3",
+      "source": "64k/syllabs/cmn-ni4.mp3",
+      "sha256": "227748bd378ce236ccbad8b79e458f65c49671e1f67cba5812111eff838a8b0c",
+      "sourceSha256": "c968f81f69a8e6da8be7412cc47c8d63f504e6bbc8fd974aca565dec72f19fd2"
+    },
+    {
+      "id": "cmn-pa1",
+      "file": "pa1.mp3",
+      "source": "64k/syllabs/cmn-pa1.mp3",
+      "sha256": "094ff5484e83c133161825e799a9f0ccd04e8941faa6611cd32705f54df16b49",
+      "sourceSha256": "021c2544b6e86cd8fd90573cf729afbac63dedf76a9f022369f31b97608ee6e9"
+    },
+    {
+      "id": "cmn-pa2",
+      "file": "pa2.mp3",
+      "source": "64k/syllabs/cmn-pa2.mp3",
+      "sha256": "24c24662098dd9c367ac4ebe1697f251fd49fea367cfa23d574f1e369c8df4d7",
+      "sourceSha256": "735d8a377be30bbe4f99e0c350aee2003b3a77b220c3cccd35b724939511ebfd"
+    },
+    {
+      "id": "cmn-pa3",
+      "file": "pa3.mp3",
+      "source": "64k/syllabs/cmn-pa3.mp3",
+      "sha256": "ae61f6684d374f981fd45d6e26898447f8a74baac2e9f2d1b6e1411e5acbafbe",
+      "sourceSha256": "a86c997fc27b73a33c463497085767ce229b68f8cadfafcf49e02c76adbb5665"
+    },
+    {
+      "id": "cmn-pa4",
+      "file": "pa4.mp3",
+      "source": "64k/syllabs/cmn-pa4.mp3",
+      "sha256": "594a2e53ba4704f58a2b7c706b97db7046923cffdb90ae84a9b354b625de839e",
+      "sourceSha256": "b5575bbcaf44ebc6d33f2d06d480e4b4b108ea70925bf901694713c770253cd3"
+    },
+    {
+      "id": "cmn-qi1",
+      "file": "qi1.mp3",
+      "source": "64k/syllabs/cmn-qi1.mp3",
+      "sha256": "23b420943b2e038313a468738533c78c65a99d1154e45c407d9bf584d06c1651",
+      "sourceSha256": "3b80a1a84a92f357b8e8856312c20164b7db5e24b9fe04fe2d14fb4cb5dc8017"
+    },
+    {
+      "id": "cmn-qi2",
+      "file": "qi2.mp3",
+      "source": "64k/syllabs/cmn-qi2.mp3",
+      "sha256": "94d218b52234632861f067bc8313d2476a1d7ce2ffc2c5a5c92bb4f18f570885",
+      "sourceSha256": "23d909b9fbf506e91fe61b7e151a76d1758dec6121b7cff30f9edf38f38fc993"
+    },
+    {
+      "id": "cmn-qi3",
+      "file": "qi3.mp3",
+      "source": "64k/syllabs/cmn-qi3.mp3",
+      "sha256": "cabdf1a48dedb03eb4944bb6174a01bf29b84f49770092693fbf6795ab14463d",
+      "sourceSha256": "e94036c756178d10335744a71aa898d43fcb7a43a272e646244ef95c158cb4f1"
+    },
+    {
+      "id": "cmn-qi4",
+      "file": "qi4.mp3",
+      "source": "64k/syllabs/cmn-qi4.mp3",
+      "sha256": "a58cda557922e345767658e55b71ce17564bb3f1581195bac66af3d44c8cd9b7",
+      "sourceSha256": "a82bd28b7ebcb8d2eaf5f39a75c94ba38e83e0f143922f4a5cddcea390db189b"
+    },
+    {
+      "id": "cmn-qing1",
+      "file": "qing1.mp3",
+      "source": "64k/syllabs/cmn-qing1.mp3",
+      "sha256": "1d8d7e709357e2c796eba8d3bfe1a8c510ff9af4eca48198207a00b4735ec09b",
+      "sourceSha256": "7f7537fdf7d311ed7c9b896637019a258fce273ef389d240da578bc8c797fbc4"
+    },
+    {
+      "id": "cmn-qing2",
+      "file": "qing2.mp3",
+      "source": "64k/syllabs/cmn-qing2.mp3",
+      "sha256": "2e9aa962fe98aa405a86a577592eeabc489a8591d647a71436dc05146b273068",
+      "sourceSha256": "779e2ea43b288618c58e1645f3388b6282b6082a832449df82db8dab793923e9"
+    },
+    {
+      "id": "cmn-qing3",
+      "file": "qing3.mp3",
+      "source": "64k/syllabs/cmn-qing3.mp3",
+      "sha256": "b8a33b037dd5a53d07812fa224f8aa73edc25a4afdf1e959620e574ab1d28998",
+      "sourceSha256": "2f51a2108c023523b4e6b27783298e7d61eba80468736c9a2e1431cdeabef970"
+    },
+    {
+      "id": "cmn-qing4",
+      "file": "qing4.mp3",
+      "source": "64k/syllabs/cmn-qing4.mp3",
+      "sha256": "e7377cc4c3ef53804dda1c3d0c1aaf7fff26f2a02b8560a95fd682b16dcc2626",
+      "sourceSha256": "fd0dff3a44c55baba7e857901693166709aeaa2956fa981dac2fd4fee1bfb5c3"
+    },
+    {
+      "id": "cmn-ren1",
+      "file": "ren1.mp3",
+      "source": "64k/syllabs/cmn-ren1.mp3",
+      "sha256": "3c8051cb58a7470a7e11d8c141c26babc723cbc6b687fecf3c4ea3d00c3991fe",
+      "sourceSha256": "5c38ccc6e1d3554d10ab9207ba4197691c965dc14c3b846c815174ca44d5cc80"
+    },
+    {
+      "id": "cmn-ren2",
+      "file": "ren2.mp3",
+      "source": "64k/syllabs/cmn-ren2.mp3",
+      "sha256": "e12f4b91e4a9edd99531fd044cc29a965e56370838c41da820eccb0cf308d3b5",
+      "sourceSha256": "ed8bddda616a3e30cbe0d2bf44263896f1211b8ca700f1dcd69bbe233e2916a0"
+    },
+    {
+      "id": "cmn-ren3",
+      "file": "ren3.mp3",
+      "source": "64k/syllabs/cmn-ren3.mp3",
+      "sha256": "20dffbe13864b1336620515f4c1557fd1340a14e8696ed9408491fb72f093588",
+      "sourceSha256": "c4e619bb7d3a626a249f33e97bfe3c2a65c861d631fb096a5f4e7e38f61f7ed8"
+    },
+    {
+      "id": "cmn-ren4",
+      "file": "ren4.mp3",
+      "source": "64k/syllabs/cmn-ren4.mp3",
+      "sha256": "d2dbdfe6b7d0e3618b45dec38014434bb75ee917d8a370014dcbca6a7d66d8ac",
+      "sourceSha256": "accaac41ea989f6ffa079b6d3be2cc08c35ec8fb8f70e9a27c5d626fe2ffa249"
+    },
+    {
+      "id": "cmn-ri1",
+      "file": "ri1.mp3",
+      "source": "64k/syllabs/cmn-ri1.mp3",
+      "sha256": "fb59a3dfa3aa5d0e6f8dd57caed27013e9c1beb9b69bc0f016905a69925571a1",
+      "sourceSha256": "d2db6c56007be25d120ccb26cc0f0f3e754c3cfb3d94ec71837c775dd4fc18e0"
+    },
+    {
+      "id": "cmn-ri2",
+      "file": "ri2.mp3",
+      "source": "64k/syllabs/cmn-ri2.mp3",
+      "sha256": "ee108834460c314d155fd65fa56a7eedc58ba3bcd0263b00005f32aba1116bb2",
+      "sourceSha256": "426767dba9f100b5e21a91e894f212713ba4dc8ada2eab57c7a2efda1510fff8"
+    },
+    {
+      "id": "cmn-ri3",
+      "file": "ri3.mp3",
+      "source": "64k/syllabs/cmn-ri3.mp3",
+      "sha256": "0dd2d25c82d484d8ea3572900d6789513a7311b4b5a2cacf63ad57d57899548e",
+      "sourceSha256": "4fe8996e86e66fc6b2cf8cf2a66bf485b5c6713a8c8b444948e9813475ece1f2"
+    },
+    {
+      "id": "cmn-ri4",
+      "file": "ri4.mp3",
+      "source": "64k/syllabs/cmn-ri4.mp3",
+      "sha256": "06d983e75a4d363682e1193887af5ac1aacdcae768948c08a8909d7bc091a7ab",
+      "sourceSha256": "1dd1a2b34d9d06801e40953f5c57104a6d43ad9f67d01f5b891702c3465366a5"
+    },
+    {
+      "id": "cmn-san1",
+      "file": "san1.mp3",
+      "source": "64k/syllabs/cmn-san1.mp3",
+      "sha256": "b2d5f074231a4517e905b63726856b7ebc7e46101e4e34dc6b92d458e62b8add",
+      "sourceSha256": "c4251f33b5e34a8d8aa5e6f9cf8e8ff0639828d9f14fcde3dd6be75426fe19a1"
+    },
+    {
+      "id": "cmn-san2",
+      "file": "san2.mp3",
+      "source": "64k/syllabs/cmn-san2.mp3",
+      "sha256": "d8c40341d8dec8d4e6257df154aabc7e4ef1b4008c6523beb37d4b411ed96290",
+      "sourceSha256": "146c53e7eddba4855c7cb7f976fa7f69c2cb4bc770eccb042adc62bd1c82865b"
+    },
+    {
+      "id": "cmn-san3",
+      "file": "san3.mp3",
+      "source": "64k/syllabs/cmn-san3.mp3",
+      "sha256": "592952e3303b60d889f8e354bde4f6389b9ff2396baa6c29c4e4aca4f9257ad6",
+      "sourceSha256": "a71e144ce030c86a0ad4f51a69eb61689fe013b027652230b283213f331af0bd"
+    },
+    {
+      "id": "cmn-san4",
+      "file": "san4.mp3",
+      "source": "64k/syllabs/cmn-san4.mp3",
+      "sha256": "73838adb18e1ca1527bb32f48d0c2fcc39c351d1e41caa4749bf16b9abb0f4dd",
+      "sourceSha256": "4ce32b13d457adec8e1833b52e77b9023a34d253e9eaa436e0fa2b714a7438b4"
+    },
+    {
+      "id": "cmn-shan1",
+      "file": "shan1.mp3",
+      "source": "64k/syllabs/cmn-shan1.mp3",
+      "sha256": "b1400a37be6c4459360e914d39d15af88f0358ad5f51edf90ed2d0f39958acff",
+      "sourceSha256": "e2b39c9bba85923a1a83cd98e0d72e45707013f80b8c84a5939a06fb584fba0d"
+    },
+    {
+      "id": "cmn-shan2",
+      "file": "shan2.mp3",
+      "source": "64k/syllabs/cmn-shan2.mp3",
+      "sha256": "eedb6d426338b481b1c1dbc1047b3705ccc96c588bbafa19ac589c601ee3608c",
+      "sourceSha256": "dcafc145432221070b06f351b7a0a97c6c19d0ed6a400be99648790f122c347b"
+    },
+    {
+      "id": "cmn-shan3",
+      "file": "shan3.mp3",
+      "source": "64k/syllabs/cmn-shan3.mp3",
+      "sha256": "906130eafc55b9fb5be29d584e7a2b450aacb8ad6c1d6a94c8564c51379ccbb8",
+      "sourceSha256": "bf4df7ecad850607898599ccd411a99346d8e219b459837bb53e9e2302a0315a"
+    },
+    {
+      "id": "cmn-shan4",
+      "file": "shan4.mp3",
+      "source": "64k/syllabs/cmn-shan4.mp3",
+      "sha256": "3e85d6b9d8b072fabe00782630c359e1045e1d71f1bba20e50ee67af82b939c6",
+      "sourceSha256": "7177c8702ff5a82d7dafc69d9e8b2b4a144a58cdf03c498e70d55edfdfe0e2f0"
+    },
+    {
+      "id": "cmn-shang1",
+      "file": "shang1.mp3",
+      "source": "64k/syllabs/cmn-shang1.mp3",
+      "sha256": "4626f563a0953280edd9fb9d82e8af0542b82ee755d04a1bb3f01a5fb4f54601",
+      "sourceSha256": "dc2852bdcfd007a62bff246b165154b026cffde23d745e82887a5fc2bc708980"
+    },
+    {
+      "id": "cmn-shang2",
+      "file": "shang2.mp3",
+      "source": "64k/syllabs/cmn-shang2.mp3",
+      "sha256": "c497dccd0ac239cffb6284c9163f2a75de3e10582415bfb7b78065e335cd9639",
+      "sourceSha256": "9566ee7838041cc9b23ae4d5c96234f2af4bc7bc422e8dbbd273db0147c97f4d"
+    },
+    {
+      "id": "cmn-shang3",
+      "file": "shang3.mp3",
+      "source": "64k/syllabs/cmn-shang3.mp3",
+      "sha256": "048c1d6f051453fc97a766244b6e4ca05eafe69048ea94443160b25eb6a327da",
+      "sourceSha256": "2f65f1f0cf843e314bfa9993adb28de38e7c955f61d8576fbac2f2ddd480ea8a"
+    },
+    {
+      "id": "cmn-shang4",
+      "file": "shang4.mp3",
+      "source": "64k/syllabs/cmn-shang4.mp3",
+      "sha256": "db7f53da3acbb97b5c5e97373cb1df5a861b95aae8a509079bf8622aac83c800",
+      "sourceSha256": "4409935c306a488dd778d33426b37a5770e7a42a9d799c8a91ce6739e9f48b7c"
+    },
+    {
+      "id": "cmn-shi1",
+      "file": "shi1.mp3",
+      "source": "64k/syllabs/cmn-shi1.mp3",
+      "sha256": "c3aec043fc019d880a3706c184a1af0643fc6838d0c2ba4c3cb6295430459c63",
+      "sourceSha256": "ca6519a8d9b249f22ef28896be6fcbc9ed7489980bcd7b00ca840bc18a59aeee"
+    },
+    {
+      "id": "cmn-shi2",
+      "file": "shi2.mp3",
+      "source": "64k/syllabs/cmn-shi2.mp3",
+      "sha256": "6552a91fad9c2d8308aa4c7e5bc2ff5e130b9ef29776ce414a9f11156d9db5f8",
+      "sourceSha256": "49c925abf9a95291662ad0ec5ff8ce07dbb668f0bf4b2d0926f5a4241f3bc723"
+    },
+    {
+      "id": "cmn-shi3",
+      "file": "shi3.mp3",
+      "source": "64k/syllabs/cmn-shi3.mp3",
+      "sha256": "6978a917b3bfa507525db3bec236080ca5ec47f59e2f78dcd1cf4920be1d0ae7",
+      "sourceSha256": "e871e5343f79a28cd12fd71427657e5c44af9cd989ce8e0a4ddec5676e09e32e"
+    },
+    {
+      "id": "cmn-shi4",
+      "file": "shi4.mp3",
+      "source": "64k/syllabs/cmn-shi4.mp3",
+      "sha256": "5f1b78c453dc43e44e246a59896e90a961b5bedc8758a8d857631bb11c102d5c",
+      "sourceSha256": "7fe9744e2cf3b9f1a865648ede04b0d34c59bf198129f5487ca5e23cda776823"
+    },
+    {
+      "id": "cmn-shu1",
+      "file": "shu1.mp3",
+      "source": "64k/syllabs/cmn-shu1.mp3",
+      "sha256": "592e5d30fd6fde7190674b1973271517167b963072f242f4378ea5e9a575e627",
+      "sourceSha256": "eb30c2b3893e5723a54e1e5688d891fe7b11fb34ec500d9c3f110de491c3da5d"
+    },
+    {
+      "id": "cmn-shu2",
+      "file": "shu2.mp3",
+      "source": "64k/syllabs/cmn-shu2.mp3",
+      "sha256": "3f94f659eee2d76dda01061b0d1f0155de00c261e2f0bcc272e49c8c06663bfa",
+      "sourceSha256": "4fdf2c916fe28e86c33229c67f94d04327a62915fb476329dc31e5b1772a9cdf"
+    },
+    {
+      "id": "cmn-shu3",
+      "file": "shu3.mp3",
+      "source": "64k/syllabs/cmn-shu3.mp3",
+      "sha256": "8bdbad6c629beee8134444c7bc01ecc88e3abb984a41f07e1b4754ffbdd4ecfb",
+      "sourceSha256": "b33062c0c8600818cf9960cdb8e9e24e5dc8dcad71fadccdce4c7143f52a9d86"
+    },
+    {
+      "id": "cmn-shu4",
+      "file": "shu4.mp3",
+      "source": "64k/syllabs/cmn-shu4.mp3",
+      "sha256": "6f84f87e2655d9d290f11f12f83bec03f014665ad19384776061803f3311d9c7",
+      "sourceSha256": "6387db7a214ce7465ab160b96a7f0303d9fd2d55b69ee26f49a90e497c9503b9"
+    },
+    {
+      "id": "cmn-shui1",
+      "file": "shui1.mp3",
+      "source": "64k/syllabs/cmn-shui1.mp3",
+      "sha256": "53f1fa4025d127553b8d91a2efce0c177e29c1d44358681ee2b7ae26ce23de3e",
+      "sourceSha256": "a559656bebbad0379bc266d00c473b1d9e19ab381b8670f3c761528cbf93ee24"
+    },
+    {
+      "id": "cmn-shui2",
+      "file": "shui2.mp3",
+      "source": "64k/syllabs/cmn-shui2.mp3",
+      "sha256": "482b4dc61627f83f16518082e7114072494d07a38281d4d7aced4c8cc3d50076",
+      "sourceSha256": "48a65db6bc0fb2c24032a411397645e8722f9f28b358555b09954518eb1985e8"
+    },
+    {
+      "id": "cmn-shui3",
+      "file": "shui3.mp3",
+      "source": "64k/syllabs/cmn-shui3.mp3",
+      "sha256": "096642f56e50e39decf71b70117212dbb5451062d3ac05a4623fe95d059c9788",
+      "sourceSha256": "0fba720c0b492453ee0c7785104ed25a65f52b8d6e031bd718a6805eb48d3876"
+    },
+    {
+      "id": "cmn-shui4",
+      "file": "shui4.mp3",
+      "source": "64k/syllabs/cmn-shui4.mp3",
+      "sha256": "bdb39859d5b236d376c18b64fbef51bfc3de3d1af7fced919e6c77160e078331",
+      "sourceSha256": "5cbba51d3884ae27bec615dbbaaa0b19094dfc237cd789cf50433bcbce7541e5"
+    },
+    {
+      "id": "cmn-si1",
+      "file": "si1.mp3",
+      "source": "64k/syllabs/cmn-si1.mp3",
+      "sha256": "a7182ea14439f5ad6ee2989e68b57e7060f6533494a331a95d501f5ed7498676",
+      "sourceSha256": "55a9017b026d6bad7b29543a583f9a6994daf44589542d03e34ff6b627eb7caf"
+    },
+    {
+      "id": "cmn-si2",
+      "file": "si2.mp3",
+      "source": "64k/syllabs/cmn-si2.mp3",
+      "sha256": "d74299614a595a42bf6ff750da8369fef836f1cf691e25d8c421961bfdd858c3",
+      "sourceSha256": "05b6f0a552e920296836228b304878ffb3dd6568bc0f4f1264d49f836562376a"
+    },
+    {
+      "id": "cmn-si3",
+      "file": "si3.mp3",
+      "source": "64k/syllabs/cmn-si3.mp3",
+      "sha256": "f2b7304a4efec86282de2fc45883acad93ed3ab6578a1e87004d99be7781d7a3",
+      "sourceSha256": "69eb28647e2c6bbb68426ed3e1a4f0a36026cd059821026b1393771fbb18ddfc"
+    },
+    {
+      "id": "cmn-si4",
+      "file": "si4.mp3",
+      "source": "64k/syllabs/cmn-si4.mp3",
+      "sha256": "2292359c3343745c2d3c02370788cfdaccff03c556e324f706e46f2e72644148",
+      "sourceSha256": "43ff8ab53a70395966d5398f5c938a3283853a8ff1c6044dd8edadde77a3f01d"
+    },
+    {
+      "id": "cmn-tian1",
+      "file": "tian1.mp3",
+      "source": "64k/syllabs/cmn-tian1.mp3",
+      "sha256": "ac1a506c9309f7a01f816f74ca78e7106fe714ae13193507432bc735d0f9cf0c",
+      "sourceSha256": "9f9b78aef55a384eb04729e8944c425d30c8541f19680a7beaf99f63679a969f"
+    },
+    {
+      "id": "cmn-tian2",
+      "file": "tian2.mp3",
+      "source": "64k/syllabs/cmn-tian2.mp3",
+      "sha256": "d862deb59e5dbcbcc85064d306c09f48e4a367ccd38e004cecae700e351967ea",
+      "sourceSha256": "ec5a7c95487f089a2c6db4436e3ad25ca7c797fb33451a55608129c5fe0998d0"
+    },
+    {
+      "id": "cmn-tian3",
+      "file": "tian3.mp3",
+      "source": "64k/syllabs/cmn-tian3.mp3",
+      "sha256": "134fc72067b1d5a7db293334f0be984d7c2136b9a87e1d3a3c1e71cf02516627",
+      "sourceSha256": "1e990393eb0e7fd2d5e75939761a97edb688e9920137b52b892e1429677df215"
+    },
+    {
+      "id": "cmn-tian4",
+      "file": "tian4.mp3",
+      "source": "64k/syllabs/cmn-tian4.mp3",
+      "sha256": "0dd1bc235fda8faaea09235cdb86e67f7f8120bf2396c06ad2b0d78202dbb43a",
+      "sourceSha256": "a86bf465333bafbd97e1f0107437ffbf75c7bfe89b27cfe132e692abab33fdd7"
+    },
+    {
+      "id": "cmn-tou1",
+      "file": "tou1.mp3",
+      "source": "64k/syllabs/cmn-tou1.mp3",
+      "sha256": "22e49f91675f7e1474e79ff9cc3645697524a44d3731d35606edb97d6d8b60d3",
+      "sourceSha256": "af9c6006316a6b056b9f5e44b1d7316316a24f4382712fffd6c66b0559fe322f"
+    },
+    {
+      "id": "cmn-tou2",
+      "file": "tou2.mp3",
+      "source": "64k/syllabs/cmn-tou2.mp3",
+      "sha256": "803e4cbd345efafc1144004b2db868bc882cc3f31323bf3a2d7f8f9fd104bed4",
+      "sourceSha256": "d1be4cb8f57956fb12e3e5166b3145c734a051e180e085598d9f4d525adf9509"
+    },
+    {
+      "id": "cmn-tou3",
+      "file": "tou3.mp3",
+      "source": "64k/syllabs/cmn-tou3.mp3",
+      "sha256": "3eea478a4c93d0cda06df9a84d51171ca0279916c7e0163d42340d84d933dc0e",
+      "sourceSha256": "c0cb13fef4b7bfeaea7e2938b90016d9df71f8446b5670f89daa66887916557e"
+    },
+    {
+      "id": "cmn-tou4",
+      "file": "tou4.mp3",
+      "source": "64k/syllabs/cmn-tou4.mp3",
+      "sha256": "95d32c60c98c5ff2ffdd395376b6f29d9f45621581bdeefcce34bf3039c66c58",
+      "sourceSha256": "85aac705de83817173beab6b55b85f160cc9010904e02f72d1b21a826b6cb77b"
+    },
+    {
+      "id": "cmn-wo1",
+      "file": "wo1.mp3",
+      "source": "64k/syllabs/cmn-wo1.mp3",
+      "sha256": "27209509223010844568369516840816d3e6fc89b4df5d7eec498c665bc6a051",
+      "sourceSha256": "a55ab671d5e68313ee4b78ef19d53c799219d2090eef64c42e5a945731400a3b"
+    },
+    {
+      "id": "cmn-wo2",
+      "file": "wo2.mp3",
+      "source": "64k/syllabs/cmn-wo2.mp3",
+      "sha256": "6db2cb2c1efc99c8e80744033fd30066dc4a4edec87c43433e2f147010b38b6a",
+      "sourceSha256": "c20c486e905e361896462bccb64c6b91d2a3cdf4ce5c774e941f1e6005b94bad"
+    },
+    {
+      "id": "cmn-wo3",
+      "file": "wo3.mp3",
+      "source": "64k/syllabs/cmn-wo3.mp3",
+      "sha256": "6742376544cafd5af54a0d47d2faf3bdde825881d51537ae5b29f30ad71ee88f",
+      "sourceSha256": "61ce3c6ada9917323c13b758275374f2918fb54477ce85ae0d9c39c176205890"
+    },
+    {
+      "id": "cmn-wo4",
+      "file": "wo4.mp3",
+      "source": "64k/syllabs/cmn-wo4.mp3",
+      "sha256": "e57ffb2287c89756f48fd65be019fe6cf724aaaa3bf5bb90bb7f78daa22f3313",
+      "sourceSha256": "c7ee5d40e3abee1521c0fbe70ee17a7add6b57f611aa2fe5c46172a62fb79a17"
+    },
+    {
+      "id": "cmn-xiang1",
+      "file": "xiang1.mp3",
+      "source": "64k/syllabs/cmn-xiang1.mp3",
+      "sha256": "b37f9f55846653ca1a4fb63a7f21bcf338d4b39ec077d5da2a9dc077034b4aef",
+      "sourceSha256": "3e798b4705912cd728dc44d91a7f2f682bb9920a3ca6ad79ce2944d43b1b78df"
+    },
+    {
+      "id": "cmn-xiang2",
+      "file": "xiang2.mp3",
+      "source": "64k/syllabs/cmn-xiang2.mp3",
+      "sha256": "b1168c14a0a4600e876c98f14f37461f20be206155083149678d4ca9d54f1bbb",
+      "sourceSha256": "33e4d75682c3fb45345ecb86bfbbcbb6ebb12857e1171978c1e31887917b3edc"
+    },
+    {
+      "id": "cmn-xiang3",
+      "file": "xiang3.mp3",
+      "source": "64k/syllabs/cmn-xiang3.mp3",
+      "sha256": "160e0bb3380f5d5539cb76a015785667911b8ca880deb63460c3296595c54acc",
+      "sourceSha256": "5cbfe9d3156bfb49ca63b35e517dfe5075784d012b4c711f92793fa5d701404a"
+    },
+    {
+      "id": "cmn-xiang4",
+      "file": "xiang4.mp3",
+      "source": "64k/syllabs/cmn-xiang4.mp3",
+      "sha256": "9d101002e8ef3c4965111c80adc8e2dfa6eaf4a91ef6bd5e4cc920f6461275f3",
+      "sourceSha256": "32bf49032b7f0b6f988320375cfd21e863fa24e2f5a8568e8201fb154409461f"
+    },
+    {
+      "id": "cmn-xiao1",
+      "file": "xiao1.mp3",
+      "source": "64k/syllabs/cmn-xiao1.mp3",
+      "sha256": "586a21abdd11086c7053fbfeaa040f4a972ac864af84c70bd5e4ddd1b4bed0fc",
+      "sourceSha256": "9647a6aea89e485b18a84102d405faf5fe387b7edb9755ce18e355c72d79f380"
+    },
+    {
+      "id": "cmn-xiao2",
+      "file": "xiao2.mp3",
+      "source": "64k/syllabs/cmn-xiao2.mp3",
+      "sha256": "9ea0adca3fe83e93fd0fcaf4117b061705f42564d4c01e1a0f2c5cd06ba04547",
+      "sourceSha256": "7cd818bb198565304c3765750a803003464bd3f6ff5fb3664c81ee67f774791a"
+    },
+    {
+      "id": "cmn-xiao3",
+      "file": "xiao3.mp3",
+      "source": "64k/syllabs/cmn-xiao3.mp3",
+      "sha256": "6883d7fa215cead61d566d7a5ee000405134b2f793f5473d0f42d0058590e483",
+      "sourceSha256": "4c66859e2e487a1f2882a28953e3167e9b8e9077855dd7f251b13034f6b3025d"
+    },
+    {
+      "id": "cmn-xiao4",
+      "file": "xiao4.mp3",
+      "source": "64k/syllabs/cmn-xiao4.mp3",
+      "sha256": "0006ab67e4b6baa617a3abfd1fd8cf600d357ae4f3cf24b8eed12d0969d5498d",
+      "sourceSha256": "3fdc0fe00a9a4bfd3d06ef7ae13889eec08095b576afc3a0b7acabe2ebcfb763"
+    },
+    {
+      "id": "cmn-xin1",
+      "file": "xin1.mp3",
+      "source": "64k/syllabs/cmn-xin1.mp3",
+      "sha256": "6e86065f10454be2c394898b2cdf4ab9bd0f696a75f4eba9424f31d016d4e8bc",
+      "sourceSha256": "3be9866e41ddcbc14cd16e1277df2ee4e9013daacfa62dfc9445e5a20bb217db"
+    },
+    {
+      "id": "cmn-xin2",
+      "file": "xin2.mp3",
+      "source": "64k/syllabs/cmn-xin2.mp3",
+      "sha256": "7323a7e65cd4d9cadd8ea3e8c541ebb3bf8739673be6307cfa8fd175c2c4c29a",
+      "sourceSha256": "48d26d49160b62de90ba8937d5aa671d07dd5efe46cc5b13ef19ec875bd07fbe"
+    },
+    {
+      "id": "cmn-xin3",
+      "file": "xin3.mp3",
+      "source": "64k/syllabs/cmn-xin3.mp3",
+      "sha256": "34a3f8ad5f039c0daee18fdf549e2268ecd8e500a0c7911e3e2f6644880dcb25",
+      "sourceSha256": "92d571031121f3b1fa35687905d85dd3d3f9d53c27b89f9fb45acef089ab115e"
+    },
+    {
+      "id": "cmn-xin4",
+      "file": "xin4.mp3",
+      "source": "64k/syllabs/cmn-xin4.mp3",
+      "sha256": "3f69daa7f9db511282d09536b8026032b8eba0c07014349076086747b51d54d7",
+      "sourceSha256": "b241b714a467c43961f92c2ca279cd55e64a484ce53338e84ba8c6e26fefa320"
+    },
+    {
+      "id": "cmn-yan1",
+      "file": "yan1.mp3",
+      "source": "64k/syllabs/cmn-yan1.mp3",
+      "sha256": "f43d93378004e3f03474137475a53cc7606b71e6671afe08671a79f316b6170c",
+      "sourceSha256": "738d0f2f410155f4c07d4db0e69dc92e0ce0f818afbd5678ec2bcc49983122a8"
+    },
+    {
+      "id": "cmn-yan2",
+      "file": "yan2.mp3",
+      "source": "64k/syllabs/cmn-yan2.mp3",
+      "sha256": "fc718d848b18a04fdac0de891e1d01c4d8145e2bdb8a076d45e3d717cd8b0d90",
+      "sourceSha256": "7e496b7cb91832463465aa67088e728b8d5a667fd3279db7e53e2042c09d1200"
+    },
+    {
+      "id": "cmn-yan3",
+      "file": "yan3.mp3",
+      "source": "64k/syllabs/cmn-yan3.mp3",
+      "sha256": "867609d1b187cdbe9e260e94cf43e4ab109fe6539faf2e5307a691a250323ea2",
+      "sourceSha256": "1da8ffcfb87dca8bb9b669009465848f5f691b54e66520e8c80761282dccef3a"
+    },
+    {
+      "id": "cmn-yan4",
+      "file": "yan4.mp3",
+      "source": "64k/syllabs/cmn-yan4.mp3",
+      "sha256": "5ece4b569b9520c93c06ced24755dbb9e562101fe61447f0b0136f90f8ba1335",
+      "sourceSha256": "9a99a9a52242506279cc64ae649196a38861f35f19298283ab4a370fc82dad40"
+    },
+    {
+      "id": "cmn-yi1",
+      "file": "yi1.mp3",
+      "source": "64k/syllabs/cmn-yi1.mp3",
+      "sha256": "84b27095ce13b5ce0ef311f247246d259249598cf15e8cdd7a3302600c0f4c90",
+      "sourceSha256": "36540ca523dcddcfd1f09e59f1386f576dfe4142cd22494e49d82b604ca045c6"
+    },
+    {
+      "id": "cmn-yi2",
+      "file": "yi2.mp3",
+      "source": "64k/syllabs/cmn-yi2.mp3",
+      "sha256": "d33a263787c180962fc1225a8e6717c75fa156e8dcac645267656d6d4862d9f7",
+      "sourceSha256": "b4153aefee0cbfbcd273b4678686da577e356f491fcbaea1bb78128492000b72"
+    },
+    {
+      "id": "cmn-yi3",
+      "file": "yi3.mp3",
+      "source": "64k/syllabs/cmn-yi3.mp3",
+      "sha256": "7b6d5fc003fffc353ff5511936dbfe10fa182d777419158e8545c49ee0a4e290",
+      "sourceSha256": "411ded4463c24428156b2b914787062af4b4b726f9c0f7f727a5e21d1b5b9c06"
+    },
+    {
+      "id": "cmn-yi4",
+      "file": "yi4.mp3",
+      "source": "64k/syllabs/cmn-yi4.mp3",
+      "sha256": "db021e3a918c92ee1fb96740ecff2894c4be481a67c8aefffe63c76c3cc702ac",
+      "sourceSha256": "8c4518c8689657e024a3984ac9c871a91c08e737569774d44bf0e5dcee69f368"
+    },
+    {
+      "id": "cmn-you1",
+      "file": "you1.mp3",
+      "source": "64k/syllabs/cmn-you1.mp3",
+      "sha256": "c603a6c5c13d3afd6806aad0289ba04824c08f7a7266f63d8d764e35b4d5a930",
+      "sourceSha256": "477257dd430b382531955b9eeef26d7647ea6d878fa0afdae728a3cb3cf9166e"
+    },
+    {
+      "id": "cmn-you2",
+      "file": "you2.mp3",
+      "source": "64k/syllabs/cmn-you2.mp3",
+      "sha256": "ad948960e3ab8a252f3482272fda4a5961c0c59e58a165510175dd96d8bcd811",
+      "sourceSha256": "1b59f360a5625dac442136780308cccf45ebc72e42eb4dddb2d5ac06747d8c01"
+    },
+    {
+      "id": "cmn-you3",
+      "file": "you3.mp3",
+      "source": "64k/syllabs/cmn-you3.mp3",
+      "sha256": "bc7fb17a4883b9c8b03420a5c7eecec97473f50adb82e13fa2d157d5a2cc4436",
+      "sourceSha256": "8f3fe2034bf6b225dfcc75488231a03c578e63c4dab447389dc6d26dcae95ed0"
+    },
+    {
+      "id": "cmn-you4",
+      "file": "you4.mp3",
+      "source": "64k/syllabs/cmn-you4.mp3",
+      "sha256": "2c5a7244e531754d18d7097bcd20691d4e8309b49716ab859703299de954d289",
+      "sourceSha256": "1455ff359a3a3e62892dcb0d52b10092fc1393b09ba7195c1c6b9a30e181805a"
+    },
+    {
+      "id": "cmn-yue1",
+      "file": "yue1.mp3",
+      "source": "64k/syllabs/cmn-yue1.mp3",
+      "sha256": "6b4554e9ee6905d59a4e7e01f15bfb4c4c9ea446984c8aa585d4520cd840c32c",
+      "sourceSha256": "3c286e8f3501f2470f1e5a34b45aef01274292ead2777d985982c8aaf3499010"
+    },
+    {
+      "id": "cmn-yue2",
+      "file": "yue2.mp3",
+      "source": "64k/syllabs/cmn-yue2.mp3",
+      "sha256": "a8a6814214fc20aa4928e38ef0bca511fd9a29af5815aa9a8c89f9fe8a4e1b98",
+      "sourceSha256": "cc171405aed21aa010ef12f79bd11347f823313d27964781fcb45e611cd4d4d4"
+    },
+    {
+      "id": "cmn-yue3",
+      "file": "yue3.mp3",
+      "source": "64k/syllabs/cmn-yue3.mp3",
+      "sha256": "f7b694e7636649a08bbe662a1280eb9067320700f2e22d572f1def2aaa1529fd",
+      "sourceSha256": "15222c2ea74f435c9f6921d0da450b95e09634f9accdaa23080711c81dc973b6"
+    },
+    {
+      "id": "cmn-yue4",
+      "file": "yue4.mp3",
+      "source": "64k/syllabs/cmn-yue4.mp3",
+      "sha256": "81af5b23ae6894e4706d7909ab7b56d69abcfbf10c5ce893413ca8f3098f633e",
+      "sourceSha256": "7a69bb511c0a1031814a8b35e98298e6818c95bf07d653f720bef65681c7bb3d"
+    },
+    {
+      "id": "cmn-zhe1",
+      "file": "zhe1.mp3",
+      "source": "64k/syllabs/cmn-zhe1.mp3",
+      "sha256": "59bbcbbdcc5c64473bcc643d31f22b863543730c6697fc6b283eee09a57c1861",
+      "sourceSha256": "fad62342360408a8feea4ad81fc3034efd93cb9992d84d68fa851d8e2888f976"
+    },
+    {
+      "id": "cmn-zhe2",
+      "file": "zhe2.mp3",
+      "source": "64k/syllabs/cmn-zhe2.mp3",
+      "sha256": "9f9b60a785f63a841088621236438c3c258349f61dfa68a43cbf7db60495963b",
+      "sourceSha256": "c9af553e3fe9ce5308d4e761b9277d53e747f503e40690e01874268655ae9cd9"
+    },
+    {
+      "id": "cmn-zhe3",
+      "file": "zhe3.mp3",
+      "source": "64k/syllabs/cmn-zhe3.mp3",
+      "sha256": "0be29fde828ace6dbd8eb3f434f90589d6f8670c10eabd62bfe477630fb4e840",
+      "sourceSha256": "7ca8ab03e382653e4b25671ed229010fd434e7334d0c4b7f16763f0f86d79c63"
+    },
+    {
+      "id": "cmn-zhe4",
+      "file": "zhe4.mp3",
+      "source": "64k/syllabs/cmn-zhe4.mp3",
+      "sha256": "342655540eb99ce7fcc5d155cda01317bf01552fa2d9ef8d757b4db51a41889f",
+      "sourceSha256": "91ae6950815bff8dfa3f233414441e8046fba4bba86aa49e2005456baa32bec9"
+    },
+    {
+      "id": "cmn-今天",
+      "file": "今天.mp3",
+      "source": "64k/hsk/cmn-今天.mp3",
+      "sha256": "b8458b9927348610fec19cb8701a235c29f3bf3110ffa7a40072cf2fda5912cc"
+    },
+    {
+      "id": "cmn-吗",
+      "file": "吗.mp3",
+      "source": "64k/hsk/cmn-吗.mp3",
+      "sha256": "c8be94ee926dbc33079794882a3e88b3df4d3c97b9f3f59778dcc40649176dd7"
+    },
+    {
+      "id": "cmn-大人",
+      "file": "大人.mp3",
+      "source": "64k/hsk/cmn-大人.mp3",
+      "sha256": "3207d79dad02b89beff04c2bedf2791904f482aeeb0a45daaa41d4e3871af69e"
+    },
+    {
+      "id": "cmn-天气",
+      "file": "天气.mp3",
+      "source": "64k/hsk/cmn-天气.mp3",
+      "sha256": "64cfc2c385eafcb1fb6e72b8d0c92519706f73bfb0c443d3f413ac9c19cf504e"
+    },
+    {
+      "id": "cmn-山水",
+      "file": "山水.mp3",
+      "source": "64k/hsk/cmn-山水.mp3",
+      "sha256": "71971d59afa3b690baf7a50bba8a3f5e9ef0b581404db8a605af5361246d89b1"
+    },
+    {
+      "id": "cmn-心情",
+      "file": "心情.mp3",
+      "source": "64k/hsk/cmn-心情.mp3",
+      "sha256": "4e7ec2af233c5fbc9e8b3db741c313a3e13459b9a01ce240aa1236dce9250635"
+    },
+    {
+      "id": "cmn-明天",
+      "file": "明天.mp3",
+      "source": "64k/hsk/cmn-明天.mp3",
+      "sha256": "0f658d8009146c3b4309cd8caa33d612ff6936623dd6e7b0ef4ec4dcac4c8fe3"
+    },
+    {
+      "id": "cmn-晴天",
+      "file": "晴天.mp3",
+      "source": "64k/hsk/cmn-晴天.mp3",
+      "sha256": "b142eb233d4928dd00490cbe38105818605f10bcd9a685d24499ccd2b4399753"
+    },
+    {
+      "id": "cmn-月亮",
+      "file": "月亮.mp3",
+      "source": "64k/hsk/cmn-月亮.mp3",
+      "sha256": "989347d37c34c46d6c7f03eb2c567eb1df1fb0cde5ea73f8a60943db6e867480"
+    },
+    {
+      "id": "cmn-木头",
+      "file": "木头.mp3",
+      "source": "64k/hsk/cmn-木头.mp3",
+      "sha256": "afb28508119898a32b096377dc31ee85bf4a86062cabdcb93df22220dbad9b41"
+    },
+    {
+      "id": "cmn-树木",
+      "file": "树木.mp3",
+      "source": "64k/hsk/cmn-树木.mp3",
+      "sha256": "89bdf14855eb9cdd0ca51a52e33a1a2547514cd684c64ee4a8e8c9e203f1fec3"
+    },
+    {
+      "id": "cmn-树林",
+      "file": "树林.mp3",
+      "source": "64k/hsk/cmn-树林.mp3",
+      "sha256": "e6bcbd7d2197d00051629acb9e0c161ade9ecbbee2e17f016469dc2c979018ed"
+    },
+    {
+      "id": "cmn-火山",
+      "file": "火山.mp3",
+      "source": "64k/hsk/cmn-火山.mp3",
+      "sha256": "e1b8e389a571edc11e86ae304efc733151efc84dec9946c3d3dce07cb6c8784a"
+    },
+    {
+      "id": "cmn-的",
+      "file": "的.mp3",
+      "source": "64k/hsk/cmn-的.mp3",
+      "sha256": "ee8086dd0da0ccd3ed24523e3db183044499d499266ed5413198bc7f4762914f"
+    },
+    {
+      "id": "cmn-眼睛",
+      "file": "眼睛.mp3",
+      "source": "64k/hsk/cmn-眼睛.mp3",
+      "sha256": "2ef694283f2c57407161567e7b0bc123b70e0323f94400b2ba6631e5f9f24ba1"
+    },
+    {
+      "id": "cmn-这里",
+      "file": "这里.mp3",
+      "source": "64k/hsk/cmn-这里.mp3",
+      "sha256": "bc1297517fd3f4b8602507e2fe7352063f42bef9a35a1aea7f5b8c726aa2fab9"
+    }
+  ]
+}

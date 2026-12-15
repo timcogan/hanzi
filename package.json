@@ -1,0 +1,38 @@
+{
+  "name": "hanzi",
+  "version": "0.1.0",
+  "description": "Self-paced Mandarin character lessons in English and Spanish.",
+  "private": true,
+  "license": "MIT",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "validate": "tsx scripts/validate.ts",
+    "check": "tsc --noEmit",
+    "test": "tsx --test src/**/*.test.ts tests/*.test.ts tests/*.test.mjs",
+    "build": "npm run validate && npm run check && vite build && node scripts/site.mjs",
+    "preview": "vite preview",
+    "test:e2e": "playwright test"
+  },
+  "dependencies": {
+    "@fontsource-variable/dm-sans": "^5.3.1",
+    "@fontsource-variable/newsreader": "^5.3.1",
+    "@fontsource/ma-shan-zheng": "^5.3.2",
+    "lucide-react": "^1.91.0",
+    "pitchy": "^4.1.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
+    "@playwright/test": "^1.61.1",
+    "@types/node": "^26.6.12",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "playwright-core": "^1.61.1",
+    "prettier": "^3.10.3",
+    "tsx": "^4.23.16",
+    "typescript": "^7.0.2",
+    "vite": "^8.4.3"
+  }
+}

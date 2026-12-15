@@ -1,0 +1,198 @@
+{
+  "version": 1,
+  "license": "CC-BY-SA-4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "review": "draft",
+  "assistance": "AI-assisted adaptation and original educational content. Human linguistic and audio review pending.",
+  "checked": "2026-12-14",
+  "sources": [
+    {
+      "id": "mandarin",
+      "title": "Hanzi starter curriculum",
+      "attribution": "Mandarin contributors",
+      "url": "https://hanzi.cogan.dev/about",
+      "license": "CC-BY-SA-4.0",
+      "use": "Original bilingual materials, teaching sequence, glosses and invented mnemonics"
+    },
+    {
+      "id": "cc-cedict",
+      "title": "CC-CEDICT Chinese-English dictionary",
+      "attribution": "CC-CEDICT contributors, published by MDBG. Referenced work CEDICT © 1997, 1998 Paul Andrew Denisowski.",
+      "url": "https://www.mdbg.net/chinese/dictionary?page=cc-cedict",
+      "download": "https://www.mdbg.net/chinese/export/cedict/cedict_1_0_ts_utf-8_mdbg.txt.gz",
+      "date": "2026-12-14T02:06:03Z",
+      "entries": 125589,
+      "sha256": "1734cbc5052cd735adc3bc454df5461e4edac29c3de0e2d9817c34be649f4d61",
+      "license": "CC-BY-SA-4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "use": "Filtered and ranked entries, kept paired written forms and one shortened English gloss, converted numbered pinyin to lowercase syllables with tone marks. Distributed under the same license."
+    },
+    {
+      "id": "moe-tw-zaota",
+      "title": "教育部《國語辭典簡編本》, 糟蹋",
+      "url": "https://dict.concised.moe.edu.tw/dictView.jsp?ID=37117&q=1",
+      "license": "NOASSERTION",
+      "use": "Reference only. Checked the reading of 糟蹋 in an original example. No definitions or examples imported."
+    },
+    {
+      "id": "unihan",
+      "title": "Unicode Han Database 17.0.0",
+      "datasetNotice": "© 2025 Unicode®, Inc. Unicode and the Unicode Logo are registered trademarks of Unicode, Inc. in the U.S. and other countries.",
+      "attribution": "Copyright © 1991-2026 Unicode, Inc.",
+      "url": "https://www.unicode.org/Public/17.0.0/ucd/Unihan.zip",
+      "sha256": "f7a48b2b545acfaa77b2d607ae28747404ce02baefee16396c5d2d7a8ef34b5e",
+      "radicalsUrl": "https://www.unicode.org/Public/17.0.0/ucd/CJKRadicals.txt",
+      "radicalsSha256": "826f83be25cd18fb8a5015a514704504e1982e840ea14d058bf583e1cc620c83",
+      "license": "Unicode-3.0",
+      "licenseUrl": "https://www.unicode.org/license.txt",
+      "notice": "UNICODE-LICENSE.txt",
+      "use": "Referenced by code point. Selected and localized readings, glosses, radicals and variants. Simplified counts from kTotalStrokes. The common character index includes kTGH positions 2013:1 through 2013:3500, first kMandarin reading, additional kTGHZ2013 readings, raw English kDefinition when present and non-self kTraditionalVariant alternatives. The separate ID list uses kHanyuPinlu counts."
+    },
+    {
+      "id": "zdic-readings",
+      "title": "Hanzi dictionary reading checks",
+      "url": "https://zdic.net/",
+      "entries": ["https://zdic.net/hans/地", "https://zdic.net/hans/著", "https://zdic.net/hans/着"],
+      "license": "NOASSERTION",
+      "use": "Reference only. Checked which senses correspond to de, zhù and zhe. No text, media or dataset imported."
+    },
+    {
+      "id": "zdic-aluminum",
+      "title": "Hanzi dictionary, 铝",
+      "url": "https://zdic.net/hans/%E9%93%9D",
+      "license": "NOASSERTION",
+      "use": "Reference only. Confirmed the element represented by 铝 for an original English and Spanish label outside the Unihan rows."
+    },
+    {
+      "id": "dong",
+      "title": "Chinese Character Wiki",
+      "attribution": "Chinese Character Wiki contributors, Dong Chinese",
+      "url": "https://www.dong-chinese.com/wiki",
+      "license": "CC-BY-SA-4.0",
+      "use": "Adapted and translated selected origin notes. Encoded selected component functions as edges. Article links in history and structure."
+    },
+    {
+      "id": "wiktionary",
+      "title": "English Wiktionary, Chinese entries",
+      "attribution": "Wiktionary contributors",
+      "url": "https://en.wiktionary.org/",
+      "license": "CC-BY-SA-4.0",
+      "terms": "https://foundation.wikimedia.org/wiki/Policy:Terms_of_Use#7._Licensing_of_Content",
+      "use": "Checked word pronunciations and selected modern glyph structures. Selected senses and regional variants, shortened and translated glosses. Article links in lexical and structure."
+    },
+    {
+      "id": "oxford",
+      "title": "Elementary Chinese Grammar, University of Oxford (2011)",
+      "url": "https://www.ctcfl.ox.ac.uk/media/pages/pdf/lang-work_grammar-database_grammar-database-for-hard-copy.pdf",
+      "license": "NOASSERTION",
+      "use": "Reference only. Consulted sections on questions, short answers, time words and dates. No material imported."
+    }
+  ],
+  "collections": {
+    "common": {
+      "sources": ["unihan"],
+      "glossFallback": {"铝":{"sources":["mandarin","zdic-aluminum"],"license":"CC-BY-SA-4.0","review":"dictionary check, pending editorial review"}},
+      "license": "Unicode-3.0",
+      "review": "Automated extraction and integrity checks. Dictionary reference only. Human linguistic review pending.",
+      "table": "https://www.unicode.org/reports/tr38/tr38-40.html#kTGH",
+      "count": 3500,
+      "frequency": {
+        "property": "https://www.unicode.org/reports/tr38/tr38-40.html#kHanyuPinlu",
+        "method": "Sum counts over all readings per character, descending. Break ties in kTGH order and append missing entries in kTGH order. The app moves the guided lessons to the front in teaching order.",
+        "withCounts": 2755,
+        "withoutCounts": 745,
+        "idsSha256": "f4f0a1cd3020db3d245fb32cf9d968c8013c9305706c454331a2fc986649902c"
+      },
+      "rowsSha256": "80d30ed6ef4b75a42077b4dd24403fdecbc50e738fda9b2428d81c8b557430af"
+    },
+    "wordContext": {
+      "sources": ["cc-cedict", "unihan"],
+      "license": "CC-BY-SA-4.0",
+      "review": "Automatically selected dictionary references, pending human review.",
+      "file": "src/data/word-context.json",
+      "count": 3485,
+      "sha256": "3589ef1362b5f8b0ec33b99e0c04223cde5ab8784320b4b224ae83469f57d0f3"
+    },
+    "reviewExamples": {
+      "sources": ["mandarin", "unihan", "moe-tw-zaota"],
+      "license": "CC-BY-SA-4.0",
+      "review": "Original AI-assisted bilingual phrases, pending human linguistic review.",
+      "file": "src/data/reviewExamples.ts",
+      "count": 54
+    },
+    "characters": {"sources":["unihan","dong","wiktionary","mandarin"],"review":"draft","mnemonic":"invented","origin":"source-adapted"},
+    "components": {"sources":["dong","wiktionary","mandarin"],"review":"draft"},
+    "readings": {"sources":["unihan","mandarin"],"review":"draft"},
+    "dictionaryLabels": {"sources":["unihan","mandarin","zdic-readings"],"review":"draft","use":"Selected bilingual senses for compact cards and illustrations. Raw definitions and alternate readings remain independent."},
+    "support": {"sources":["unihan","mandarin"],"review":"draft"},
+    "words": {"sources":["unihan","wiktionary","mandarin"],"review":"draft"},
+    "grammar": {"sources":["mandarin","oxford"],"review":"draft","type":"original"},
+    "sentences": {"sources":["mandarin"],"review":"draft","type":"original"},
+    "dialogues": {"sources":["mandarin"],"review":"draft","type":"original"},
+    "passages": {"sources":["mandarin"],"review":"draft","type":"original"}
+  },
+  "history": {
+    "木": "https://www.dong-chinese.com/wiki/木",
+    "山": "https://www.dong-chinese.com/wiki/山",
+    "水": "https://www.dong-chinese.com/wiki/水",
+    "火": "https://www.dong-chinese.com/wiki/火",
+    "日": "https://www.dong-chinese.com/wiki/日",
+    "月": "https://www.dong-chinese.com/wiki/月",
+    "口": "https://www.dong-chinese.com/wiki/口",
+    "人": "https://www.dong-chinese.com/wiki/人",
+    "林": "https://www.dong-chinese.com/wiki/林",
+    "大": "https://www.dong-chinese.com/wiki/大",
+    "你": "https://www.dong-chinese.com/wiki/你",
+    "吗": "https://www.dong-chinese.com/wiki/吗",
+    "喝": "https://www.dong-chinese.com/wiki/喝",
+    "想": "https://www.dong-chinese.com/wiki/想",
+    "茶": "https://www.dong-chinese.com/wiki/茶",
+    "清": "https://www.dong-chinese.com/wiki/清",
+    "晴": "https://www.dong-chinese.com/wiki/晴",
+    "情": "https://www.dong-chinese.com/wiki/情",
+    "请": "https://www.dong-chinese.com/wiki/请",
+    "睛": "https://www.dong-chinese.com/wiki/睛"
+  },
+  "structure": {
+    "林": "https://www.dong-chinese.com/wiki/林",
+    "明": "https://www.dong-chinese.com/wiki/明",
+    "天": "https://www.dong-chinese.com/wiki/天",
+    "你": "https://www.dong-chinese.com/wiki/你",
+    "好": "https://www.dong-chinese.com/wiki/好",
+    "吗": "https://www.dong-chinese.com/wiki/吗",
+    "是": "https://en.wiktionary.org/wiki/是",
+    "有": "https://en.wiktionary.org/wiki/有",
+    "喝": "https://www.dong-chinese.com/wiki/喝",
+    "想": "https://www.dong-chinese.com/wiki/想",
+    "茶": "https://en.wiktionary.org/wiki/茶",
+    "青": "https://en.wiktionary.org/wiki/青",
+    "清": "https://www.dong-chinese.com/wiki/清",
+    "晴": "https://www.dong-chinese.com/wiki/晴",
+    "情": "https://www.dong-chinese.com/wiki/情",
+    "请": "https://www.dong-chinese.com/wiki/请",
+    "睛": "https://www.dong-chinese.com/wiki/睛"
+  },
+  "lexical": {
+    "木头": "https://en.wiktionary.org/wiki/木頭",
+    "树木": "https://en.wiktionary.org/wiki/樹木",
+    "山水": "https://en.wiktionary.org/wiki/山水",
+    "火山": "https://en.wiktionary.org/wiki/火山",
+    "日月": "https://en.wiktionary.org/wiki/日月",
+    "月亮": "https://en.wiktionary.org/wiki/月亮",
+    "口": "https://en.wiktionary.org/wiki/口",
+    "大人": "https://en.wiktionary.org/wiki/大人",
+    "树林": "https://en.wiktionary.org/wiki/樹林",
+    "大夫": "https://en.wiktionary.org/wiki/大夫",
+    "小山": "https://en.wiktionary.org/wiki/小山",
+    "明天": "https://en.wiktionary.org/wiki/明天",
+    "天气": "https://en.wiktionary.org/wiki/天氣",
+    "你好": "https://en.wiktionary.org/wiki/你好",
+    "今天": "https://en.wiktionary.org/wiki/今天",
+    "青草": "https://en.wiktionary.org/wiki/青草",
+    "清水": "https://en.wiktionary.org/wiki/清水",
+    "晴天": "https://en.wiktionary.org/wiki/晴天",
+    "心情": "https://en.wiktionary.org/wiki/心情",
+    "眼睛": "https://en.wiktionary.org/wiki/眼睛",
+    "这里": "https://en.wiktionary.org/wiki/這裡"
+  }
+}
