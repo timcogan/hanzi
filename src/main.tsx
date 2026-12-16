@@ -1,4 +1,4 @@
-import { useState, useEffect, useRef } from 'react'
+import { useState, useEffect, useLayoutEffect, useRef } from 'react'
 import { createRoot } from 'react-dom/client'
 import { BookOpen, Layers, Search, Globe, ChevronDown, Settings, Check } from 'lucide-react'
 import '@fontsource-variable/dm-sans'
@@ -231,13 +231,19 @@ function App() {
     const target = cards || document.getElementById('main')
     target?.focus({ preventScroll: true })
   }, [locationKey, path])
-  useEffect(() => {
+  useLayoutEffect(() => {
     const media = matchMedia('(prefers-color-scheme: dark)')
+    const root = document.documentElement
+    const colors = document.querySelectorAll<HTMLMetaElement>('meta[name="theme-color"]')
     const apply = () => {
-      document.documentElement.dataset.theme =
-        p.settings.theme === 'system' ? (media.matches ? 'dark' : 'light') : p.settings.theme
+      const { theme } = p.settings
+      root.dataset.theme = theme === 'system' ? (media.matches ? 'dark' : 'light') : theme
+      // The initial media queries follow the phone. A saved preference can override it.
+      const paper = getComputedStyle(root).getPropertyValue('--paper').trim()
+      for (const color of colors) color.content = paper
     }
     apply()
+    if (p.settings.theme !== 'system') return
     media.addEventListener('change', apply)
     return () => media.removeEventListener('change', apply)
   }, [p.settings.theme])
