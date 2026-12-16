@@ -19,7 +19,7 @@ When a review is due, a link opens an optional self-assessment. Character recogn
 
 Expand the character list in **Review** to see your selections. To add more characters, open **Learn** and choose **Add to review** (+) on a card. Explore also has this control on its result cards. Using + alone leaves the learned count unchanged.
 
-At the end of a lesson or dictionary card, **Done** (**Listo** in Spanish) adds the character to Review and opens the next unseen character without recording a rating. Selecting a word or reading a grammar note inside the lesson leaves those items off the schedule. Rating a new character skill also adds the character automatically unless you previously removed it.
+At the end of a lesson or dictionary card, **Done** (**Listo** in Spanish) adds the character to Review and opens the next unfinished lesson without recording a rating. Selecting a word or reading a grammar note inside the lesson leaves those items off the schedule. Rating a new character skill also adds the character automatically unless you previously removed it.
 
 Remove a character from the expanded list and choose **Undo** if you change your mind. You can also remove characters from Learn, Explore or a character page. Removal excludes all its character skills from scheduled self-assessments. It preserves the saved intervals, history and retention estimates. Opening a lesson or attempting a bookmarked exercise leaves it off your list. To restore it, choose **Add to review** or finish the character with **Done**.
 
@@ -87,7 +87,7 @@ The [character goal](COMMON.md) shows how many distinct characters you have lear
 
 A character counts as **Learned** when you open its guided lesson or dictionary detail from Learn, Explore or **Go to Lesson**. Each character counts once across scripts and languages. An unopened character stays **New** even if you find it in a search, add it to Review, reveal the definition or practice it. Removing a character from Review leaves its learned status intact.
 
-Learn suggests the first unseen entry on the [3,500-character path](COMMON.md). **Done** looks ahead from the current character and wraps once to find unseen entries. Each newly opened lesson increments the count. When every character has been viewed, **Done** opens Review.
+Learn suggests the first lesson on the [3,500-character path](COMMON.md) you haven’t marked **Done**. If you’ve opened it before, choose **Continue lesson** to resume. **Done** looks ahead from the current character and wraps once to find unfinished lessons. When you finish the last one, **Done** opens Review.
 
 ## Data and recovery
 
@@ -99,13 +99,16 @@ Hanzi continues to store one JSON snapshot at `mandarin.progress.v1` in localSto
 | `settings` | Language, script, theme, pinyin, translation, and a `readingGoal` of 1–3,500 |
 | `cards` | Map keyed by `skill:id` with timestamps, total count, consecutive scheduled successes, ease and interval |
 | `viewedCharacters` | Unique IDs of characters whose lessons or dictionary details have been opened |
+| `completedCharacters` | Unique IDs of characters marked **Done** |
 | `removedCharacters` | Character IDs excluded from scheduled reviews |
 | `history` | Ordered attempts with ID, skill, rating and time |
 | `time` | Legacy study seconds by local date, preserved on import and export. Hanzi no longer tracks study duration. |
 
 For backups that predate `viewedCharacters`, the importer carries over IDs marked **Done** in `completedCharacters`. It also recovers unambiguous lesson visits from unrated recognition cards with no due date or with a `seen` timestamp earlier than `due`. A rating alone or an immediately queued card provides insufficient evidence of a lesson visit. Opening any missing lesson adds it to the learned count. Existing schedules and practice history remain intact.
 
-Each ID in `viewedCharacters` must have a recognition card. Each ID in `removedCharacters` must have a scheduled character skill. Earlier backups without `removedCharacters` load with no exclusions.
+Backups without `completedCharacters` keep their views and schedules. All lessons remain pending because these backups lack explicit completion records.
+
+Each ID in `completedCharacters` must appear in `viewedCharacters` and have a scheduled recognition card. Each ID in `viewedCharacters` must have a recognition card. Each ID in `removedCharacters` must have a scheduled character skill. Earlier backups without `removedCharacters` load with no exclusions.
 
 When loading older v1 profiles, exports or recovery copies, the app validates and discards the daily targets (`goal` and `minutes`). It keeps the saved character goal or uses 3,500 for legacy profiles that predate it.
 

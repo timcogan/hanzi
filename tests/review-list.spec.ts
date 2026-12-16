@@ -112,7 +112,7 @@ test('viewing a lesson counts once across Learn and Explore without adding it to
   await page.goto('/')
   const meter = page.locator('.reading-summary strong')
   await expect(meter).toHaveText('1 / 3,500')
-  await expect(page.locator('.hero .brush')).toHaveText('火')
+  await expect(page.locator('.hero .brush')).toHaveText('木')
   await expect(page.getByRole('button', { name: 'Add to review · 木' })).toBeVisible()
   await page.goto('/learn?id=木')
   await expect(page.locator('.character-top .brush')).toHaveText('木')
@@ -121,7 +121,7 @@ test('viewing a lesson counts once across Learn and Explore without adding it to
   await expect(page.getByRole('button', { name: 'Add to review' })).toHaveCount(0)
   await page.goto('/')
   await expect(meter).toHaveText('2 / 3,500')
-  await expect(page.locator('.hero .brush')).toHaveText('火')
+  await expect(page.locator('.hero .brush')).toHaveText('木')
   await page.goto('/review')
   await expect(page.locator('.review-empty')).toBeVisible()
 })
@@ -160,7 +160,7 @@ test('Done adds to review, advances the lesson and persists without a rating', a
   await expect(heading).toContainText('Character 2 · 火')
   await expect(page.locator('nav a[href="/review"]')).toHaveText('Review')
   await page.goto('/')
-  await expect(page.locator('.hero .brush')).toHaveText('山')
+  await expect(page.locator('.hero .brush')).toHaveText('火')
   const tiles = page.locator('#path .tile')
   await expect(tiles.nth(0).locator('.state')).toHaveAccessibleName('Learned')
   await expect(tiles.nth(1).locator('.state')).toHaveAccessibleName('Learned')
@@ -168,19 +168,21 @@ test('Done adds to review, advances the lesson and persists without a rating', a
   await expect(page.locator('.reading-summary strong')).toHaveText('2 / 3,500')
   await page.getByRole('button', { name: 'Language EN' }).click()
   await page.getByRole('button', { name: 'Español' }).click()
-  await page.locator('.hero a').click()
+  await page.reload()
+  await page.getByRole('link', { name: 'Continuar lección' }).click()
+  await expect(heading).toContainText('2 · 火')
   await page.getByRole('button', { name: 'Listo', exact: true }).click()
-  await expect(heading).toContainText('4 · 水')
+  await expect(heading).toContainText('3 · 山')
   await page.goto('/review')
-  await expect(page.locator('.review-list .tile .brush')).toHaveText(['木', '山'])
+  await expect(page.locator('.review-list .tile .brush')).toHaveText(['木', '火'])
   await page.locator('.review-list > summary').click()
   await page.locator('.review-list .tile').first().click()
   const repeated = page.getByRole('button', { name: 'Listo', exact: true })
   await expect(repeated).toHaveAccessibleDescription('Ya está en tu repaso.')
   await repeated.click()
-  await expect(heading).toContainText('5 · 日')
+  await expect(heading).toContainText('3 · 山')
   await page.goto('/review')
-  await expect(page.locator('.review-list .tile .brush')).toHaveText(['木', '山'])
+  await expect(page.locator('.review-list .tile .brush')).toHaveText(['木', '火'])
 })
 
 test('Done follows the same order through standalone components and detailed lessons', async ({
@@ -223,6 +225,7 @@ test('finishing the last pending character opens Review with the complete select
   const last = studyOrder.at(-1)!
   for (const id of studyOrder.slice(0, -1)) {
     p.viewedCharacters.push(id)
+    p.completedCharacters.push(id)
     p.cards[cardKey(id, 'recognition')] = { ...initialCard(id, 'recognition', 1), due: 1 }
   }
   await page.addInitScript((data) => {

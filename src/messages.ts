@@ -21,6 +21,7 @@ export const labels = {
   common: pair('Common characters', 'Caracteres de uso común'),
   library: pair('Explore the list', 'Explorar la lista'),
   start: pair('Start lesson', 'Empezar lección'),
+  resumeLesson: pair('Continue lesson', 'Continuar lección'),
   practice: pair('Practice', 'Practicar'),
   done: pair('Done', 'Listo'),
   path: pair('Learning path', 'Ruta de aprendizaje'),
