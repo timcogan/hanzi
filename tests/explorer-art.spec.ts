@@ -14,8 +14,10 @@ test('Explore keeps character artwork linked through searches and filters', asyn
   await expect(pictures.first()).toHaveAttribute('alt', '')
 
   await page.getByLabel('Components').selectOption('木')
-  await expect(pictures).toHaveAttribute('src', art('林')!)
-  await pictures.click()
+  const forest = links.filter({ hasText: '林' }).locator('img')
+  await expect(forest).toHaveAttribute('src', art('林')!)
+  await expect(links.filter({ hasText: '树' }).locator('img')).toHaveAttribute('src', art('树')!)
+  await forest.click()
   await expect(page.locator('.character-top img')).toHaveAttribute('src', art('林')!)
 
   await page.getByRole('link', { name: 'Explore', exact: true }).click()
@@ -28,11 +30,29 @@ test('Explore keeps character artwork linked through searches and filters', asyn
     .toBeGreaterThan(0)
   await search.fill('龍')
   await expect(links.locator('.brush')).toHaveText('龙')
-  await expect(pictures).toHaveCount(0)
+  await expect(pictures).toHaveAttribute('src', art('龙')!)
 
   await page.getByRole('link', { name: 'Filter by progress' }).click()
   await page.getByLabel('Progress').selectOption('learned')
   await expect(pictures).toHaveAttribute('src', art('林')!)
+})
+
+test('Explore combines radical, stroke and text filters across dictionary characters', async ({
+  page,
+}) => {
+  await page.goto('/hanzi')
+  const strokes = page.getByLabel('Strokes')
+  const components = page.getByLabel('Components')
+  const glyphs = page.locator('.catalog .word-link .brush')
+  await components.selectOption('水')
+  await strokes.selectOption('6')
+  await expect(glyphs).toHaveText(['江', '冰', '污', '池', '汤', '汗', '汛', '汝'])
+  await page.getByRole('searchbox').fill('jiang1')
+  await expect(glyphs).toHaveText(['江'])
+  await page.getByRole('button', { name: 'Clear', exact: true }).click()
+  await expect(strokes).toHaveValue('')
+  await expect(components).toHaveValue('')
+  await expect(glyphs).toHaveText(studyOrder.slice(0, 30))
 })
 
 test('Explore pages through the learning path and starts filtered ranges at one', async ({ page }) => {
@@ -65,7 +85,7 @@ test('Explore pages through the learning path and starts filtered ranges at one'
   await expect(range).toHaveValue('1')
   await expect(glyphs).toHaveCount(30)
   await expect(glyphs.first()).toHaveText('木')
-  await page.getByRole('searchbox').fill('山')
+  await page.getByRole('searchbox').fill('shan1')
   await expect(page.getByRole('status')).toHaveText('0 results')
   await expect(glyphs).toHaveCount(0)
   await expect(range).toHaveCount(0)

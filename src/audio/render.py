@@ -19,7 +19,7 @@ def clip_path(target, clip):
     return out
 
 
-def render(folder):
+def render(folder, missing_only=False):
     import numpy as np
     import onnxruntime as ort
 
@@ -43,6 +43,10 @@ def render(folder):
         syllables = clip["spoken"].split()
         text = clip["text"]
         out = clip_path(target, clip)
+        if missing_only and out.exists():
+            if hashlib.sha256(out.read_bytes()).hexdigest() != clip["sha256"]:
+                raise ValueError("Existing clip does not match the manifest")
+            continue
         if len(syllables) != len(text.rstrip("。？！")):
             raise ValueError("Text and spoken syllable counts differ")
         for sound in syllables:
@@ -72,4 +76,4 @@ def render(folder):
 
 
 if __name__ == "__main__":
-    render(Path(sys.argv[1]))
+    render(Path(sys.argv[1]), "--missing-only" in sys.argv[2:])

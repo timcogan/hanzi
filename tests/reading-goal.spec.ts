@@ -75,7 +75,7 @@ test('Spanish reading goal counts distinct lesson views, independently of practi
   await progress.selectOption('')
   await page.getByRole('searchbox').fill('龍')
   await expect(page.locator('.common-entry .brush')).toHaveText('龙')
-  await expect(page.locator('.common-entry')).toContainText('Inglés')
+  await expect(page.locator('.common-entry')).toContainText('dragón')
   await page.getByRole('button', { name: 'Añadir al repaso' }).click()
   await page.getByRole('link', { name: 'En la cola de repaso' }).click()
   await page.locator('.review-progress > summary').click()

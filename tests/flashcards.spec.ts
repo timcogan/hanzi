@@ -1,5 +1,6 @@
 import { expect, test, type Page } from '@playwright/test'
 import { preview } from 'vite'
+import { art } from '../src/graph'
 import {
   day,
   enqueue,
@@ -121,10 +122,27 @@ test('Spanish flashcards reveal a traditional dictionary character and restart f
   await expect(card).not.toContainText(/mǎ|caballo/)
 })
 
-test('Spanish review loads a dictionary example offline and labels its English translation', async ({
+test('an illustrated dictionary lesson keeps its watercolor hidden until the answer', async ({
   page,
 }) => {
-  const p = enqueue(newProgress(), '电')
+  const p = enqueue(newProgress(), '龙')
+  p.settings.lang = 'es'
+  p.settings.script = 'traditional'
+  const card = await openReview(page, p)
+  await expect(card.locator('.brush')).toHaveText('龍')
+  await expect(card.locator('img')).toHaveCount(0)
+  await card.getByRole('button', { name: 'Ver definición' }).click()
+  await expect(card.locator('img')).toHaveAttribute('src', art('龙')!)
+  await expect(card.locator('.review-definition')).toContainText('dragón')
+  await card.getByRole('link', { name: 'Ir a la lección' }).click()
+  await expect(page.locator('.dictionary-detail img')).toHaveAttribute('src', art('龙')!)
+  await expect(page.locator('.character-examples .example').first().locator('mark')).toHaveText('龍')
+})
+
+test('Spanish review loads a dictionary example offline and reveals its Spanish translation', async ({
+  page,
+}) => {
+  const p = enqueue(newProgress(), '脑')
   p.settings.lang = 'es'
   await seedProgress(page, p)
   // Stop the origin before opening Review so the dictionary example must load from the worker.
@@ -143,12 +161,12 @@ test('Spanish review loads a dictionary example offline and labels its English t
   await page.goto(root + '/review')
   const card = page.locator('.review-card')
   const example = card.locator('.review-context')
-  await expect(card.locator('.brush')).toHaveText('电')
+  await expect(card.locator('.brush')).toHaveText('脑')
   await expect(example).toHaveText('电脑')
-  await expect(example.locator('mark')).toHaveText('电')
+  await expect(example.locator('mark')).toHaveText('脑')
   await card.getByRole('button', { name: 'Ver definición' }).click()
-  await expect(example.locator('p')).toHaveText(['电脑', 'diàn nǎo', 'Inglés · computer'])
-  await expect(example.locator('[lang="en"]')).toHaveText('computer')
+  await expect(example.locator('p')).toHaveText(['电脑', 'diàn nǎo', 'computadora'])
+  await expect(example.locator('[lang="en"]')).toHaveCount(0)
   await card.getByRole('button', { name: 'Ocultar definición' }).click()
   await expect(example).toHaveText('电脑')
 })
@@ -242,9 +260,9 @@ test('traditional review uses the form from the word even when Unihan lists mult
   for (const view of [card, page.locator('.challenge')]) {
     if (view !== card) await page.goto('/review?due')
     await expect(view.locator('.brush')).toHaveText('發')
-    await expect(view.locator('.review-context')).toHaveText('發明')
+    await expect(view.locator('.review-context')).toHaveText('信發出去了。')
     await expect(view.locator('mark')).toHaveText('發')
     await view.getByRole('button', { name: view === card ? 'Show definition' : 'Show answer' }).click()
-    await expect(view.locator('.review-context')).toContainText('fā míng')
+    await expect(view.locator('.review-context')).toContainText('xìn fā chū qù le')
   }
 })

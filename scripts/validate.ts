@@ -2,7 +2,15 @@ import assert from 'node:assert/strict'
 import { createHash } from 'node:crypto'
 import { readFileSync } from 'node:fs'
 import contextRows from '../src/data/word-context.json' with { type: 'json' }
+import facts from '../src/data/character-facts.json' with { type: 'json' }
+import factsSource from '../src/data/character-facts-provenance.json' with { type: 'json' }
+import glossSource from '../src/data/spanish-provenance.json' with { type: 'json' }
+import { spanishGloss } from '../src/data/spanish'
+import { characterFacts } from '../src/data/characterFacts'
 import { reviewExamples } from '../src/data/reviewExamples'
+import glosses from '../src/data/english-glosses.json' with { type: 'json' }
+import translations from '../src/data/word-translations.json' with { type: 'json' }
+import { wordExample } from '../src/data/lessonContexts'
 import { bilingualExample } from '../src/data/contexts'
 import commonRows from '../src/data/common-data.json' with { type: 'json' }
 import frequencyIds from '../src/data/common-ids.json' with { type: 'json' }
@@ -210,7 +218,14 @@ export function validateProvenance(manifest: Attribution = provenance, data = co
     required(source.use, source.id + ' use')
     assert.equal(new URL(source.url).protocol, 'https:', source.id + ' URL')
   }
-  for (const name of [...Object.keys(data), 'dictionaryLabels', 'wordContext', 'reviewExamples']) {
+  for (const name of [
+    ...Object.keys(data),
+    'dictionaryLabels',
+    'wordContext',
+    'reviewExamples',
+    'englishGlosses',
+    'wordTranslations',
+  ]) {
     const collection = manifest.collections[name]
     assert(collection, 'Missing attribution for ' + name)
     required(collection.review, name + ' review')
@@ -249,22 +264,33 @@ export function validateReviewContexts() {
     'Review word data changed',
   )
   assert.equal(Object.keys(reviewExamples).length, snippets.count)
-  const words = new Map(
-    contextRows.map(([id, simplified, traditional, pinyin, en]) => [
-      id,
-      { simplified, traditional, pinyin, en },
-    ]),
-  )
-  assert.equal(words.size, contextRows.length)
+  const { englishGlosses, wordTranslations } = provenance.collections
+  for (const [file, collection] of [
+    ['english-glosses', englishGlosses],
+    ['word-translations', wordTranslations],
+  ] as const) {
+    const bytes = readFileSync(new URL('../src/data/' + file + '.json', import.meta.url))
+    assert.equal(createHash('sha256').update(bytes).digest('hex'), collection.sha256, file)
+    assert.equal(Object.keys(JSON.parse(bytes.toString())).length, collection.count)
+  }
+  const localized = new Map(Object.entries(translations))
+  assert.equal(new Set(contextRows.map(([id]) => id)).size, contextRows.length)
   for (const id of commonIds) {
     const bilingual = bilingualExample(id)
-    if (bilingual) translated(bilingual, id + ' review context')
-    const example = bilingual ?? words.get(id)
+    const localizedRow = localized.get(id)
+    assert.equal(!!localizedRow, !bilingual, id + ' unexpected translation coverage')
+    const example = bilingual ?? wordExample(id)
+    if (localizedRow) {
+      assert([2, 5].includes(localizedRow.length), id + ' invalid translation row')
+      assert.equal(example?.simplified, localizedRow[0], id + ' translation word changed')
+      assert.equal(example?.es, localizedRow[1], id + ' translation changed')
+    }
     assert(example && example.simplified.includes(id), id + ' missing review context')
     const length = [...example.simplified].length
     assert(length > 1 && length === [...example.traditional].length, id + ' misaligned review context')
     required(example.pinyin, id + ' context pinyin')
     required(example.en, id + ' context meaning')
+    required(example.es ?? '', id + ' Spanish context meaning')
   }
 }
 
@@ -285,6 +311,17 @@ if (import.meta.url === pathToFileURL(process.argv[1] ?? '').href) {
       item.id + ' dictionary label variant',
     )
     translated(item.meaning, item.id + ' dictionary label')
+  }
+  assert.equal(createHash('sha256').update(JSON.stringify(facts)).digest('hex'), factsSource.rowsSha256)
+  const glossBytes = readFileSync(new URL('../src/data/spanish-glosses.json', import.meta.url))
+  assert.equal(createHash('sha256').update(glossBytes).digest('hex'), glossSource.sha256)
+  const labeled = new Set([...courseIds, ...dictionaryLabels.map((c) => c.id), '铝'])
+  const english = new Map(Object.entries(glosses))
+  for (const { id, variants } of commonById.values()) {
+    if (!labeled.has(id)) required(english.get(id) ?? '', id + ' missing English gloss')
+    for (const form of [id, ...variants])
+      assert(characterFacts.has(form), form + ' missing character facts')
+    if (!labeled.has(id)) required(spanishGloss(id) ?? '', id + ' missing Spanish gloss')
   }
   assert.equal(list.count, 3500)
   assert.equal(dictionaryIds.size, list.count)

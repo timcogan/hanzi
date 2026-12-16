@@ -194,8 +194,8 @@ export function About() {
         </p>
         <p>
           {local(
-            'Review prepares story prompts locally. Anyone with a shared link can see the character list. When a shortcut includes the message in its URL, the assistant receives it as soon as you open it. Other shortcuts copy the message for you to paste.',
-            'En Repasar, el mensaje para crear una historia se prepara en tu dispositivo. Quien tenga el enlace podrá ver la lista de caracteres. Si el enlace incluye el mensaje en la URL, el asistente lo recibe al abrirlo. Los demás accesos copian el mensaje para que lo pegues.',
+            'Lessons and Review prepare AI prompts on your device. Anyone with a shared link can see the character list. When a shortcut includes the message in its URL, the assistant receives it as soon as you open it. Other shortcuts copy the message for you to paste.',
+            'Las lecciones y Repasar preparan los mensajes para la IA en tu dispositivo. Quien tenga el enlace podrá ver la lista de caracteres. Si el enlace incluye el mensaje en la URL, el asistente lo recibe al abrirlo. Los demás accesos copian el mensaje para que lo pegues.',
           )}
         </p>
         <h3>{local('Course and dictionary', 'Curso y diccionario')}</h3>
@@ -209,8 +209,8 @@ export function About() {
         </p>
         <p>
           {local(
-            'Course sentences and memory aids are original. Review cards also use dictionary examples. Only the origin notes describe history. Dictionary tones can change in speech. Synthetic audio is labeled TTS and may contain errors.',
-            'Las frases y ayudas de memoria son originales del curso. Las fichas de repaso también usan ejemplos de diccionario. Solo las notas de origen describen la historia. Los tonos de diccionario pueden cambiar al hablar. El audio sintético lleva la marca TTS y puede contener errores.',
+            'Course sentences and memory aids are original. Each character has a watercolor and an interactive example. Illustrations, study glosses, translations and synthetic speech await human review. Only the origin notes describe history. Dictionary tones can change in speech. Synthetic audio is labeled and may contain errors.',
+            'Las frases y ayudas de memoria son originales del curso. Cada carácter tiene una acuarela y un ejemplo interactivo. Las ilustraciones, glosas, traducciones y voces sintéticas están pendientes de revisión humana. Solo las notas de origen describen la historia. Los tonos de diccionario pueden cambiar al hablar. El audio sintético está identificado y puede contener errores.',
           )}
         </p>
         <h3>{local('Sources and licenses', 'Fuentes y licencias')}</h3>
@@ -225,7 +225,7 @@ export function About() {
           <a href="/provenance.json">{local('Source details', 'Fuentes detalladas')}</a>
         </p>
         <p>
-          {local('Review words', 'Palabras de repaso')} ·{' '}
+          {local('Dictionary examples', 'Ejemplos de diccionario')} ·{' '}
           <a href="https://www.mdbg.net/chinese/dictionary?page=cc-cedict">CC-CEDICT</a>{' '}
           {local('contributors, published by MDBG', 'de la comunidad, publicado por MDBG')} ·{' '}
           <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a> ·{' '}
@@ -237,6 +237,16 @@ export function About() {
         <p>
           {t('common')} · Unicode Unihan 17.0 · © 2025 Unicode®, Inc. ·{' '}
           <a href="/UNICODE-LICENSE.txt">Unicode License v3</a>
+        </p>
+        <p>
+          <a href="https://www.babelstone.co.uk/CJK/IDS.TXT">BabelStone IDS</a> · Andrew West (魏安) ·{' '}
+          <a href="/character-facts-provenance.json">
+            {local('Character structure', 'Estructura de los caracteres')}
+          </a>
+        </p>
+        <p>
+          <a href="/spanish-provenance.json">{local('Spanish glosses', 'Glosas en español')}</a> ·
+          Mandarin contributors · CC BY-SA 4.0
         </p>
         <p>
           <a href="https://github.com/hugolpz/audio-cmn">Audio-CMN</a> (2015), Chen Wang, Yue Tan,

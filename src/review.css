@@ -337,3 +337,13 @@ html:has(.story-dialog[open]) {
     gap: 4px;
   }
 }
+.lesson-header {
+  gap: 8px;
+}
+.lesson-header .create-story {
+  width: auto;
+  flex-shrink: 0;
+}
+.story-actions .btn:only-child {
+  grid-column: 1 / -1;
+}

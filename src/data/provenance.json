@@ -25,7 +25,7 @@
       "sha256": "1734cbc5052cd735adc3bc454df5461e4edac29c3de0e2d9817c34be649f4d61",
       "license": "CC-BY-SA-4.0",
       "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
-      "use": "Filtered and ranked entries, kept paired written forms and one shortened English gloss, converted numbered pinyin to lowercase syllables with tone marks. Distributed under the same license."
+      "use": "Filtered and ranked entries, kept paired written forms and one shortened English gloss, converted numbered pinyin to lowercase syllables with tone marks. Used the single-character entry for 氫/氢 to correct the displayed English sense to hydrogen. Distributed under the same license."
     },
     {
       "id": "moe-tw-zaota",
@@ -46,7 +46,7 @@
       "license": "Unicode-3.0",
       "licenseUrl": "https://www.unicode.org/license.txt",
       "notice": "UNICODE-LICENSE.txt",
-      "use": "Referenced by code point. Selected and localized readings, glosses, radicals and variants. Simplified counts from kTotalStrokes. The common character index includes kTGH positions 2013:1 through 2013:3500, first kMandarin reading, additional kTGHZ2013 readings, raw English kDefinition when present and non-self kTraditionalVariant alternatives. The separate ID list uses kHanyuPinlu counts."
+      "use": "Referenced by code point. Selected and localized readings, glosses, radicals and variants. Simplified counts from kTotalStrokes. The common character index includes kTGH positions 2013:1 through 2013:3500, first kMandarin reading, additional kTGHZ2013 readings, raw English kDefinition when present and non-self kTraditionalVariant alternatives. The separate ID list uses kHanyuPinlu counts. In display text the Yijing symbols are shown by hexagram number."
     },
     {
       "id": "zdic-readings",
@@ -91,7 +91,21 @@
   "collections": {
     "common": {
       "sources": ["unihan"],
-      "glossFallback": {"铝":{"sources":["mandarin","zdic-aluminum"],"license":"CC-BY-SA-4.0","review":"dictionary check, pending editorial review"}},
+      "glossCorrection": {
+        "氢": {
+          "en": "hydrogen",
+          "sources": ["cc-cedict"],
+          "license": "CC-BY-SA-4.0",
+          "review": "dictionary check, pending editorial review"
+        }
+      },
+      "glossFallback": {
+        "铝": {
+          "sources": ["mandarin", "zdic-aluminum"],
+          "license": "CC-BY-SA-4.0",
+          "review": "dictionary check, pending editorial review"
+        }
+      },
       "license": "Unicode-3.0",
       "review": "Automated extraction and integrity checks. Dictionary reference only. Human linguistic review pending.",
       "table": "https://www.unicode.org/reports/tr38/tr38-40.html#kTGH",
@@ -108,28 +122,137 @@
     "wordContext": {
       "sources": ["cc-cedict", "unihan"],
       "license": "CC-BY-SA-4.0",
-      "review": "Automatically selected dictionary references, pending human review.",
+      "review": "Dictionary selections with editorial preferences. Pending human review.",
       "file": "src/data/word-context.json",
       "count": 3485,
-      "sha256": "3589ef1362b5f8b0ec33b99e0c04223cde5ab8784320b4b224ae83469f57d0f3"
+      "sha256": "f88218376ef9867a189b676cd7fa4a3073cbadc9b8c6a43d4777b9059577c90a"
     },
     "reviewExamples": {
-      "sources": ["mandarin", "unihan", "moe-tw-zaota"],
+      "sources": ["mandarin", "unihan", "moe-tw-zaota", "cc-cedict"],
       "license": "CC-BY-SA-4.0",
-      "review": "Original AI-assisted bilingual phrases, pending human linguistic review.",
+      "review": "Original examples and selected CC-CEDICT entries with AI-assisted Spanish translations, pending human linguistic review.",
       "file": "src/data/reviewExamples.ts",
-      "count": 54
+      "count": 653,
+      "neutralReadings": {
+        "source": "cc-cedict",
+        "use": "Word-specific neutral syllables absent from the isolated character readings. Converted tone numbers to marked pinyin.",
+        "words": {
+          "箱子": "xiāng zi",
+          "筷子": "kuài zi",
+          "毛毛虫": "máo mao chóng",
+          "朋友": "péng you",
+          "儿子": "ér zi",
+          "种子": "zhǒng zi",
+          "妈妈": "mā ma",
+          "太阳": "tài yang",
+          "被子": "bèi zi",
+          "笑话": "xiào hua",
+          "指头": "zhǐ tou",
+          "位子": "wèi zi",
+          "认识": "rèn shi",
+          "孩子": "hái zi",
+          "早上": "zǎo shang",
+          "坐下": "zuò xia",
+          "管子": "guǎn zi",
+          "爸爸": "bà ba",
+          "爷爷": "yé ye",
+          "名字": "míng zi",
+          "晚上": "wǎn shang",
+          "房子": "fáng zi",
+          "哥哥": "gē ge",
+          "害处": "hài chu",
+          "坏处": "huài chu",
+          "调子": "diào zi",
+          "虫子": "chóng zi",
+          "左边": "zuǒ bian",
+          "右边": "yòu bian",
+          "弟弟": "dì di"
+        }
+      },
+      "traditionalWords": {
+        "source": "cc-cedict",
+        "use": "Context-specific traditional spellings from dictionary entries.",
+        "words": {
+          "回家": "回家",
+          "向前": "向前",
+          "才华": "才華",
+          "意志": "意志",
+          "干活": "幹活",
+          "面条": "麵條",
+          "合作": "合作",
+          "导游": "導遊",
+          "太阳系": "太陽系",
+          "万里": "萬里",
+          "千年": "千年",
+          "集合": "集合",
+          "累积": "累積",
+          "表示": "表示"
+        }
+      }
     },
-    "characters": {"sources":["unihan","dong","wiktionary","mandarin"],"review":"draft","mnemonic":"invented","origin":"source-adapted"},
-    "components": {"sources":["dong","wiktionary","mandarin"],"review":"draft"},
-    "readings": {"sources":["unihan","mandarin"],"review":"draft"},
-    "dictionaryLabels": {"sources":["unihan","mandarin","zdic-readings"],"review":"draft","use":"Selected bilingual senses for compact cards and illustrations. Raw definitions and alternate readings remain independent."},
-    "support": {"sources":["unihan","mandarin"],"review":"draft"},
-    "words": {"sources":["unihan","wiktionary","mandarin"],"review":"draft"},
-    "grammar": {"sources":["mandarin","oxford"],"review":"draft","type":"original"},
-    "sentences": {"sources":["mandarin"],"review":"draft","type":"original"},
-    "dialogues": {"sources":["mandarin"],"review":"draft","type":"original"},
-    "passages": {"sources":["mandarin"],"review":"draft","type":"original"}
+    "characters": {
+      "sources": ["unihan", "dong", "wiktionary", "mandarin"],
+      "review": "draft",
+      "mnemonic": "invented",
+      "origin": "source-adapted"
+    },
+    "components": {
+      "sources": ["dong", "wiktionary", "mandarin"],
+      "review": "draft"
+    },
+    "readings": {
+      "sources": ["unihan", "mandarin"],
+      "review": "draft"
+    },
+    "dictionaryLabels": {
+      "sources": ["unihan", "mandarin", "zdic-readings", "cc-cedict"],
+      "review": "draft",
+      "use": "Selected bilingual senses for compact cards and illustrations. Raw definitions and alternate readings remain independent."
+    },
+    "support": {
+      "sources": ["unihan", "mandarin"],
+      "review": "draft"
+    },
+    "words": {
+      "sources": ["unihan", "wiktionary", "mandarin"],
+      "review": "draft"
+    },
+    "grammar": {
+      "sources": ["mandarin", "oxford"],
+      "review": "draft",
+      "type": "original"
+    },
+    "sentences": {
+      "sources": ["mandarin"],
+      "review": "draft",
+      "type": "original"
+    },
+    "dialogues": {
+      "sources": ["mandarin"],
+      "review": "draft",
+      "type": "original"
+    },
+    "passages": {
+      "sources": ["mandarin"],
+      "review": "draft",
+      "type": "original"
+    },
+    "englishGlosses": {
+      "sources": ["mandarin", "cc-cedict", "unihan"],
+      "license": "CC-BY-SA-4.0",
+      "review": "AI-assisted editorial draft. Pending human linguistic review.",
+      "file": "src/data/english-glosses.json",
+      "count": 2820,
+      "sha256": "69cc3db30b6b8d4ffc2cea33a8634d4fe3d4fcfb12da0585e051c51e7ebbdb2d"
+    },
+    "wordTranslations": {
+      "sources": ["mandarin", "cc-cedict", "unihan"],
+      "license": "CC-BY-SA-4.0",
+      "review": "AI-assisted editorial draft. Pending human linguistic review.",
+      "file": "src/data/word-translations.json",
+      "count": 2801,
+      "sha256": "1bfe1bf139a75128b18f608f5e83e9587dda0daf81be6fe5807f281793385b37"
+    }
   },
   "history": {
     "木": "https://www.dong-chinese.com/wiki/木",

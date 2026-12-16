@@ -9,7 +9,10 @@ pyftsubset node_modules/@fontsource/ma-shan-zheng/files/*simplified*.woff2 \
 # Keep the small introductory subset independent of dictionary and review content.
 read -r glyphs common < <(node -e '
   const fs = require("node:fs")
-  const extra = ["common-data.json", "dictionaryLabels.ts", "word-context.json", "reviewExamples.ts"]
+  const extra = [
+    "common-data.json", "dictionaryLabels.ts", "word-context.json", "word-translations.json", "english-glosses.json", "reviewExamples.ts",
+    "character-facts.json"
+  ]
   function glyphs(files) {
     const text = files.map(file => fs.readFileSync("src/data/" + file, "utf8")).join("")
     return new Set(text.match(/[\p{Script=Han}！。？]/gu))

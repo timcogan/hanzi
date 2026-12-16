@@ -2,12 +2,17 @@ import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import { createHash } from 'node:crypto'
 import { readFileSync, readdirSync } from 'node:fs'
+import { reviewExamples } from '../data/reviewExamples'
+import { studyOrder } from '../data/commonIds'
+import { lessonExamples } from '../data/lessonContexts'
+import syntheticIndex from './syntheticIndex.json'
 import { characters, support, words, sentences } from '../data'
 import { audioSource, clipFor, hasAudio, hasRecording, syllables } from './library'
 import native from '../../public/audio/manifest.json'
 import synthetic from '../../public/audio/synthetic.json'
 
 test('every clip has a unique manifest record and matches its pinned MP3 bytes', () => {
+  assert.equal(syntheticIndex, synthetic.clips.map((c) => c.text).join(' '))
   const clips = [...native.recordings, ...synthetic.clips]
   assert.equal(new Set(clips.map((c) => c.id)).size, clips.length)
   assert.deepEqual(
@@ -25,9 +30,18 @@ test('every clip has a unique manifest record and matches its pinned MP3 bytes',
 
 test('the syllables retain credits and license tags after metadata cleanup', () => {
   const clips = native.recordings.filter((c) => c.source.includes('/syllabs/'))
-  assert.equal(clips.length, 180)
+  assert.equal(clips.length, syllables.length)
+  assert.equal(new Set(syllables.map((s) => s.file)).size, 1592)
+  assert.deepEqual(
+    clips
+      .filter((c) => !c.sourceSha256)
+      .map((c) => c.file)
+      .sort(),
+    native.upstreamRepairs.files,
+  )
   for (const clip of clips) {
     const bytes = readFileSync('public/audio/' + clip.file)
+    if (native.upstreamRepairs.files.includes(clip.file)) continue
     assert.match(clip.sourceSha256!, /^[a-f0-9]{64}$/)
     for (const field of [
       'SWAC_COLL_AUTHORS',
@@ -68,9 +82,17 @@ test('isolated tones, alternate readings, both scripts and all words resolve to 
 })
 
 test('synthetic prompts align with curriculum syllables, explicitly allowing spoken tone changes', () => {
-  const plain = (s: string) => s.normalize('NFD').replace(/[\p{M}\d ]/gu, '')
+  const plain = (s: string) =>
+    s
+      .replace(/[üǖǘǚǜ]/g, 'v')
+      .normalize('NFD')
+      .replace(/[\p{M}\d ]/gu, '')
   const clips = [
     ...sentences.map((s) => ({ id: s.words.join('') + s.punctuation, pinyin: s.pinyin })),
+    ...Object.values(reviewExamples).map((e) => ({ id: e.simplified, pinyin: e.pinyin })),
+    ...studyOrder
+      .map((id) => lessonExamples(id)[0])
+      .map((e) => ({ id: e.simplified, pinyin: e.pinyin })),
     ...words,
   ]
   for (const c of synthetic.clips) {

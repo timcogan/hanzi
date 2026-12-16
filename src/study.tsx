@@ -1,42 +1,24 @@
-import { lazy, useEffect, useState, type ReactNode } from 'react'
+import { lazy, useEffect, useLayoutEffect, useState, type ReactNode } from 'react'
 import { DictionaryBoundary } from './dictionaryBoundary'
 import { ArrowRight, BookOpen, ChevronLeft, ChevronRight, Lightbulb, Search } from 'lucide-react'
-import {
-  characters,
-  words,
-  sentences,
-  grammar,
-  components,
-  type Character,
-  type Sentence,
-  type Word,
-} from './data'
+import { characters, words, sentences, grammar, type Character, type Sentence, type Word } from './data'
 import { getCard, encounter, isInReview, viewLesson, stage } from './engine'
 import { useApp, Link } from './context'
-import {
-  art,
-  han,
-  extra,
-  vocab,
-  lines,
-  rules,
-  parts,
-  norm,
-  search,
-  textOf,
-  lessonUrl,
-  url,
-} from './graph'
+import { art, han, extra, vocab, lines, rules, parts, norm, textOf, lessonUrl, url } from './graph'
 import { PlayButton } from './audio'
 import { RecordingScope } from './audio/PlayButton'
 import { CharacterReadings } from './audio/CharacterReadings'
 import { Home } from './home'
 import { contextText } from './ReviewContext'
-import { FinishLesson, LessonBackLink, ReviewControl } from './ReviewControl'
+import { FinishLesson, LessonHeader, ReviewControl } from './ReviewControl'
 import { formatCount, libraryUrl } from './readingGoal'
 import { commonIds, componentBase, positionOf } from './data/commonIds'
+import { componentShape, guidedVariants } from './data/guidedVariants'
 import { readingForWord } from './data/pinyin'
 
+const CharacterFilters = lazy(() =>
+  import('./CharacterFilters').then((m) => ({ default: m.CharacterFilters })),
+)
 const CommonResults = lazy(() => import('./common').then((m) => ({ default: m.CommonResults })))
 const CommonExplorer = lazy(() => import('./common').then((m) => ({ default: m.CommonExplorer })))
 
@@ -228,7 +210,7 @@ function Connections({ c }: { c: Character }) {
             <dt lang="zh">
               {c.parts
                 .filter((p) => p.id === id && p.role === role)
-                .map((p) => p.id)
+                .map((p) => componentShape(p.id, glyph(c.id) !== c.id))
                 .join(' + ')}
             </dt>
             <dd>
@@ -238,14 +220,6 @@ function Connections({ c }: { c: Character }) {
           </div>
         ))}
       </dl>
-      {c.id !== c.traditional && (
-        <small>
-          {local(
-            'Components and strokes refer to the simplified form.',
-            'Los componentes y trazos corresponden a la forma simplificada.',
-          )}
-        </small>
-      )}
       {inFamily && (
         <p>
           {local(
@@ -263,7 +237,8 @@ export function Lesson() {
   const { params, lang, glyph, local, t, p, set } = useApp()
   const id = params.get('id') ?? ''
   const c = han[id]
-  useEffect(() => {
+  const shape = c?.readings && (guidedVariants.get(glyph(c.id)) ?? c)
+  useLayoutEffect(() => {
     if (c?.readings) set((p) => viewLesson(p, c.id))
   }, [c, set])
   if (!c?.readings)
@@ -276,7 +251,7 @@ export function Lesson() {
     )
   return (
     <div className="stack">
-      <LessonBackLink id={c.id} />
+      <LessonHeader id={c.id} form={glyph(c.id)} readings={c.readings.map((r) => r.pinyin)} />
       <RecordingScope>
         <div className="lesson-grid">
           <div className="stack">
@@ -299,10 +274,10 @@ export function Lesson() {
                   {t('traditional')} <b>{c.traditional}</b>
                 </span>
                 <span>
-                  {t('strokes')} <b>{c.strokes}</b>
+                  {t('strokes')} <b>{shape.strokes}</b>
                 </span>
                 <span>
-                  {t('radical')} <b>{c.radical}</b>
+                  {t('radical')} <b>{shape.radical}</b>
                 </span>
               </div>
               <aside className="hint">
@@ -345,7 +320,7 @@ export function Lesson() {
 }
 
 export function Explorer() {
-  const { t, lang, local, params } = useApp()
+  const { t, local, params } = useApp()
   const [query, filter] = useState('')
   const [tone, selectTone] = useState('')
   const [strokes, selectCount] = useState('')
@@ -357,12 +332,6 @@ export function Explorer() {
         <CommonExplorer />
       </DictionaryBoundary>
     )
-  const detailedResults =
-    strokes || part
-      ? characters
-          .filter((c) => search(c, query, tone, strokes, part))
-          .sort((a, b) => positionOf(a.id) - positionOf(b.id))
-      : null
   return (
     <div className="stack">
       <div className="between wrap">
@@ -371,85 +340,60 @@ export function Explorer() {
           {local('Filter by progress', 'Filtrar por progreso')} <ArrowRight size={16} />
         </Link>
       </div>
-      <div className="row wrap filters">
-        <label className="search">
-          <Search size={18} />
-          <input
-            type="search"
-            spellCheck={false}
-            autoComplete="off"
-            autoCorrect="off"
-            autoCapitalize="none"
-            aria-label={t('hanzi')}
-            value={query}
-            onChange={(e) => filter(e.target.value)}
-            placeholder={local(
-              'Character, pinyin, meaning, radical…',
-              'Carácter, pinyin, significado, radical…',
-            )}
+      <DictionaryBoundary>
+        <div className="row wrap filters">
+          <label className="search">
+            <Search size={18} />
+            <input
+              type="search"
+              spellCheck={false}
+              autoComplete="off"
+              autoCorrect="off"
+              autoCapitalize="none"
+              aria-label={t('hanzi')}
+              value={query}
+              onChange={(e) => filter(e.target.value)}
+              placeholder={local(
+                'Character, pinyin, meaning, radical…',
+                'Carácter, pinyin, significado, radical…',
+              )}
+            />
+          </label>
+          <select aria-label={t('tone')} value={tone} onChange={(e) => selectTone(e.target.value)}>
+            <option value="">{local('All tones', 'Todos los tonos')}</option>
+            {[1, 2, 3, 4, 5].map((n) => (
+              <option key={n} value={n}>
+                {n === 5 ? local('Neutral', 'Neutro') : n}
+              </option>
+            ))}
+          </select>
+          <CharacterFilters
+            part={part}
+            strokes={strokes}
+            setPart={selectPart}
+            setStrokes={selectCount}
           />
-        </label>
-        <select aria-label={t('tone')} value={tone} onChange={(e) => selectTone(e.target.value)}>
-          <option value="">{local('All tones', 'Todos los tonos')}</option>
-          {[1, 2, 3, 4, 5].map((n) => (
-            <option key={n} value={n}>
-              {n === 5 ? local('Neutral', 'Neutro') : n}
-            </option>
-          ))}
-        </select>
-        <select aria-label={t('strokes')} value={strokes} onChange={(e) => selectCount(e.target.value)}>
-          <option value="">{t('strokes')}</option>
-          {[...new Set(characters.map((c) => c.strokes))]
-            .sort((a, b) => a - b)
-            .map((n) => (
-              <option key={n}>{n}</option>
-            ))}
-        </select>
-        <select aria-label={t('components')} value={part} onChange={(e) => selectPart(e.target.value)}>
-          <option value="">{t('components')}</option>
-          {components.map((c) => (
-            <option key={c.id} value={c.id}>
-              {c.id} · {c.meaning[lang]}
-            </option>
-          ))}
-        </select>
-        <button
-          className="link"
-          onClick={() => {
-            filter('')
-            selectTone('')
-            selectCount('')
-            selectPart('')
-          }}
-        >
-          {t('clear')}
-        </button>
-      </div>
-      {detailedResults ? (
-        <>
-          <small role="status">
-            {detailedResults.length}{' '}
-            {detailedResults.length === 1
-              ? local('result', 'resultado')
-              : local('results', 'resultados')}
-            {' · '}
-            {local(
-              `Stroke and component filters cover the ${characters.length} characters with detailed entries.`,
-              `Los filtros de trazos y componentes solo se aplican a los ${characters.length} caracteres con fichas detalladas.`,
-            )}
-          </small>
-          {!detailedResults.length && <p>{t('empty')}</p>}
-          <div className="catalog">
-            {detailedResults.map((c) => (
-              <GuidedCard c={c} key={c.id} />
-            ))}
-          </div>
-        </>
-      ) : (
-        <DictionaryBoundary>
-          <CommonResults key={query + ':' + tone} query={query} tone={tone} showLessons />
-        </DictionaryBoundary>
-      )}
+          <button
+            className="link"
+            onClick={() => {
+              filter('')
+              selectTone('')
+              selectCount('')
+              selectPart('')
+            }}
+          >
+            {t('clear')}
+          </button>
+        </div>
+        <CommonResults
+          key={JSON.stringify([query, tone, strokes, part])}
+          query={query}
+          tone={tone}
+          strokes={strokes}
+          part={part}
+          showLessons
+        />
+      </DictionaryBoundary>
     </div>
   )
 }
