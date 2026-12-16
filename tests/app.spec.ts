@@ -384,7 +384,13 @@ test('offline reload, deep links, MP3 byte ranges and labeled local speech', asy
   await page.goto(root + '/learn?id=木')
   await expect(page.getByText('This is wood.')).toBeVisible()
   await expect(page.getByRole('button', { name: /Play · 这是木头。 · Synthetic/ })).toBeVisible()
-  for (const file of ['mu4.mp3', 'dian4.mp3', 'tts-这是木头。.mp3']) {
+  for (const file of [
+    'mu4.mp3',
+    'dian4.mp3',
+    'tts-这是木头。.mp3',
+    'tts-精神-jing1-shen5.mp3',
+    'tts-哗啦-hua2-la5.mp3',
+  ]) {
     const bytes = readFileSync('public/audio/' + file)
     const clip = await page.evaluate(async (file) => {
       const url = '/audio/' + encodeURIComponent(file)

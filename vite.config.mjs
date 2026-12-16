@@ -6,6 +6,16 @@ import { checkPublicFiles } from './scripts/public-files.mjs'
 export default defineConfig({
   server: { cors: false, headers: commonHeaders },
   preview: { cors: false, headers: productionHeaders },
+  // Cache pronunciation tables independently of changes to the application.
+  build: {
+    rolldownOptions: {
+      output: {
+        codeSplitting: {
+          groups: [{ name: 'audio-index', test: /\/audio\/(native|synthetic)Index\.json$/ }],
+        },
+      },
+    },
+  },
   plugins: [
     {
       name: 'mandarin-public-files',

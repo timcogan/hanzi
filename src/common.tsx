@@ -7,7 +7,7 @@ import { art, compactTraditional, extra, han, lessonUrl, norm, pathPageSize, sea
 import { formatCount } from './readingGoal'
 import { CatalogLink, RelatedCharacters, GuidedCard } from './study'
 import { FinishLesson, LessonHeader, ReviewControl } from './ReviewControl'
-import { matchesStructure } from './CharacterFilters'
+import { matchesStructure, searchByGlyph } from './CharacterFilters'
 import { CharacterExamples } from './CharacterExamples'
 import { characterFacts } from './data/characterFacts'
 import { ReviewFace } from './ReviewDeck'
@@ -37,7 +37,6 @@ function lookup(entry: CommonCharacter) {
 }
 
 const entries = studyOrder.map((id) => lookup(commonById.get(id)!))
-const knownForms = new Set(entries.flatMap((entry) => entry.forms))
 
 function Gloss({ entry }: { entry: ReturnType<typeof lookup> }) {
   const { lang, local } = useApp()
@@ -341,27 +340,22 @@ export function CommonResults({
   const [page, turn] = useState(1)
   const range = useRef<HTMLDivElement>(null)
   const q = norm(query)
+  const byGlyph = showLessons && /^\p{Script=Han}$/u.test(q)
+  const candidates = byGlyph ? searchByGlyph(entries, q, s.script === 'traditional') : entries
   const viewed = new Set(p.viewedCharacters)
   const lessons = new Set(
     showLessons
       ? Object.values(han)
-          .filter((c) => search(c, query, tone))
+          .filter((c) => search(c, byGlyph ? '' : query, tone))
           .map((c) => c.id)
       : [],
   )
-  // Filter one list to keep lessons and dictionary cards in study order.
-  const results = entries.filter((entry) => {
+  const results = candidates.filter((entry) => {
     const { id, terms, sounds } = entry
     const form = shown(entry, s.script === 'traditional')
     if ((part || strokes) && !matchesStructure(id, form, part, strokes)) return false
     if (!lessons.has(id)) {
-      const matchesText =
-        !q ||
-        terms.some((term) => term.includes(q)) ||
-        (showLessons &&
-          !knownForms.has(q) &&
-          /^\p{Script=Han}$/u.test(q) &&
-          matchesStructure(id, form, q, ''))
+      const matchesText = byGlyph || !q || terms.some((term) => term.includes(q))
       if (
         !sounds.some(
           (sound) =>

@@ -44,7 +44,7 @@ const primary = new Map([
 const nativeWords = new Set(
   '今天 吗 大人 天气 山水 心情 明天 晴天 月亮 木头 树木 树林 火山 的 眼睛 这里'.split(' '),
 )
-const synthetic = new Set(syntheticIndex.split(' '))
+const synthetic: Record<string, string | Record<string, string>> = syntheticIndex
 
 export function clipFor(text: string, pinyin?: string) {
   const key = Array.from(text, (c) => simplified.get(c) ?? c).join('')
@@ -57,13 +57,18 @@ export function clipFor(text: string, pinyin?: string) {
     const file = files.get(sound)
     if (file) return { file, native: true }
   }
-  if (
-    nativeWords.has(key) &&
-    (!pinyin || words.some((w) => w.id === key && w.pinyin === sound.replaceAll(' ', '')))
-  ) {
+  const reading = sound.replaceAll(' ', '')
+  if (nativeWords.has(key) && (!pinyin || words.some((w) => w.id === key && w.pinyin === reading))) {
     return { file: key + '.mp3', native: true }
   }
-  if (synthetic.has(key)) return { file: 'tts-' + key + '.mp3', native: false }
+  if (!Object.hasOwn(synthetic, key)) return undefined
+  const entry = synthetic[key]
+  if (typeof entry === 'string') {
+    if (!pinyin || entry === reading) return { file: 'tts-' + key + '.mp3', native: false }
+  } else if (pinyin && Object.hasOwn(entry, reading)) {
+    // Never guess a reading when the same text appears with different tones.
+    return { file: entry[reading], native: false }
+  }
   return undefined
 }
 

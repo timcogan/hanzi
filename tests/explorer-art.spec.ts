@@ -37,6 +37,34 @@ test('Explore keeps character artwork linked through searches and filters', asyn
   await expect(pictures).toHaveAttribute('src', art('林')!)
 })
 
+test('typing 包 finds the character first and filters its components in either script', async ({
+  page,
+}) => {
+  await page.goto('/hanzi')
+  const search = page.getByRole('searchbox')
+  const glyphs = page.locator('.catalog .word-link .brush')
+  const strokes = page.getByLabel('Strokes')
+  const tone = page.getByRole('combobox', { name: 'Identify the tone' })
+  await search.fill('包')
+  await expect(glyphs).toHaveText([...'包跑抱炮胞饱泡袍雹刨苞鲍'])
+  await strokes.selectOption('8')
+  await expect(glyphs).toHaveText([...'抱饱泡苞'])
+  await tone.selectOption('3')
+  await expect(glyphs).toHaveText(['饱'])
+  await page.getByLabel('Components').selectOption('水')
+  await expect(glyphs).toHaveCount(0)
+  await tone.selectOption('')
+  await expect(glyphs).toHaveText(['泡'])
+
+  await page.goto('/settings')
+  await page.getByRole('combobox', { name: 'Characters', exact: true }).selectOption('traditional')
+  await page.getByRole('link', { name: 'Explore', exact: true }).click()
+  await search.fill('包')
+  await expect(glyphs).toHaveText([...'包跑抱炮胞飽泡袍雹刨苞鮑'])
+  await strokes.selectOption('13')
+  await expect(glyphs).toHaveText(['飽', '雹'])
+})
+
 test('Explore combines radical, stroke and text filters across dictionary characters', async ({
   page,
 }) => {

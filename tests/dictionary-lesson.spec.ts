@@ -33,3 +33,26 @@ test('a neutral syllable has bundled contextual audio and no guessed isolated pr
   await sound.click()
   expect((await request).ok()).toBe(true)
 })
+
+test('the same word plays the reading shown in each lesson, even with pinyin hidden', async ({
+  page,
+}) => {
+  for (const [id, word, pinyin, file] of [
+    ['精', '精神', 'jīng shen', 'tts-精神-jing1-shen5.mp3'],
+    ['神', '精神', 'jīng shén', 'tts-精神.mp3'],
+    ['啦', '哗啦', 'huá la', 'tts-哗啦-hua2-la5.mp3'],
+    ['哗', '哗啦', 'huā lā', 'tts-哗啦.mp3'],
+  ]) {
+    await page.goto('/learn?id=' + id)
+    const line = page.locator('.character-examples .example').filter({ hasText: word })
+    const toggle = page.getByRole('checkbox', { name: 'Pinyin' })
+    await toggle.check()
+    await expect(line).toContainText(pinyin)
+    await toggle.uncheck()
+    const response = page.waitForResponse((r) => r.url().endsWith('.mp3'))
+    await line.getByRole('button', { name: 'Play · ' + word + ' · Synthetic voice' }).click()
+    const result = await response
+    expect(decodeURIComponent(new URL(result.url()).pathname)).toBe('/audio/' + file)
+    expect(result.ok()).toBe(true)
+  }
+})

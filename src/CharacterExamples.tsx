@@ -38,7 +38,9 @@ function UsageLine({ id, example, gloss }: Props & { example: Usage }) {
             ),
           )}
         </div>
-        {hasAudio(example.simplified) && <PlayButton lang={lang} text={example.simplified} showLabel />}
+        {hasAudio(example.simplified, example.pinyin) && (
+          <PlayButton lang={lang} text={example.simplified} pinyin={example.pinyin} showLabel />
+        )}
       </div>
       {s.pinyin && (
         <span lang="zh-Latn" className="muted">

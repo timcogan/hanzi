@@ -1,9 +1,30 @@
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
-import { matchesStructure } from '../src/CharacterFilters'
+import { matchesStructure, searchByGlyph } from '../src/CharacterFilters'
 import { characters } from '../src/data'
 import { characterFacts } from '../src/data/characterFacts'
-import { common } from '../src/data/common'
+import { common, commonById } from '../src/data/common'
+import { studyOrder } from '../src/data/commonIds'
+
+const entries = studyOrder.map((id) => commonById.get(id)!)
+const glyphs = (query: string, traditional = false) =>
+  searchByGlyph(entries, query, traditional).map((entry) => entry.id)
+
+test('typing a known component puts its own entry first and preserves study order for related cards', () => {
+  // 跑 precedes 包 on the study path. 包 is below the component picker threshold.
+  assert.deepEqual(glyphs('包'), [...'包跑抱炮胞饱泡袍雹刨苞鲍'])
+  assert.deepEqual(glyphs('肖').slice(0, 3), ['肖', '消', '削'])
+  assert.equal(glyphs('木').filter((id) => id === '木').length, 1)
+})
+
+test('typed components follow the displayed script but exact results accept either spelling', () => {
+  assert.deepEqual(glyphs('龍'), ['龙'])
+  assert.deepEqual(glyphs('龙', true), ['龙'])
+  assert.deepEqual(glyphs('龍', true).slice(0, 3), ['龙', '笼', '拢'])
+  assert.ok(glyphs('讠').includes('请'))
+  assert.ok(!glyphs('讠', true).includes('请'))
+  assert.ok(glyphs('訁', true).includes('请'))
+})
 
 test('all catalog glyphs are searchable by their own radical, parts and stroke count', () => {
   for (const { id, variants } of common) {

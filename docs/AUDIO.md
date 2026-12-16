@@ -19,7 +19,7 @@ For 1,590 syllables we removed six optional ID3 fields for speaker demographics 
 - Yue Tan recorded the original Shtooka words. Preserve the © 2009 Yue Tan [CC BY-SA 3.0 US](https://creativecommons.org/licenses/by-sa/3.0/us/) notice. [An archived sample with source metadata](https://commons.wikimedia.org/wiki/File:Zh-z%C7%92ngsu%C3%A0n.oga) documents the collection.
 - Retain both the collection credit and underlying notices with redistributed files. Carry the applicable attribution and share-alike terms into adaptations.
 
-**Synthetic examples.** The [synthetic manifest](../public/audio/synthetic.json) lists 3,402 clips, including 35 guided sentences, five additional words and 3,362 examples for dictionary characters. Entries that share the same spoken text can share a clip. It records the spoken pinyin inputs, model revision, settings and checksums. Mandarin contributors license their rights in these examples under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) to the extent those rights exist. We used [Piper Chaowen medium](https://huggingface.co/rhasspy/piper-voices/tree/8906ee338f2b6ae9049217f711d93875525f4eb6/zh/zh_CN/chaowen/medium) for local synthesis. The site distributes only output MP3s.
+**Synthetic examples.** The [synthetic manifest](../public/audio/synthetic.json) lists 3,404 clips, including 35 guided sentences, five additional words and 3,364 examples for dictionary characters. Entries that share the same spoken text can share a clip. It records the spoken pinyin inputs, model revision, settings and checksums. Mandarin contributors license their rights in these examples under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) to the extent those rights exist. We used [Piper Chaowen medium](https://huggingface.co/rhasspy/piper-voices/tree/8906ee338f2b6ae9049217f711d93875525f4eb6/zh/zh_CN/chaowen/medium) for local synthesis. The site distributes only output MP3s.
 
 - The model card identifies [Nabu Casa Voice Datasets, zh_CN/chaowen](https://github.com/OHF-Voice/voice-datasets), [CC0](https://creativecommons.org/publicdomain/zero/1.0/).
 - Its base uses reader Cori Samuel from [Hi-Fi Multi-Speaker English TTS Dataset](https://www.openslr.org/109), NVIDIA Corporation, Evelina Bakhturina, Vitaly Lavrukhin, Boris Ginsburg and Yang Zhang, 2021, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). See the [Piper training chain](https://github.com/OHF-Voice/piper1-gpl/blob/main/docs/COMMERCIAL_USE.md) and [licensing limits for generated speech](https://github.com/OHF-Voice/piper1-gpl/blob/main/docs/LICENSING.md).
@@ -28,7 +28,7 @@ For 1,590 syllables we removed six optional ID3 fields for speaker demographics 
 
 ## Offline playback
 
-The 5,010 MP3s total about 50 MB. To reduce the number of requests, the [static build](../scripts/site.mjs) also writes 79 files under `/audio/pack-*.bin`. Each file contains up to 64 MP3s in filename order, with no transcoding or extra padding. The [synthetic audio index](../src/audio/syntheticIndex.json) lists the clip texts in manifest order, separated by a space. The build tests check this index against the manifest. Individual URLs remain available for browsers without an active service worker.
+The 5,012 MP3s total about 50 MB. To reduce the number of requests, the [static build](../scripts/site.mjs) also writes 79 files under `/audio/pack-*.bin`. Each file contains up to 64 MP3s in filename order, with no transcoding or extra padding. The [synthetic audio index](../src/audio/syntheticIndex.json) pairs each text with its marked lexical pinyin. For texts with multiple readings, each reading points to a separate file. For example, 精神 uses distinct recordings for *jīng shén* and *jīng shen*. The player requires a matching reading for these texts, even when pinyin is hidden. Individual URLs remain available for browsers without an active service worker.
 
 The [service worker](../scripts/sw.js) caches the packs with SHA-384 integrity checks and skips the individual MP3s during installation. Both the pack hashes and the filename and size index affect the cache revision. For playback the worker extracts the requested clip from its pack, then applies any single byte range within that clip. Grouping the files reduces request overhead. Later updates can reuse unchanged packs when they remain in the HTTP cache. A complete offline installation still downloads the full audio library.
 
@@ -47,9 +47,14 @@ For the 16 word and particle clips use the pinned repository revision and each `
 To regenerate synthetic examples, work in an isolated Python environment with NumPy, ONNX Runtime 1.32.0 and FFmpeg on the path. Download the pinned voice's `zh_CN-chaowen-medium.onnx` and accompanying `.onnx.json` as `chaowen.onnx` and `config.json` in a separate directory. The [optional helper](../src/audio/render.py) verifies both hashes, restricts destinations to the expected generated MP3 names in `public/audio`, rewrites all synthetic MP3s and updates the synthetic manifest. Use `--missing-only` to preserve existing clips. Run it only with a trusted checkout and toolchain. Inference is stochastic. Save any existing reviewed renders before running it.
 
 ```sh
-python3 src/audio/render.py /path/to/voice
+python3 src/audio/render.py /path/to/voice --missing-only
+./node_modules/.bin/tsx scripts/generate-audio-index.ts
 npm test
 ```
+
+For a second reading, preserve the original URL and append the new spoken syllables to the additional filename, as in `tts-精神-jing1-shen5.mp3`. Give each clip a unique ID. The `repeatForContext` flag on *huá la* prompts the voice to say the word twice. The helper checks for a quiet gap and keeps only the first utterance. Check each new render by ear before marking it as reviewed.
+
+Rebuild the index whenever readings or prompts change. The [generator](../scripts/generate-audio-index.ts) checks all examples in the lessons and review cards. It accepts contextual third-tone changes and the changes for 一 and 不, and rejects any prompt that matches zero or multiple readings. Tests compare the checked-in index with the generated data.
 
 ## Tone practice on character pages
 

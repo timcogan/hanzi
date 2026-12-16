@@ -57,7 +57,7 @@ export function ReadingLine({ r }: { r: Pronunciation }) {
   const context =
     example &&
     example.pinyin.split(' ')[Array.from(example.simplified).indexOf(r.character)] === r.pinyin
-      ? example.simplified
+      ? example
       : undefined
   return (
     <div className="reading">
@@ -67,9 +67,9 @@ export function ReadingLine({ r }: { r: Pronunciation }) {
           <PlayButton lang={lang} text={sample} pinyin={r.pinyin} />
         ) : (
           context &&
-          hasAudio(context) && (
+          hasAudio(context.simplified, context.pinyin) && (
             <>
-              <PlayButton lang={lang} text={context} />
+              <PlayButton lang={lang} text={context.simplified} pinyin={context.pinyin} />
               <small>{local('In context', 'En contexto')}</small>
             </>
           )

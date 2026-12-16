@@ -18,7 +18,9 @@ These shapes support visual recognition. They do not establish historical, seman
 
 ## Explorer filters
 
-Stroke count and component filters use the displayed glyph. When a traditional card shows multiple alternatives, both filters use the simplified headword. For example, 发 has five strokes, while its traditional forms 發 and 髮 have different counts. A component matches the dictionary radical, any direct graphic part or a shape identified by the corresponding introductory lesson. The selector lists all named lesson components and additional radicals and shapes appearing in at least 15 entries for the selected script. To find a less frequent shape, type its glyph into the search box.
+Stroke count and component filters use the displayed glyph. When a traditional card shows multiple alternatives, both filters use the simplified headword. For example, 发 has five strokes, while its traditional forms 發 and 髮 have different counts. A component matches the dictionary radical, any direct graphic part or a shape identified by the corresponding introductory lesson. The selector lists all named lesson components and additional radicals and shapes appearing in at least 15 entries for the selected script.
+
+To find a less frequent shape, type its glyph into the Explore search box. Exact matches in either script appear first, followed by characters that use the shape in the selected script, in study order. For example, typing 包 brings up 包 before 跑 and 抱. Selecting eight strokes narrows the simplified results to 抱, 饱, 泡 and 苞.
 
 ## Reproduce the extract
 

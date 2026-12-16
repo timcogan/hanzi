@@ -23863,6 +23863,31 @@
       "text": "瓜瓤",
       "spoken": "gua1 rang2",
       "sha256": "f9421df29e43b0ec816e50aeb204d7f0c274a05e70ff7f6fadc7305b2d2abfee"
+    },
+    {
+      "id": "tts-精神-jing1-shen5",
+      "file": "tts-精神-jing1-shen5.mp3",
+      "text": "精神",
+      "spoken": "jing1 shen5",
+      "sha256": "1c52d529c02d728aaa9e3a5e9f9cbd4d9de24dd126dbe23e83ae817c1e7183d7",
+      "scales": [
+        0.32,
+        1.075,
+        0.2
+      ]
+    },
+    {
+      "id": "tts-哗啦-hua2-la5",
+      "file": "tts-哗啦-hua2-la5.mp3",
+      "text": "哗啦",
+      "spoken": "hua2 la5",
+      "sha256": "80173ab18106b54f6472f8225a5eefeb0538565fcca295504cd6ec5dcdc5ab04",
+      "scales": [
+        0.38,
+        1.16,
+        0.24
+      ],
+      "repeatForContext": true
     }
   ]
 }

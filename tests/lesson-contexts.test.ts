@@ -17,7 +17,7 @@ test('every character has an example, with whole word glosses and no repeated en
     }
     if (examples[0].es) {
       bilingual++
-      assert.ok(hasAudio(examples[0].simplified), id)
+      assert.ok(hasAudio(examples[0].simplified, examples[0].pinyin), id)
     }
   }
   assert.equal(bilingual, common.length)
@@ -33,7 +33,7 @@ test('the primary reading has a native sample or an aligned spoken example on al
     if (hasRecording(id, pinyin) || hasRecording(pinyin, pinyin)) continue
     const e = lessonExamples(id)[0]
     assert.equal(e.pinyin.split(' ')[Array.from(e.simplified).indexOf(id)], pinyin, id)
-    assert.ok(hasAudio(e.simplified), id)
+    assert.ok(hasAudio(e.simplified, e.pinyin), id)
     contextual.push(id)
   }
   assert.equal(contextual.length, 17)

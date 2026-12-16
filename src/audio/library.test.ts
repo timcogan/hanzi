@@ -2,6 +2,7 @@ import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import { createHash } from 'node:crypto'
 import { readFileSync, readdirSync } from 'node:fs'
+import { buildAudioIndex } from '../../scripts/generate-audio-index'
 import { reviewExamples } from '../data/reviewExamples'
 import { studyOrder } from '../data/commonIds'
 import { lessonExamples } from '../data/lessonContexts'
@@ -12,7 +13,7 @@ import native from '../../public/audio/manifest.json'
 import synthetic from '../../public/audio/synthetic.json'
 
 test('every clip has a unique manifest record and matches its pinned MP3 bytes', () => {
-  assert.equal(syntheticIndex, synthetic.clips.map((c) => c.text).join(' '))
+  assert.deepEqual(syntheticIndex, buildAudioIndex())
   const clips = [...native.recordings, ...synthetic.clips]
   assert.equal(new Set(clips.map((c) => c.id)).size, clips.length)
   assert.deepEqual(
@@ -81,27 +82,38 @@ test('isolated tones, alternate readings, both scripts and all words resolve to 
   }
 })
 
-test('synthetic prompts align with curriculum syllables, explicitly allowing spoken tone changes', () => {
-  const plain = (s: string) =>
-    s
-      .replace(/[üǖǘǚǜ]/g, 'v')
-      .normalize('NFD')
-      .replace(/[\p{M}\d ]/gu, '')
-  const clips = [
+test('all recorded examples, including secondary examples, resolve to the indexed reading', () => {
+  const entries = [
     ...sentences.map((s) => ({ id: s.words.join('') + s.punctuation, pinyin: s.pinyin })),
     ...Object.values(reviewExamples).map((e) => ({ id: e.simplified, pinyin: e.pinyin })),
-    ...studyOrder
-      .map((id) => lessonExamples(id)[0])
-      .map((e) => ({ id: e.simplified, pinyin: e.pinyin })),
+    ...studyOrder.flatMap(lessonExamples).map((e) => ({ id: e.simplified, pinyin: e.pinyin })),
     ...words,
   ]
-  for (const c of synthetic.clips) {
-    const entry = clips.find((item) => item.id === c.text)
-    assert.ok(entry, c.text)
-    assert.equal(c.spoken.split(' ').length, c.text.replace(/[。？！]/g, '').length)
-    assert.equal(plain(c.spoken), plain(entry.pinyin))
-    assert.deepEqual(clipFor(entry.id, entry.pinyin), { native: false, file: c.file })
+  const expected = new Map(synthetic.clips.map(({ text, file }) => [file, text]))
+  const resolved = new Map<string, string>()
+  for (const { id, pinyin } of entries) {
+    if (!Object.hasOwn(syntheticIndex, id)) continue
+    const clip = clipFor(id, pinyin)
+    assert.ok(clip && !clip.native, id + ' ' + pinyin)
+    assert.equal(expected.get(clip.file), id)
+    resolved.set(clip.file, id)
   }
+  assert.deepEqual(resolved, expected)
+})
+
+test('lexical tones distinguish homographs without suppressing tone sandhi', () => {
+  assert.equal(clipFor('精神', 'jīng shen')?.file, 'tts-精神-jing1-shen5.mp3')
+  assert.equal(clipFor('精神', 'jīng shén')?.file, 'tts-精神.mp3')
+  assert.equal(clipFor('哗啦', 'huá la')?.file, 'tts-哗啦-hua2-la5.mp3')
+  assert.equal(clipFor('哗啦', 'huā lā')?.file, 'tts-哗啦.mp3')
+  assert.equal(clipFor('精神'), undefined)
+  assert.equal(clipFor('哗啦', 'huá lā'), undefined)
+  assert.equal(clipFor('电脑', 'diān nǎo'), undefined)
+  assert.equal(clipFor('你好！', 'nǐ hǎo')?.file, 'tts-你好！.mp3')
+  assert.equal(clipFor('精神', 'JĪNGSHÉN'.normalize('NFD'))?.file, 'tts-精神.mp3')
+})
+
+test('sentences identify their bundled voice and missing audio stays unavailable', () => {
   for (const sentence of sentences) {
     const text = sentence.words.join('') + sentence.punctuation
     assert.ok(

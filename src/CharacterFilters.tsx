@@ -3,7 +3,7 @@ import { useApp } from './context'
 import { components } from './data'
 import { characterFacts } from './data/characterFacts'
 import { componentShape } from './data/guidedVariants'
-import { common } from './data/common'
+import { common, type CommonCharacter } from './data/common'
 import { compactTraditional, han } from './graph'
 
 export function matchesStructure(id: string, shown: string, part: string, strokes: string): boolean {
@@ -16,6 +16,27 @@ export function matchesStructure(id: string, shown: string, part: string, stroke
   if (!part || facts.radical === part || facts.parts.includes(part)) return true
   // Guided lessons also name familiar shapes, such as 月 for ⺝ in 青.
   return form === id && !!han[id]?.parts.some((p) => p.id === part)
+}
+
+// A character can also be a component. Keep exact matches in either script
+// first, then show the component in the active script, all in study order.
+export function searchByGlyph<T extends Pick<CommonCharacter, 'id' | 'variants'>>(
+  entries: T[],
+  glyph: string,
+  traditional: boolean,
+) {
+  const exact: T[] = []
+  const related: T[] = []
+  for (const entry of entries) {
+    const { id, variants } = entry
+    if (id === glyph || variants.includes(glyph)) {
+      exact.push(entry)
+    } else {
+      const form = traditional ? compactTraditional(id, variants) : id
+      if (matchesStructure(id, form, glyph, '')) related.push(entry)
+    }
+  }
+  return exact.concat(related)
 }
 
 function choices(traditional: boolean) {
