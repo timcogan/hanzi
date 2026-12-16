@@ -63,6 +63,41 @@ test('new learner goes from 我 to a cumulative sentence and a due review', asyn
   await button(page, 'Good').click()
   await expect(page.getByText('Session complete')).toBeVisible()
 })
+test('mobile theme color follows the system and respects a saved appearance', async ({ page }) => {
+  const appearance = page.getByLabel('Appearance')
+  async function expectTheme(theme: 'dark' | 'light') {
+    const hex = theme === 'dark' ? '#222824' : '#fffefa'
+    const rgb = theme === 'dark' ? 'rgb(34, 40, 36)' : 'rgb(255, 254, 250)'
+    await expect(page.locator('html')).toHaveCSS('color-scheme', theme)
+    await expect(page.locator('html')).toHaveCSS('background-color', rgb)
+    await expect(page.locator('header')).toHaveCSS('background-color', rgb)
+    await expect
+      .poll(() =>
+        page
+          .locator('meta[name="theme-color"]')
+          .evaluateAll((tags: HTMLMetaElement[]) =>
+            tags.filter((tag) => matchMedia(tag.media).matches).map((tag) => tag.content),
+          ),
+      )
+      .toEqual([hex])
+  }
+  await page.emulateMedia({ colorScheme: 'dark' })
+  await page.goto('/settings')
+  await expect(appearance).toHaveValue('system')
+  await expectTheme('dark')
+  await page.emulateMedia({ colorScheme: 'light' })
+  await expectTheme('light')
+  await appearance.selectOption('dark')
+  await expectTheme('dark')
+  await page.reload()
+  await expectTheme('dark')
+  await appearance.selectOption('light')
+  await page.emulateMedia({ colorScheme: 'dark' })
+  await expectTheme('light')
+  await appearance.selectOption('system')
+  await expectTheme('dark')
+})
+
 test('localized self-paced learning, script, theme, examples and navigation on small screens', async ({
   page,
   isMobile,
