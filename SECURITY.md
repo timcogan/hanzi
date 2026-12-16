@@ -9,6 +9,7 @@ Use an up-to-date browser and open Hanzi in its own tab. Use HTTPS on a trusted 
 | Practice recording and pitch trace | Temporary browser memory during pronunciation practice. The app never includes them in exports or uploads them. | Discard the attempt or leave the practice screen. Manage microphone permission separately in browser settings. |
 | Character goal, preferences, viewed character IDs, review choices, practice history and any legacy study durations | This browser profile's local storage for this origin. A reset or import can leave a recovery copy. | Close other Hanzi tabs and use **Settings → Your data → Erase progress and backups**. This also clears an unreadable recovery copy. |
 | Exported JSON (`hanzi-YYYY-MM-DD.json`) | A readable, unencrypted file in the download location. Copies may be synced by the operating system. | Delete the file and any synced copies separately. |
+| Optional lesson prompt | **Ask AI** prepares the character, displayed form, readings, language, script and topic locally. It excludes learning history and voice recordings. Copy and share actions use the clipboard or an app you choose. | Review the prompt before opening a chat. Clear the clipboard and browser history as needed. Third-party copies are outside Hanzi's control. |
 | Optional story prompt, link and text file | **Review → Create a story with AI** prepares these locally. Copy actions use the system clipboard. System sharing sends the prompt to the app you choose. Anyone with the link or `hanzi.txt` can read the list. | Clear the clipboard and browser history as needed. Delete the file and any synced copies separately. Shared copies cannot be revoked. |
 | Public lessons, scripts, fonts, illustrations and audio | The offline cache on this origin. | Clear the site's browser data to remove the cache and local progress. Export progress first if you want to keep it. |
 
@@ -20,7 +21,7 @@ Previewing a prompt, downloading it or opening a Hanzi link does not contact an 
 
 Selecting an [assistant shortcut](docs/REVIEW.md#sharing-a-story-prompt) opens that provider’s site.
 
-- For short lists, the ChatGPT and Claude buttons send the prompt and character list in the destination URL. The service may submit it immediately or retain it. The URL may appear in history, logs or synced browser data.
+- For lesson prompts and short story prompts, the ChatGPT and Claude buttons send the prompt in the destination URL. The service may submit it immediately or retain it. The URL may appear in history, logs or synced browser data.
 - The Gemini button copies the prompt and opens the chat without including the prompt in the URL. All three buttons work this way for long lists. Pasting the prompt or attaching the text file makes its contents available to the service.
 
 To keep study data on your device, use a local model and check your clipboard and download folder sync settings.

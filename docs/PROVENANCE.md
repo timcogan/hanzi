@@ -5,6 +5,8 @@ This edition is a draft. Sources and checks are intentionally tracked separately
 | Manifest | What it tracks |
 | --- | --- |
 | [Curriculum](../src/data/provenance.json) | Version, review status, checked date, attribution, exact citation links, modifications, collection-level status and pinned Unicode and CC-CEDICT inputs |
+| [Character forms](../src/data/character-facts-provenance.json) | [Unihan counts, radicals and BabelStone graphic descriptions](CHARACTER-FACTS.md), source notices, filters and output checksum |
+| [Spanish glosses](../src/data/spanish-provenance.json) | [Draft character senses](SPANISH.md), source checks, license and output checksum |
 | [Native clips](../public/audio/manifest.json) | Source revision, filename, original recording notices, recording IDs and checksums |
 | [Synthetic clips](../public/audio/synthetic.json) | Voice and model hashes, training credit, explicit spoken input, output hashes and review status |
 | [Art and font subsets](../public/assets.json) | Image origins, filenames, transformations, fonts, terms and links to other manifests |
@@ -26,9 +28,11 @@ This edition is a draft. Sources and checks are intentionally tracked separately
 | Published | `2026-12-14T02:06:03Z`, 125,589 entries |
 | UTF-8 gzip archive | `cedict_1_0_ts_utf-8_mdbg.txt.gz` |
 | Archive SHA-256 | `1734cbc5052cd735adc3bc454df5461e4edac29c3de0e2d9817c34be649f4d61` |
-| [Extract](../src/data/word-context.json) SHA-256 | `3589ef1362b5f8b0ec33b99e0c04223cde5ab8784320b4b224ae83469f57d0f3` |
+| [Extract](../src/data/word-context.json) SHA-256 | `f88218376ef9867a189b676cd7fa4a3073cbadc9b8c6a43d4777b9059577c90a` |
 
-The [offline generator](../scripts/generate-context.ts) filters entries to two through four Han characters, aligns both scripts with the reading, converts numbered pinyin to tone marks and selects one concise English sense. It omits certain register labels, annotations and sensitive terms. It ranks candidates using readings, variants, familiar words, the frequency of neighboring characters and editorial preferences. The output contains 3,485 rows keyed by target character. [Bilingual examples](CURRICULUM.md#characters-in-context) take precedence on 85 overlapping cards, leaving 3,400 dictionary contexts in use. Bilingual examples also cover all 15 characters missing from the extract. All selections await human language review.
+The [offline generator](../scripts/generate-context.ts) filters entries to two through four Han characters, aligns both scripts with the reading, converts numbered pinyin to tone marks and selects one concise English sense. It omits certain register labels, annotations and sensitive terms. It ranks candidates using readings, variants, familiar words, the frequency of neighboring characters and editorial preferences. The output contains 3,485 rows keyed by target character. [Bilingual examples](CURRICULUM.md#characters-in-context) take precedence on 684 overlapping cards, leaving 2,801 cards for the [local example supplement](../src/data/word-translations.json). Of these, 2,709 add a Spanish translation to a pinned dictionary word. The other 92 supply an editorial selection with both script forms, pinyin and translations. The generator uses the supplement’s simplified words as preferences. The lesson and review views use these localized entries. Lessons may also show related words from the same extract. Bilingual examples also cover all 15 characters missing from the extract. The bilingual example supplement and the 2,820 [short English character glosses](../src/data/english-glosses.json) are AI-assisted adaptations and additions under CC BY-SA 4.0. The [manifest](../src/data/provenance.json) pins both files. All selections await human language review.
+
+The [bilingual review examples](../src/data/reviewExamples.ts) also contain a selection of words for the extended watercolor cards. Of the 490 new contexts, 481 matched both script forms and the reading of a word in the pinned CC-CEDICT archive. The other nine are original phrases or sentences. The project selected senses, adapted glosses and added Spanish translations. These materials use the same CC BY-SA 4.0 terms. The [manifest](../src/data/provenance.json) records neutral readings and traditional spellings for words that need additional context. A dictionary match does not verify a translation or a picture.
 
 ### Regenerating the extract
 

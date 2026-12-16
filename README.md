@@ -30,6 +30,10 @@ Let the first online visit finish downloading the course. You can check service 
 6. Select **Explore** to browse the same ranges of 30 characters as **Learn**, search all 3,500 characters or filter by **Learned** or **New**. Open 大 and choose **Tone practice** under dà or dài to record a syllable and compare your pitch with a template. **Compare all four tones** opens the tone quiz and reference recordings for supported syllables.
 7. Switch languages in the top bar. Settings include script, appearance, character goal, backup and recovery.
 
+### Ask about a character
+
+Open **Ask AI** from any lesson. Choose **Illustration** for an invented visual memory aid, **Grammar** for three sentences and a short exercise, or **Similar forms** to compare lookalikes. Check the preview and copy it or choose a chat service. The preview uses the current character, its forms and readings, the selected script, language and topic. It excludes your history and recordings. Preparing the prompt works offline. Opening an assistant shares the prompt as described below. Check its answers before relying on them.
+
 ### Make a story with your hanzi
 
 In **Review → Create a story with AI**, choose **Fiction** (default), **Everyday life** or **Today’s news**. Move the slider to request about 50 to 1,000 Chinese characters. [Preview the prompt](docs/REVIEW.md#sharing-a-story-prompt) with every character you’ve studied, including those removed from review. **Copy prompt** works with any assistant. **Copy link** lets someone open the same selection in Hanzi.
@@ -38,11 +42,12 @@ Hanzi prepares the prompt locally, even offline. The news prompt asks the assist
 
 ## Current scope
 
-- One [path through 3,500 characters](docs/COMMON.md). The first 37 combine 30 guided lessons with seven dictionary cards that introduce useful components. The remaining 3,463 cards follow frequency order where counts are available.
-- The app stores 58 distinct [watercolor memory aids](docs/ILLUSTRATIONS.md), including one for each of the first 37 characters.
-- The lessons cover 32 readings, 25 graphic components and 16 additional supporting glyphs. All 3,500 characters have recognition practice, pinyin and dictionary glosses, with traditional variants where available. Review uses bilingual contexts for 100 characters and [CC-CEDICT](https://www.mdbg.net/chinese/dictionary?page=cc-cedict) words for the rest. Spanish mode labels English definitions where there is no course translation.
+- [3,500 interactive lessons](docs/COMMON.md). The first 37 introduce 30 guided characters and seven useful components. The other entries follow frequency order where counts are available. Each of the 3,470 dictionary-based lessons includes one to three word or sentence examples.
+- Each of the 3,500 characters has a distinct local [watercolor memory aid](docs/ILLUSTRATIONS.md). The artwork occupies about 41.8 MB including the wide banner.
+- All 3,500 characters have pinyin, English and [Spanish glosses](docs/SPANISH.md), [stroke counts and radicals](docs/CHARACTER-FACTS.md). The explorer also searches traditional forms. Graphic breakdowns are available for 2,977 dictionary lessons in simplified script. The 30 guided lessons have additional teaching notes.
+- Every character has a review example with English and Spanish translations. Many use words from [CC-CEDICT](https://www.mdbg.net/chinese/dictionary?page=cc-cedict). Selecting a character in a dictionary example shows the reading for that position.
 - 48 words, 15 grammar patterns and 35 segmented sentences. Bookmarks to the grammar and sentence exercises still work. Old reading bookmarks open **Learn**.
-- 196 native speaker clips including tone contrasts. Five words and all 35 sentence recordings use labeled synthetic voices.
+- [Local audio](docs/AUDIO.md) for every primary reading. Native speakers cover 3,483 characters through shared syllable and word recordings. The remaining 17 use labeled synthetic speech in context. The full library has 1,608 native and 3,404 synthetic recordings. All primary examples have audio. The initial offline cache contains about 96 MB of resources before HTTP compression.
 - Independent skill schedules, local history, retention estimates, a searchable explorer and unlimited self-paced study.
 - Experimental, device-local pitch feedback for isolated syllables. The dashed curve is a teaching template. Feedback concerns relative pitch motion only.
 

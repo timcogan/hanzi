@@ -1,6 +1,6 @@
-import { lazy, useEffect, useRef, useState } from 'react'
+import { lazy, useEffect, useState } from 'react'
 import { DictionaryBoundary } from './dictionaryBoundary'
-import { ArrowRight, ChevronLeft, Check, Undo2, ChevronDown, Sparkles, X } from 'lucide-react'
+import { ArrowRight, ChevronLeft, Check, Undo2, ChevronDown } from 'lucide-react'
 import { sentences, type Sentence } from './data'
 import {
   due,
@@ -43,6 +43,7 @@ import { ReviewContext } from './ReviewContext'
 import { ReviewDeck } from './ReviewDeck'
 import { CardRange, Tiles } from './home'
 import type { Removed } from './ReviewControl'
+import { PromptDialog } from './PromptDialog'
 import './review.css'
 
 const CommonFace = lazy(() => import('./common').then((m) => ({ default: m.CommonFace })))
@@ -543,53 +544,6 @@ function ReviewList({ ids }: { ids: string[] }) {
   )
 }
 
-function StoryDialog() {
-  const { local, t } = useApp()
-  const dialog = useRef<HTMLDialogElement>(null)
-  const [open, setOpen] = useState(false)
-  return (
-    <>
-      <button
-        type="button"
-        className="link create-story"
-        aria-haspopup="dialog"
-        aria-controls="story-dialog"
-        onClick={() => {
-          setOpen(true)
-          dialog.current?.showModal()
-        }}
-      >
-        <Sparkles size={18} aria-hidden="true" />{' '}
-        {local('Create a story with AI', 'Crear historia con IA')}
-      </button>
-      <dialog
-        id="story-dialog"
-        className="story-dialog"
-        aria-labelledby="story-title"
-        ref={dialog}
-        onClose={() => setOpen(false)}
-      >
-        <div className="between">
-          <h2 id="story-title">{local('A story with your hanzi', 'Una historia con tus hanzi')}</h2>
-          <button
-            className="icon"
-            type="button"
-            aria-label={t('close')}
-            onClick={() => dialog.current?.close()}
-          >
-            <X size={21} />
-          </button>
-        </div>
-        {open && (
-          <DictionaryBoundary>
-            <StoryForm />
-          </DictionaryBoundary>
-        )}
-      </dialog>
-    </>
-  )
-}
-
 export function Review() {
   const { p, t, params, local } = useApp()
   const waiting = due(p)
@@ -617,7 +571,12 @@ export function Review() {
     <div className="stack review-page">
       <div className="between wrap">
         <h1>{t('review')}</h1>
-        <StoryDialog />
+        <PromptDialog
+          button={local('Create a story with AI', 'Crear historia con IA')}
+          title={local('A story with your hanzi', 'Una historia con tus hanzi')}
+        >
+          <StoryForm />
+        </PromptDialog>
       </div>
       <details className="review-progress" open={location.hash === '#progress'}>
         <summary>

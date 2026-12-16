@@ -5,6 +5,7 @@ import { readFileSync, writeFileSync } from 'node:fs'
 import { gunzipSync } from 'node:zlib'
 import ids from '../src/data/common-ids.json' with { type: 'json' }
 import rows from '../src/data/common-data.json' with { type: 'json' }
+import translations from '../src/data/word-translations.json' with { type: 'json' }
 import { toneOf } from '../src/data/pinyin'
 
 // CC-CEDICT, published by MDBG on 2026-12-14T02:06:03Z, CC BY-SA 4.0.
@@ -35,7 +36,7 @@ function marked(token: string) {
 
 // Skip entries with register warnings and sensitive content even if a second sense looks neutral.
 const exclude =
-  /\b(?:archaic|obsolete|vulgar|taboo|offensive|derogatory|pejorative|obscene|profane|slang|dialect|dialectal|racist|slur|porn\w*|sexual\w*|sex|prostitut\w*|erotic\w*|genital\w*|rape|nude|penis|vagina|fuck\w*|shit\w*|bitch\w*|bastard|damn|asshole|piss\w*|tortur\w*|murder\w*|suicid\w*|massacre\w*|execution|kill\w*|death|dead|bomb\w*|gun\w*|weapon\w*|terroris\w*|warfare|war|military|army|drug\w*|narcotic\w*|opium|heroin|cocaine)\b/i
+  /\b(?:cunnilingus|fellatio|lolita|nigg(?:er|a)s?|racial|archaic|obsolete|vulgar|taboo|offensive|derogatory|pejorative|obscene|profane|slang|dialect|dialectal|racist|slur|porn\w*|sexual\w*|sex|prostitut\w*|erotic\w*|genital\w*|rape|nude|penis|vagina|fuck\w*|shit\w*|bitch\w*|bastard|damn|asshole|piss\w*|tortur\w*|murder\w*|suicid\w*|massacre\w*|execution|kill\w*|death|dead|bomb\w*|gun\w*|weapon\w*|terroris\w*|warfare|war|military|army|drug\w*|narcotic\w*|opium|heroin|cocaine)\b/i
 const gloss = /^(?:[a-zA-Z][a-zA-Zé ',\-]{0,46}[?!]?|[0-9]+-[0-9]+ [ap]m)$/
 const sensitive =
   /\b(?:sacrifice oneself|virgin|brutal|arousal|clitoris|slut|sucker|enslave|armed|obscene|scum|stupid|idiot|bastard|whore|crude|insulted|pregnant|penile|anal|nipple|orgasm|intercourse|anilingus|bullshit|fool|defecate|adultery|erection|butt|rimming|rectal|sperm|warhead|missile|spearhead|cannon|sword|archer|pistol|rifle|ammo|assassin|grenade|carbine|yakuza|pussy|cock|thrust|islamophobe|vulva|anus|sexy|naked|vicious|slave|feces|slaughter\w*|die|hate|blood\w*|ass|bullet|dagger|explosi\w*|shell|assault|raid|attack|prison\w*|troops?|drunk|kidnap|punch|to hit|to beat|to strike|rebel\w*|to aim|to shoot|malignant|tumor|wound|coffin|hell|riot|fights?|demon|racism|cruel|rape|murder|phallus|barmaid)\b/i
@@ -100,6 +101,15 @@ const familiar = new Set(
 // Stronger preferences handle polyphony, rare meanings and close ties.
 const preferred = new Map(
   Object.entries({
+    莉: '茉莉',
+    舔: '舔舐',
+    尼: '尼姑',
+    砍: '砍树',
+    番: '番茄',
+    琴: '钢琴',
+    扒: '扒开',
+    棉: '棉花',
+    乳: '乳牛',
     电: '电脑',
     有: '有时',
     起: '起床',
@@ -162,6 +172,9 @@ const preferred = new Map(
     马: '马车',
   }),
 )
+
+// Prefer the words selected for illustrated lessons when the dictionary has a suitable sense.
+for (const [id, [word]] of Object.entries(translations)) preferred.set(id, word)
 
 type Row = [string, string, string, string, string]
 const best = new Map<string, { row: Row; score: number }>()

@@ -1,12 +1,18 @@
+import nativeIndex from './nativeIndex.json' with { type: 'json' }
+import syntheticIndex from './syntheticIndex.json' with { type: 'json' }
 import { characters } from '../data/characters'
 import { readings, support, words } from '../data/lexicon'
 import type { Lang } from '../data/types'
 import type { LexicalTone } from './pitch'
 
-export const bases =
-  'ba bu cao cha da dai fu hao he hen huo ji jin jing kou li liang lin ma ming mu ni pa qi qing ren ri san shan shang shi shu shui si tian tou wo xiang xiao xin yan yi you yue zhe'.split(
-    ' ',
-  )
+// Remove lexical tone marks without losing the diaeresis in nü and lü.
+const files = new Map(Object.entries(nativeIndex))
+const baseOf = (s: string) =>
+  s
+    .normalize('NFD')
+    .replace(/[\u0304\u0301\u030c\u0300]/g, '')
+    .normalize('NFC')
+export const bases = [...new Set([...files.keys()].map(baseOf))].sort()
 export const tones = [1, 2, 3, 4] as const
 const toneMarks = ['', '\u0304', '\u0301', '\u030c', '\u0300']
 export function marked(base: string, tone: LexicalTone) {
@@ -17,7 +23,7 @@ export function marked(base: string, tone: LexicalTone) {
       ? 'e'
       : base.includes('ou')
         ? 'o'
-        : base.match(/[iou](?!.*[iou])/)?.[0]
+        : base.match(/[iouü](?!.*[iouü])/)?.[0]
   return main ? base.replace(main, main + toneMarks[tone]).normalize('NFC') : base
 }
 
@@ -26,7 +32,7 @@ export const syllables = bases.flatMap((base) =>
     base,
     tone,
     pinyin: marked(base, tone),
-    file: base + tone + '.mp3',
+    file: files.get(marked(base, tone))!,
   })),
 )
 
@@ -38,11 +44,7 @@ const primary = new Map([
 const nativeWords = new Set(
   '今天 吗 大人 天气 山水 心情 明天 晴天 月亮 木头 树木 树林 火山 的 眼睛 这里'.split(' '),
 )
-const synthetic = new Set(
-  '日月 小山 青草 清水 大夫 这是木头。 这里有树木。 山很大。 我喝水。 火很大。 这是火山。 今天是几月几日？ 今天是三月一日。 月亮很大。 我喝一口水。 这里有人吗？ 山上有树林。 火很小。 明天喝茶吗？ 今天天气很好。 你好！ 你好吗？ 我很好。 这是茶。 我有水。 你想喝水吗？ 我想喝水。 我不想喝水。 我想喝茶。 我今天想喝茶。 山上有青草。 水很清。 今天是晴天。 我今天心情很好。 请喝茶。 你的眼睛很大。 你有茶吗？ 我有茶。 你是大夫吗？ 我是大夫。'.split(
-    ' ',
-  ),
-)
+const synthetic: Record<string, string | Record<string, string>> = syntheticIndex
 
 export function clipFor(text: string, pinyin?: string) {
   const key = Array.from(text, (c) => simplified.get(c) ?? c).join('')
@@ -52,16 +54,21 @@ export function clipFor(text: string, pinyin?: string) {
     primary.get(key) === sound ||
     readings.some((r) => r.character === key && r.pinyin === sound)
   ) {
-    const sample = syllables.find((s) => s.pinyin === sound)
-    if (sample) return { file: sample.file, native: true }
+    const file = files.get(sound)
+    if (file) return { file, native: true }
   }
-  if (
-    nativeWords.has(key) &&
-    (!pinyin || words.some((w) => w.id === key && w.pinyin === sound.replaceAll(' ', '')))
-  ) {
+  const reading = sound.replaceAll(' ', '')
+  if (nativeWords.has(key) && (!pinyin || words.some((w) => w.id === key && w.pinyin === reading))) {
     return { file: key + '.mp3', native: true }
   }
-  if (synthetic.has(key)) return { file: 'tts-' + key + '.mp3', native: false }
+  if (!Object.hasOwn(synthetic, key)) return undefined
+  const entry = synthetic[key]
+  if (typeof entry === 'string') {
+    if (!pinyin || entry === reading) return { file: 'tts-' + key + '.mp3', native: false }
+  } else if (pinyin && Object.hasOwn(entry, reading)) {
+    // Never guess a reading when the same text appears with different tones.
+    return { file: entry[reading], native: false }
+  }
   return undefined
 }
 

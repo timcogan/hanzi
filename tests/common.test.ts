@@ -1,11 +1,13 @@
 import assert from 'node:assert/strict'
 import { createHash } from 'node:crypto'
 import { test } from 'node:test'
+import { readFileSync } from 'node:fs'
 import { toneOf } from '../scripts/validate'
 import { characters, support } from '../src/data'
 import { art } from '../src/graph'
+import prompts from '../docs/illustration-prompts.json' with { type: 'json' }
 import assets from '../public/assets.json' with { type: 'json' }
-import { common, commonById, commonIds, dictionaryLabels } from '../src/data/common'
+import { common, commonById, commonIds, dictionaryLabels, studyGloss } from '../src/data/common'
 import rows from '../src/data/common-data.json' with { type: 'json' }
 import ids from '../src/data/common-ids.json' with { type: 'json' }
 import { componentBase, introductoryIds, positionOf, studyOrder } from '../src/data/commonIds'
@@ -97,7 +99,7 @@ test('course characters have a single shared reference ID, reading and compatibl
   }
 })
 
-test('illustrations are distinct local assets and the first 60 cards and illustrated entries have bilingual senses', () => {
+test('every character has distinct local art and a bilingual study gloss', () => {
   const labels = [...characters, ...support, ...dictionaryLabels]
   const illustrated = studyOrder.filter((id) => art(id))
   const paths = illustrated.map((id) => art(id)!.slice(1))
@@ -106,12 +108,59 @@ test('illustrations are distinct local assets and the first 60 cards and illustr
     new Set(paths),
     new Set(assets.assets.flatMap((a) => a.paths).filter((path) => /^art\/.*-\d+\.webp$/.test(path))),
   )
-  for (const id of introductoryIds) assert.ok(art(id), id)
-  for (const id of new Set([...illustrated, ...studyOrder.slice(0, 60)])) {
+  assert.deepEqual(illustrated, studyOrder)
+  const hashes = paths.map((path) => {
+    const bytes = readFileSync('public/' + path)
+    assert.equal(bytes.toString('ascii', 8, 12), 'WEBP', path)
+    return createHash('sha256').update(bytes).digest('hex')
+  })
+  assert.equal(new Set(hashes).size, illustrated.length, 'each picture must be unique')
+  for (const id of illustrated) {
     const label = labels.find((item) => item.id === id)
-    assert.ok(label, id)
+    if (!label) {
+      const gloss = studyGloss(id)
+      assert.ok(gloss?.en && gloss.es, id)
+      continue
+    }
     const sense = 'readings' in label ? label.readings[0] : label
     assert.ok(sense.meaning.en && sense.meaning.es, id)
     assert.equal(sense.pinyin, commonById.get(id)?.pinyin, id)
   }
+})
+
+test('every active watercolor tile matches its character and has no embedded metadata', () => {
+  const published = new Set<string>()
+  for (const sheet of prompts.sheets) {
+    const ids = Array.from(sheet.ids)
+    assert.equal(ids.length, sheet.serials.length)
+    for (const [i, serial] of sheet.serials.entries()) {
+      if (serial === null) continue // Replaced on the final sheet.
+      const file = prompts.pathPattern.replace(
+        '{serial}',
+        String(serial).padStart(prompts.serialDigits, '0'),
+      )
+      assert.equal('public' + art(ids[i]), file, ids[i])
+      assert.ok(!published.has(file), file)
+      published.add(file)
+      const data = readFileSync(file)
+      assert.equal(data.toString('ascii', 0, 4), 'RIFF', file)
+      assert.equal(data.readUInt32LE(4) + 8, data.length, file)
+      for (let offset = 12; offset < data.length;) {
+        const tag = data.toString('ascii', offset, offset + 4)
+        assert.ok(['VP8 ', 'VP8X', 'VP8L', 'ALPH'].includes(tag), file + ' unexpected chunk ' + tag)
+        const length = data.readUInt32LE(offset + 4)
+        offset += 8 + length + (length % 2)
+        assert.ok(offset <= data.length, file)
+      }
+    }
+  }
+  assert.deepEqual(
+    published,
+    new Set(
+      assets.assets
+        .flatMap((a) => a.paths)
+        .filter((p) => p.startsWith('art/card-'))
+        .map((p) => 'public/' + p),
+    ),
+  )
 })

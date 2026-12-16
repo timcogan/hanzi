@@ -33,19 +33,25 @@ Word pronunciations are explicit. The lesson and validator use the same [word-sp
 
 The sentence builder joins lexical pinyin with one space per word boundary. An example can discuss changes in connected speech separately. For example, 你好 displays nǐ hǎo, and the greeting pattern explains ní hǎo. Display text joins word IDs and then adds the sentence punctuation. Repeated tokens are valid. Translations, glosses and explanations are full `{en, es}` values. They are never inferred by concatenating translations of the parts.
 
+## Character supplements
+
+[Form rows](CHARACTER-FACTS.md) store a glyph, stroke count, radical and optional graphic description. The glyph can be a traditional variant. Progress stays with the simplified character ID. [Spanish glosses](SPANISH.md) use the same ID and describe one possible sense. Only the starter course explicitly binds meanings to individual readings. Dictionary-based examples use aligned syllables for the word position and label the broader character sense separately.
+
 ## Review examples
 
-The [context lookup](../src/data/contexts.ts) uses the simplified character ID. Examples are display data with no separate schedule or progress fields. The lookup starts with [original review examples](../src/data/reviewExamples.ts) and then scans course sentences in order. A lesson’s first linked sentence takes priority. Otherwise the first available example wins, so one sentence can serve several characters.
+The [context lookup](../src/data/contexts.ts) uses the simplified character ID. Examples are display data with no separate schedule or progress fields. The lookup starts with [bilingual review examples](../src/data/reviewExamples.ts) and then scans course sentences in order. A lesson’s first linked sentence takes priority. Otherwise the first available example wins, so one sentence can serve several characters.
 
 | Source | Stored fields | Display |
 | --- | --- | --- |
 | Course sentence | Existing sentence and its word IDs | Join the words and punctuation, derive the traditional form, keep the sentence pinyin and both translations |
-| Original review example | Object keyed by ID with `simplified`, `traditional`, `pinyin`, `en`, `es` | One phrase or sentence with a translation in each language |
-| [CC-CEDICT extract](../src/data/word-context.json) | Array of `[id, simplified, traditional, pinyin, en]` rows | One word and a single English gloss for a character without a bilingual example |
+| Bilingual review example | Object keyed by ID with `simplified`, `traditional`, `pinyin`, `en`, `es` | One word, phrase or sentence with a translation in each language |
+| [CC-CEDICT extract](../src/data/word-context.json) | Array of `[id, simplified, traditional, pinyin, en]` rows | Dictionary word and English sense |
+| [Example translations](../src/data/word-translations.json) | Character ID to `[simplified, es]` or `[simplified, es, traditional, pinyin, en]` | The short row pins the exact dictionary word. A complete row replaces the selection for this character and its related uses. |
+| [English study glosses](../src/data/english-glosses.json) | Character ID to English sense | Shares keys with the Spanish character supplement. Both are separate from the original Unihan definition. |
 
-[ReviewContext](../src/ReviewContext.tsx) loads the bundled dictionary extract on demand. For example, `["电","电脑","電腦","diàn nǎo","computer"]` supplies the word for 电. Both Chinese forms must have the same number of code points. The component finds every occurrence of the ID in the simplified text and colors the corresponding positions orange in the selected script. Preserve the whole traditional word when a glyph has multiple variants.
+[ReviewContext](../src/ReviewContext.tsx) loads the bundled dictionary extract on demand. For example, `["脑","电脑","電腦","diàn nǎo","computer"]` supplies the word for 脑. Its translation row pins 电脑 to “computadora”. Both Chinese forms must have the same number of code points. The component finds every occurrence of the ID in the simplified text and colors the corresponding positions orange in the selected script. Preserve the whole traditional word when a glyph has multiple variants.
 
-The extract and original review examples separate syllables with spaces. Original examples can show the spoken tone of 一, as in 一匹马 (yì pǐ mǎ). Reused course sentences retain the word spacing and lexical tones described above. See [regeneration and source checks](PROVENANCE.md#review-word-extract).
+The extract and bilingual review examples separate syllables with spaces. Course examples can show the spoken tone of 一, as in 一匹马 (yì pǐ mǎ). The [provenance manifest](../src/data/provenance.json) lists word-specific neutral syllables under `reviewExamples.neutralReadings` for cases such as 朋友 (péng you). The `reviewExamples.traditionalWords` table documents spellings that depend on the word, such as 面条 → 麵條. Reused course sentences retain the word spacing and lexical tones described above. See [regeneration and source checks](PROVENANCE.md#review-word-extract).
 
 ## Validation and review
 

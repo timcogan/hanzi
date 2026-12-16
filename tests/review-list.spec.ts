@@ -126,6 +126,27 @@ test('viewing a lesson counts once across Learn and Explore without adding it to
   await expect(page.locator('.review-empty')).toBeVisible()
 })
 
+test('a lesson view survives leaving as soon as its content appears', async ({ page }) => {
+  await page.addInitScript(() => {
+    // Capture once, before a later render could hide a missed save on fast navigation.
+    const observer = new MutationObserver(() => {
+      if (!document.querySelector('.lesson-grid h1')) return
+      observer.disconnect()
+      const data = JSON.parse(localStorage.getItem('mandarin.progress.v1') ?? '{}')
+      Reflect.set(window, 'firstLessonSnapshot', data.viewedCharacters ?? [])
+    })
+    observer.observe(document, { childList: true, subtree: true })
+  })
+  for (const [path, expected] of [
+    ['/learn?id=水', ['水']],
+    ['/hanzi?id=电', ['水', '电']],
+  ] as const) {
+    await page.goto(path)
+    await expect(page.locator('.lesson-grid h1')).toBeVisible()
+    expect(await page.evaluate(() => Reflect.get(window, 'firstLessonSnapshot'))).toEqual(expected)
+  }
+})
+
 test('Done adds to review, advances the lesson and persists without a rating', async ({ page }) => {
   await page.goto('/')
   await page.getByRole('link', { name: 'Start lesson' }).click()

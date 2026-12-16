@@ -250,7 +250,8 @@ function App() {
   useEffect(() => {
     document.title = p.settings.script === 'traditional' ? 'Hanzi · 漢字' : 'Hanzi · 汉字'
   }, [p.settings.script])
-  useEffect(() => {
+  // Save before paint so leaving as soon as a lesson appears cannot lose its view.
+  useLayoutEffect(() => {
     document.documentElement.lang = p.settings.lang
     setSaved(saveProgress(p))
   }, [p])

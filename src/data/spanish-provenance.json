@@ -1,0 +1,39 @@
+{
+  "version": 1,
+  "output": "spanish-glosses.json",
+  "sha256": "74c7738e795abf7e51c75ee280996767a31342595aa812e18ae651e3f83ab3fe",
+  "count": 2820,
+  "key": "Simplified study character",
+  "value": "One Spanish sense or usage hint for the character, independent of reading order",
+  "license": "CC-BY-SA-4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "review": "draft",
+  "assistance": "AI-assisted Spanish character glosses. Human linguistic review pending.",
+  "checks": "Key and reading overlap with the pinned CC-CEDICT snapshot. Semantic accuracy requires separate editorial review.",
+  "sources": [
+    {
+      "id": "mandarin",
+      "sourceManifest": "provenance.json",
+      "attribution": "Mandarin contributors",
+      "license": "CC-BY-SA-4.0",
+      "use": "Selected senses and wrote short Spanish glosses and contextual hints."
+    },
+    {
+      "id": "unihan",
+      "sourceManifest": "provenance.json",
+      "version": "17.0.0",
+      "attribution": "Copyright © 1991-2026 Unicode, Inc.",
+      "license": "Unicode-3.0",
+      "notice": "UNICODE-LICENSE.txt",
+      "use": "Character IDs, readings and English kDefinition references from common-data.json."
+    },
+    {
+      "id": "cc-cedict",
+      "sourceManifest": "provenance.json",
+      "date": "2026-12-14T02:06:03Z",
+      "attribution": "CC-CEDICT contributors, published by MDBG. Referenced work CEDICT © 1997, 1998 Paul Andrew Denisowski.",
+      "license": "CC-BY-SA-4.0",
+      "use": "Checked single-character entries and readings. Adapted selected senses into Spanish where the English Unihan gloss was ambiguous or misleading."
+    }
+  ]
+}

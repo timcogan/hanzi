@@ -54,12 +54,46 @@ const files = readdirSync('dist', { recursive: true, withFileTypes: true })
       (path === '/index.html' || !path.endsWith('/index.html')),
   )
   .sort()
+// Keep individual same-origin URLs for the first visit. Offline installation fetches
+// bounded groups of unchanged files with integrity checks over the packed bytes.
+const packed = new Set()
+function makePacks(directory, suffix, batchSize) {
+  const paths = files.filter((path) => path.startsWith(directory) && path.endsWith(suffix))
+  const result = []
+  for (let i = 0; i < paths.length; i += batchSize) {
+    const group = paths.slice(i, i + batchSize)
+    const parts = group.map((path) => readFileSync('dist' + path))
+    const bytes = Buffer.concat(parts)
+    const hash = createHash('sha256').update(bytes).digest('hex').slice(0, 32)
+    const pack = directory + 'pack-' + hash + '.bin'
+    writeFileSync('dist' + pack, bytes)
+    result.push([
+      pack,
+      group.map((path, n) => [path.slice(directory.length, -suffix.length), parts[n].length]),
+    ])
+    for (const path of group) packed.add(path)
+  }
+  return result
+}
+const audioPacks = makePacks('/audio/', '.mp3', 64)
+const artPacks = makePacks('/art/', '.webp', 32)
 // Cloudflare redirects /index.html to /. Fetch the canonical URL and verify the built file.
-const assets = files.map((path) => [path === '/index.html' ? '/' : path, integrity(path)])
+const offline = files
+  .filter((path) => !packed.has(path))
+  .concat([...audioPacks, ...artPacks].map(([pack]) => pack))
+const assets = offline.map((path) => [path === '/index.html' ? '/' : path, integrity(path)])
 const template = read('scripts/sw.js')
 const manifest = JSON.stringify(assets)
+const packs = JSON.stringify(audioPacks)
+const pictures = JSON.stringify(artPacks)
 const routes = JSON.stringify(['/', ...pages.map((page) => '/' + page)])
-const digest = createHash('sha256').update(template).update(manifest).update(routes).update(headers)
+const digest = createHash('sha256')
+  .update(template)
+  .update(manifest)
+  .update(packs)
+  .update(pictures)
+  .update(routes)
+  .update(headers)
 const cache = 'mandarin-' + digest.digest('hex').slice(0, 16)
 writeFileSync(
   'dist/sw.js',
@@ -67,9 +101,21 @@ writeFileSync(
     JSON.stringify(cache) +
     '\nconst assets = ' +
     manifest +
+    '\nconst audioPacks = ' +
+    packs +
+    '\nconst artPacks = ' +
+    pictures +
     '\nconst routes = ' +
     routes +
     '\n' +
     template,
 )
-console.log(cache, files.length, 'offline resources')
+console.log(
+  cache,
+  assets.length,
+  'offline resources including',
+  audioPacks.length,
+  'audio packs and',
+  artPacks.length,
+  'art packs',
+)

@@ -1,4 +1,4 @@
-// version, assets and routes are injected by site.mjs. Install a complete revision
+// version, assets, audioPacks, artPacks and routes are injected by site.mjs. Install a complete revision
 // before switching clients. Do not mix old scripts with a new data bundle.
 self.addEventListener('install', (event) =>
   event.waitUntil(
@@ -9,7 +9,11 @@ self.addEventListener('install', (event) =>
           const requests = assets.slice(i, i + 16).map(
             ([path, integrity]) =>
               new Request(path, {
-                cache: 'reload',
+                // Pack names contain a hash. Reuse unchanged bytes across site revisions.
+                cache:
+                  path.startsWith('/audio/pack-') || path.startsWith('/art/pack-')
+                    ? 'force-cache'
+                    : 'reload',
                 mode: 'same-origin',
                 credentials: 'omit',
                 referrerPolicy: 'no-referrer',
@@ -36,10 +40,31 @@ self.addEventListener('activate', (event) =>
   ),
 )
 
-async function partial(response, range) {
-  const match = /^bytes=(\d*)-(\d*)$/.exec(range)
-  if (!match || (!match[1] && !match[2])) return response
-  const blob = await response.blob()
+// Each media URL resolves to a byte slice within a verified, same-origin pack.
+const media = new Map()
+function indexPacks(packs, directory, suffix, type) {
+  for (const [pack, items] of packs) {
+    let offset = 0
+    for (const [name, size] of items) {
+      media.set(directory + encodeURIComponent(name) + suffix, {
+        pack,
+        start: offset,
+        end: offset + size,
+        type,
+      })
+      offset += size
+    }
+  }
+}
+indexPacks(audioPacks, '/audio/', '.mp3', 'audio/mpeg')
+indexPacks(artPacks, '/art/', '.webp', 'image/webp')
+
+async function mediaResponse(response, item, range) {
+  const blob = (await response.blob()).slice(item.start, item.end, item.type)
+  const headers = { 'Content-Type': blob.type, 'Accept-Ranges': 'bytes' }
+  const match = range && /^bytes=(\d*)-(\d*)$/.exec(range)
+  if (!match || (!match[1] && !match[2]))
+    return new Response(blob, { headers: { ...headers, 'Content-Length': String(blob.size) } })
   const start = match[1] ? Number(match[1]) : Math.max(0, blob.size - Number(match[2]))
   const end = match[1] && match[2] ? Math.min(Number(match[2]), blob.size - 1) : blob.size - 1
   if (start > end)
@@ -47,10 +72,9 @@ async function partial(response, range) {
   return new Response(blob.slice(start, end + 1), {
     status: 206,
     headers: {
-      'Content-Type': blob.type,
+      ...headers,
       'Content-Length': String(end - start + 1),
       'Content-Range': 'bytes ' + start + '-' + end + '/' + blob.size,
-      'Accept-Ranges': 'bytes',
     },
   })
 }
@@ -64,14 +88,14 @@ self.addEventListener('fetch', (event) => {
   const route =
     url.pathname.length > 1 && url.pathname.endsWith('/') ? url.pathname.slice(0, -1) : url.pathname
   const page = request.mode === 'navigate' && routes.includes(route)
-  if (!page && (!resourcePaths.has(url.pathname) || url.search)) return
+  const item = media.get(url.pathname)
+  if (!page && (url.search || (!item && !resourcePaths.has(url.pathname)))) return
   event.respondWith(
     (async () => {
       const cache = await caches.open(version)
-      const hit = await cache.match(page ? '/' : request.url)
+      const hit = await cache.match(page ? '/' : (item?.pack ?? request.url))
       if (!hit) return fetch(request)
-      const range = request.headers.get('Range')
-      return range && url.pathname.endsWith('.mp3') ? partial(hit, range) : hit
+      return item ? mediaResponse(hit, item, request.headers.get('Range')) : hit
     })(),
   )
 })

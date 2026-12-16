@@ -34,6 +34,8 @@ function noticesText() {
 export const disclosures = {
   'LICENSE.txt': () => read('LICENSE'),
   'provenance.json': () => read('src/data/provenance.json'),
+  'character-facts-provenance.json': () => read('src/data/character-facts-provenance.json'),
+  'spanish-provenance.json': () => read('src/data/spanish-provenance.json'),
   'UNICODE-LICENSE.txt': () => read('src/data/UNICODE-LICENSE.txt'),
   'notices.txt': noticesText,
 }

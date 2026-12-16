@@ -1,4 +1,6 @@
 import { test, expect, type Page } from '@playwright/test'
+import { createHash } from 'node:crypto'
+import { readFileSync } from 'node:fs'
 import { preview } from 'vite'
 import { introductoryIds } from '../src/data/commonIds'
 import { exportProgress, importProgress, newProgress, viewLesson } from '../src/engine'
@@ -171,8 +173,17 @@ test('localized self-paced learning, script, theme, examples and navigation on s
   await expect(page.getByRole('searchbox')).toBeVisible()
   await expect(page.getByRole('status')).toHaveText('3.500 caracteres')
   await expect(page.getByText(/30 \/ 30/)).toHaveCount(0)
-  await page.getByRole('combobox', { name: 'Trazos' }).selectOption('3')
-  await expect(page.getByRole('status')).toContainText('30 caracteres con fichas detalladas')
+  const strokes = page.getByRole('combobox', { name: 'Trazos' })
+  await strokes.selectOption('3')
+  // In these senses, 才 (talent) and 千 (thousand) keep their three strokes,
+  // while 干 (to do) is written 幹 in traditional Chinese.
+  await expect(page.getByRole('status')).toHaveText('35 resultados')
+  const glyphs = page.locator('.catalog .brush')
+  for (const id of ['女', '才', '千']) await expect(glyphs.filter({ hasText: id })).toBeVisible()
+  await expect(glyphs.filter({ hasText: /干|幹/ })).toHaveCount(0)
+  await strokes.selectOption('13')
+  await page.getByRole('combobox', { name: 'Componentes' }).selectOption('馬')
+  await expect(page.locator('.catalog .brush')).toHaveText(['嗎', '媽', '馳', '馱', '馴'])
   await fit(page)
 })
 test('Learn hosts the illustrated learning path and old bookmarks open the merged views', async ({
@@ -259,7 +270,7 @@ test('after the introductory cards Learn picks up at the next unviewed dictionar
   await page.goto('/')
   await expect(page.locator('.hero .brush')).toHaveText('的')
   await expect(page.locator('.hero')).not.toHaveCSS('background-image', /tree\.webp/)
-  await expect(page.locator('.hero img')).toHaveCount(0)
+  await expect(page.locator('.hero img')).toHaveAttribute('src', art('的')!)
   await expect(page.getByLabel('Character range')).toHaveValue('2')
   await link(page, 'Study character').click()
   await expect(page.locator('.dictionary-detail .brush')).toHaveText('的')
@@ -330,11 +341,19 @@ test('offline reload, deep links, MP3 byte ranges and labeled local speech', asy
   try {
     await page.goto(root + '/')
     await page.waitForFunction(() => !!navigator.serviceWorker?.controller)
-    const cached = await page.evaluate(async () => [
-      (await caches.match('/'))?.status,
-      !!(await caches.match('/index.html')),
-    ])
-    expect(cached).toEqual([200, false])
+    const cached = await page.evaluate(async () => {
+      const [version] = await caches.keys()
+      const cache = await caches.open(version)
+      const paths = (await cache.keys()).map((r) => new URL(r.url).pathname)
+      return {
+        root: (await cache.match('/'))?.status,
+        redirect: paths.includes('/index.html'),
+        individual: paths.some((path) => /\.(mp3|webp)$/.test(path)),
+        packs: paths.filter((path) => path.startsWith('/audio/pack-')).length,
+        pictures: paths.filter((path) => path.startsWith('/art/pack-')).length,
+      }
+    })
+    expect(cached).toEqual({ root: 200, redirect: false, individual: false, packs: 79, pictures: 110 })
   } finally {
     if ('closeAllConnections' in server.httpServer) server.httpServer.closeAllConnections()
     await server.close()
@@ -352,15 +371,54 @@ test('offline reload, deep links, MP3 byte ranges and labeled local speech', asy
   await page.getByRole('searchbox').fill('电')
   await expect(page.locator('.common-entry .brush')).toHaveText('电')
   await expect(page.locator('.common-entry')).toContainText('diàn')
+  // The server is shut down. Decode a previously unseen picture from the last new sheet.
+  await page.goto(root + '/learn?id=沉')
+  const picture = page.locator('.dictionary-detail img')
+  await expect(picture).toHaveAttribute('src', art('沉')!)
+  expect(
+    await picture.evaluate(async (img: HTMLImageElement) => {
+      await img.decode()
+      return [img.naturalWidth, img.naturalHeight]
+    }),
+  ).toEqual([320, 320])
   await page.goto(root + '/learn?id=木')
   await expect(page.getByText('This is wood.')).toBeVisible()
   await expect(page.getByRole('button', { name: /Play · 这是木头。 · Synthetic/ })).toBeVisible()
-  for (const file of ['mu4.mp3', 'tts-这是木头。.mp3']) {
+  for (const file of [
+    'mu4.mp3',
+    'dian4.mp3',
+    'tts-这是木头。.mp3',
+    'tts-精神-jing1-shen5.mp3',
+    'tts-哗啦-hua2-la5.mp3',
+  ]) {
+    const bytes = readFileSync('public/audio/' + file)
     const clip = await page.evaluate(async (file) => {
-      const r = await fetch('/audio/' + encodeURIComponent(file), { headers: { Range: 'bytes=0-1' } })
-      return [r.status, (await r.arrayBuffer()).byteLength]
+      const url = '/audio/' + encodeURIComponent(file)
+      const full = await fetch(url)
+      const hash = await crypto.subtle.digest('SHA-256', await full.arrayBuffer())
+      const range = (value: string) => fetch(url, { headers: { Range: 'bytes=' + value } })
+      const start = await range('0-1')
+      const end = await range('-6')
+      const outside = await range('999999-')
+      return {
+        digest: [...new Uint8Array(hash)],
+        type: full.headers.get('Content-Type'),
+        start: [
+          start.status,
+          start.headers.get('Content-Range'),
+          (await start.arrayBuffer()).byteLength,
+        ],
+        end: [...new Uint8Array(await end.arrayBuffer())],
+        outside: [outside.status, outside.headers.get('Content-Range')],
+      }
     }, file)
-    expect(clip).toEqual([206, 2])
+    expect(clip).toEqual({
+      digest: [...createHash('sha256').update(bytes).digest()],
+      type: 'audio/mpeg',
+      start: [206, 'bytes 0-1/' + bytes.length, 2],
+      end: [...bytes.subarray(-6)],
+      outside: [416, 'bytes */' + bytes.length],
+    })
   }
 })
 test('core pages fit the viewport and pass automated accessibility checks', async ({

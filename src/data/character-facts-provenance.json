@@ -1,0 +1,45 @@
+{
+  "version": 1,
+  "output": "character-facts.json",
+  "rowsSha256": "6e58da130ac5ecdd1956dbd8212f35576f381e13ab07ca0b6743f1a6225a4a2c",
+  "coverage": {
+    "studyCharacters": 3500,
+    "allGlyphs": 4834,
+    "studyDescriptions": 2997,
+    "allDescriptions": 4173
+  },
+  "fields": ["glyph", "strokes", "radical", "graphicDescription"],
+  "review": "Machine-extracted dictionary and graphical reference data. Human pedagogical review pending.",
+  "sources": [
+    {
+      "id": "unihan",
+      "sourceManifest": "provenance.json",
+      "version": "17.0.0",
+      "attribution": "Copyright © 1991–2026 Unicode, Inc.",
+      "license": "Unicode-3.0",
+      "notice": "UNICODE-LICENSE.txt",
+      "use": "kTotalStrokes and the first kRSUnicode radical, mapped via CJKRadicals.txt, for the study characters and all distinct dictionary variants. Two radical labels follow the existing course display conventions."
+    },
+    {
+      "id": "babelstone-ids",
+      "title": "BabelStone Ideographic Description Sequences for CJK Unified Ideographs",
+      "attribution": "Andrew West (魏安), 2025-06-27",
+      "url": "https://www.babelstone.co.uk/CJK/IDS.TXT",
+      "sha256": "cc2a0a97e6a51ed6ebe59870ef2af66e83f3c3c27387d79b4441bb2d791d78b1",
+      "license": "LicenseRef-BabelStone-IDS",
+      "notice": "https://www.babelstone.co.uk/CJK/IDS.TXT#:~:text=anyone%20is%20free%20to%20make%20use%20of%20the%20IDS%20data",
+      "terms": "Header note 2 permits reuse for any purpose without attribution or permission and waives claims to the presentation format.",
+      "use": "Direct left-right, top-bottom and enclosing layouts with an explicit mainland G source and supported glyphs. No etymological or functional claims."
+    },
+    {
+      "id": "noto-sans-cjk-sc",
+      "title": "Noto Sans CJK SC Regular 2.004",
+      "url": "https://raw.githubusercontent.com/notofonts/noto-cjk/Sans2.004/Sans/OTF/SimplifiedChinese/NotoSansCJKsc-Regular.otf",
+      "sha256": "2c76254f6fc379fddfce0a7e84fb5385bb135d3e399294f6eeb6680d0365b74b",
+      "license": "OFL-1.1",
+      "attribution": "© 2014–2021 Adobe (http://www.adobe.com/).",
+      "notice": "fonts/NOTO-LICENSE.txt",
+      "use": "Test component coverage before including a graphic description. Subset glyphs into the bundled dictionary font."
+    }
+  ]
+}

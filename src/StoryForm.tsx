@@ -1,6 +1,8 @@
 import { useEffect, useRef, useState } from 'react'
 import {
   BookOpen,
+  Image,
+  ScanSearch,
   Check,
   Copy,
   Download,
@@ -120,17 +122,20 @@ function Composer({ source, shared }: { source: Story; shared: boolean }) {
           <span>{formatCount(storyRange.max, lang)}</span>
         </small>
       </div>
-      <Message key={topic + length} story={story} />
+      <Message
+        key={topic + length}
+        prompt={storyPrompt(story)}
+        lang={story.lang}
+        link={location.origin + '/review' + storyHash(story)}
+      />
     </div>
   )
 }
 
-function Message({ story }: { story: Story }) {
+function Message({ prompt, lang, link }: { prompt: string; lang: Story['lang']; link?: string }) {
   const { local } = useApp()
-  const prompt = storyPrompt(story)
   const links = assistantLinks(prompt)
   const direct = links.some((link) => link.prefill)
-  const link = location.origin + '/review' + storyHash(story)
   const manual = useRef<HTMLTextAreaElement>(null)
   const [copied, setCopied] = useState<'prompt' | 'link' | null>(null)
   const [fallback, setFallback] = useState('')
@@ -145,6 +150,7 @@ function Message({ story }: { story: Story }) {
 
   async function copy(which: 'prompt' | 'link') {
     const text = which === 'prompt' ? prompt : link
+    if (!text) return false
     setCopied(null)
     setFallback('')
     try {
@@ -174,7 +180,7 @@ function Message({ story }: { story: Story }) {
   }
 
   function statusMessage() {
-    if (fallback === link)
+    if (link && fallback === link)
       return local(
         'Copy the selected link manually to open it in a browser.',
         'Copia el enlace seleccionado para abrirlo en un navegador.',
@@ -194,6 +200,11 @@ function Message({ story }: { story: Story }) {
         'Link copied. Open it in a browser to see the prompt. Use Copy prompt for an AI chat.',
         'Enlace copiado. Ábrelo en un navegador para ver el mensaje. Para un chat de IA, usa «Copiar mensaje».',
       )
+    if (!link)
+      return local(
+        'Check the response against a dictionary. AI can make mistakes.',
+        'Comprueba la respuesta con un diccionario. La IA puede equivocarse.',
+      )
     return local(
       'Paste the prompt into a chat. Anyone with the link can open the list in Hanzi.',
       'Pega el mensaje en el chat. Quien tenga el enlace podrá ver la lista en Hanzi.',
@@ -205,7 +216,7 @@ function Message({ story }: { story: Story }) {
       <label className="story-preview">
         {local('Prompt for any AI assistant', 'Mensaje para cualquier IA')}
         <textarea
-          lang={story.lang}
+          lang={lang}
           readOnly
           rows={5}
           value={prompt}
@@ -218,9 +229,11 @@ function Message({ story }: { story: Story }) {
         <button type="button" className="btn" onClick={() => copy('prompt')}>
           {copied === 'prompt' ? <Check size={17} /> : <Copy size={17} />} {copyPrompt}
         </button>
-        <button type="button" className="btn secondary" onClick={() => copy('link')}>
-          {copied === 'link' ? <Check size={17} /> : <Link2 size={17} />} {copyLink}
-        </button>
+        {link && (
+          <button type="button" className="btn secondary" onClick={() => copy('link')}>
+            {copied === 'link' ? <Check size={17} /> : <Link2 size={17} />} {copyLink}
+          </button>
+        )}
       </div>
       <small role="status">{statusMessage()}</small>
       {fallback && (
@@ -276,5 +289,82 @@ function Message({ story }: { story: Story }) {
         )}
       </div>
     </>
+  )
+}
+
+const lessonTopics = [
+  {
+    icon: Image,
+    en: 'Illustration',
+    es: 'Ilustración',
+    request: {
+      en: 'Create an original visual mnemonic linking this character’s shape to a common meaning. Describe a simple scene I can draw if you cannot generate an image. Label the mnemonic as invented and keep it separate from historical etymology.',
+      es: 'Crea una ilustración original que me ayude a recordar la forma del carácter y un significado común. Si no puedes generar una imagen, describe una escena sencilla para dibujar. Aclara que la asociación es inventada y sepárala de la etimología histórica.',
+    },
+  },
+  {
+    icon: BookOpen,
+    en: 'Grammar',
+    es: 'Gramática',
+    request: {
+      en: 'Give three natural sentences using this character, from easy to more complex. Highlight the word containing it. Explain one grammar pattern per sentence and finish with a gap-fill exercise. Put the answer at the end.',
+      es: 'Dame tres oraciones naturales con este carácter, de menor a mayor dificultad. Destaca la palabra que lo contiene. Explica una estructura gramatical por oración y termina con un ejercicio de completar huecos. Pon la solución al final.',
+    },
+  },
+  {
+    icon: ScanSearch,
+    en: 'Similar forms',
+    es: 'Parecidos',
+    request: {
+      en: 'Compare it with two visually similar characters. Point out exactly where their shapes differ. Include a common word for each and a quick way to tell them apart.',
+      es: 'Compáralo con dos caracteres visualmente parecidos. Señala en qué parte del dibujo se diferencian. Incluye una palabra común con cada uno y un truco para distinguirlos.',
+    },
+  },
+]
+
+export function LessonPrompt({ id, form, readings }: { id: string; form: string; readings: string[] }) {
+  const { local, lang, s } = useApp()
+  const [choice, choose] = useState(0)
+  const target = form === id ? id : form + ' (' + id + ')'
+  const prompt = [
+    local('I’m learning Mandarin. Help me study', 'Estoy aprendiendo mandarín. Ayúdame a estudiar') +
+      ' ' +
+      target +
+      ' · ' +
+      readings.join(' / ') +
+      '.',
+    lessonTopics[choice].request[lang],
+    local(
+      'Explain in English. Use ' +
+        s.script +
+        ' characters, pinyin with tone marks and natural translations. Distinguish readings by context. Flag uncertainty.',
+      'Explica en español. Usa caracteres ' +
+        (s.script === 'traditional' ? 'tradicionales' : 'simplificados') +
+        ', pinyin con tonos y traducciones naturales. Distingue las lecturas según el contexto. Indica si algo es incierto.',
+    ),
+  ].join('\n\n')
+  return (
+    <div className="stack story-form">
+      <fieldset className="story-topics">
+        <legend>{local('What would you like to explore?', '¿Qué quieres explorar?')}</legend>
+        <div>
+          {lessonTopics.map((topic, i) => (
+            <label key={topic.en}>
+              <input
+                type="radio"
+                name="lesson-topic"
+                value={i}
+                checked={choice === i}
+                onChange={() => choose(i)}
+              />
+              <topic.icon size={20} aria-hidden="true" />
+              <span>{topic[lang]}</span>
+              {choice === i && <Check className="topic-check" size={14} aria-hidden="true" />}
+            </label>
+          ))}
+        </div>
+      </fieldset>
+      <Message key={prompt} prompt={prompt} lang={lang} />
+    </div>
   )
 }

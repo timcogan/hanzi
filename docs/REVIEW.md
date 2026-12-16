@@ -5,7 +5,7 @@
 **Review** (`/review`) shows each selected character once in the order used by Learn, even if several skills are due or the next scheduled review is days away.
 
 - Read the example and try to recall the meaning of the character in orange. The card for 马 shows 我有一匹**马**。 Switch to traditional Chinese to see 我有一匹**馬**。
-- **Show definition** reveals the character’s pinyin, meaning and illustration when available. It also adds the example’s pinyin and translation or word gloss. Hide the definition to keep just the character and Chinese example.
+- **Show definition** reveals the character’s pinyin, meaning and illustration. It also adds the example’s pinyin and translation or word gloss. Hide the definition to keep just the character and Chinese example.
 - **Go to Lesson** below the definition opens the corresponding lesson or dictionary entry and records a view if it’s your first visit. **Back to review** and the browser’s Back button restore the revealed card in the same tab.
 - **Next character** advances with the definition shown or hidden. After the last character, you can restart the list.
 
@@ -13,7 +13,7 @@ Browsing flashcards leaves the learned count, practice history and review schedu
 
 When a review is due, a link opens an optional self-assessment. Character recognition questions use the same examples as the flashcards. **Show answer** reveals its reading and meaning. Only grading your response updates the schedule. Seeing another character in the example gives it no credit.
 
-[Example coverage](CURRICULUM.md#characters-in-context) spans all 3,500 characters. For 100 cards, you can read the example in English or Spanish. The remaining cards show a dictionary word with one English gloss, labeled **Inglés** in Spanish. The examples and word selections await human language review.
+[Example coverage](CURRICULUM.md#characters-in-context) spans all 3,500 characters. You can read each primary example in English or Spanish. The examples and word selections await human language review.
 
 ## Choosing characters to review
 

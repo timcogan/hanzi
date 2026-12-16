@@ -4,7 +4,7 @@
 
 ## What a beginner learns
 
-**Learn** shows one numbered path of 3,500 characters. You can open any entry at any time. The first 37 combine 30 guided lessons with seven short dictionary cards. Each has a watercolor memory aid.
+**Learn** shows one numbered path of 3,500 characters. You can open any entry at any time. The first 37 combine 30 guided lessons with seven dictionary-based lessons. Each has a watercolor memory aid.
 
 木 火 山 水 日 月 人 口 大 小 一 天 林 明 今 我 喝 你 女 子 好 马 吗 是 有 不 茶 心 想 青 言 请 情 清 晴 目 睛
 
@@ -14,7 +14,7 @@ Later, learners can recognize 口 in 喝 and build 我喝水 (“I drink water�
 
 The seven dictionary cards introduce 一, 女, 子, 马, 心, 言 and 目 as characters before they appear as components in later lessons. For example, 女 and 子 come before 好, 马 before 吗, and 目 before 睛. The form 讠 in 请 connects back to 言. These connections guide the sequence without locking any card.
 
-The remaining 3,463 entries are [dictionary cards](COMMON.md) ordered by available character frequency counts. Guided lessons show each word in a sentence. Select a word for its definition. Where a breakdown is available, the components show meaning, pronunciation or shape. **Related characters** links open other lessons. Opening a character lesson or dictionary entry counts it once toward the character goal. **Done** adds that character to [Review](REVIEW.md) and opens the next unseen character without a grade.
+The remaining 3,463 entries are [dictionary-based lessons](COMMON.md) ordered by available character frequency counts. Each shows the character in up to three words or phrases, with script-specific stroke and radical information. If a [graphic split](CHARACTER-FACTS.md) is available, learners can use the layout to recall the shape. Only the guided course assigns component functions. Guided lessons show each word in a sentence. Select a word for its definition. Where a breakdown is available, the components show meaning, pronunciation or shape. **Related characters** links open other lessons. Opening a character lesson or dictionary entry counts it once toward the character goal. **Done** adds that character to [Review](REVIEW.md) and opens the next unseen character without a grade.
 
 Character recognition, word recall and sentence construction get separate practice records. For example, 木头 means “wood” in 这是木头。 Its second syllable has neutral tone, and the isolated gloss “head” for 头 would make a poor translation of the compound.
 
@@ -29,10 +29,10 @@ Each character in [Review](REVIEW.md) appears in a sentence, phrase or word. Try
 | Examples shown | Characters covered | Language support |
 | --- | ---: | --- |
 | Existing course sentences, shared across cards | 46 | English and Spanish |
-| [Original phrases and sentences](../src/data/reviewExamples.ts) written for review | 54 | English and Spanish |
-| [Selected CC-CEDICT words](PROVENANCE.md#review-word-extract) | 3,400 | One English gloss, labeled **Inglés** in Spanish |
+| [Bilingual words, phrases and sentences](../src/data/reviewExamples.ts), including adapted CC-CEDICT entries | 653 | English and Spanish |
+| [Dictionary words and editorial examples](PROVENANCE.md#review-word-extract) | 2,801 | English and Spanish |
 
-The 100 cards with bilingual examples include the first 60 characters and every illustrated card. The extra phrases and dictionary words provide reading cues without adding full vocabulary or grammar lessons. All examples and the selection of dictionary senses remain pending human language review.
+Each character has a local illustration and a spoken example in context. The extra phrases and dictionary words provide reading cues without adding full vocabulary or grammar lessons. All examples and the selection of dictionary senses remain pending human language review.
 
 ## A cumulative example
 

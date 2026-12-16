@@ -7,3 +7,9 @@ src/data/lexicon.ts
 src/data/common-data.json
 src/data/common-ids.json
 src/data/word-context.json
+src/data/character-facts.json
+src/data/spanish-glosses.json
+src/audio/nativeIndex.json
+
+src/data/word-translations.json
+src/audio/syntheticIndex.json

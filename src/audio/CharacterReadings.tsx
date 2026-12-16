@@ -4,7 +4,8 @@ import type { Localized, Tone } from '../data/types'
 import { Link, useApp } from '../context'
 import { PlayButton, useCapture } from './PlayButton'
 import { RecordAttempt } from './Record'
-import { hasRecording } from './library'
+import { reviewExamples } from '../data/reviewExamples'
+import { hasAudio, hasRecording } from './library'
 import { tips } from './ToneStudio'
 
 type Pronunciation = {
@@ -46,15 +47,33 @@ function Contour({ tone }: { tone: Tone }) {
 }
 
 export function ReadingLine({ r }: { r: Pronunciation }) {
-  const { lang } = useApp()
+  const { lang, local } = useApp()
   // Dictionary characters may share a recorded syllable with a course reading.
   // Never ask a speech engine to guess which reading of a character was selected.
   const sample = hasRecording(r.character, r.pinyin) ? r.character : r.pinyin
+  const native = hasRecording(sample, r.pinyin)
+  // Only the original examples have one space-separated syllable per character.
+  const example = reviewExamples[r.character]
+  const context =
+    example &&
+    example.pinyin.split(' ')[Array.from(example.simplified).indexOf(r.character)] === r.pinyin
+      ? example
+      : undefined
   return (
     <div className="reading">
       <div className="row">
         <b>{r.pinyin}</b>
-        {hasRecording(sample, r.pinyin) && <PlayButton lang={lang} text={sample} pinyin={r.pinyin} />}
+        {native ? (
+          <PlayButton lang={lang} text={sample} pinyin={r.pinyin} />
+        ) : (
+          context &&
+          hasAudio(context.simplified, context.pinyin) && (
+            <>
+              <PlayButton lang={lang} text={context.simplified} pinyin={context.pinyin} />
+              <small>{local('In context', 'En contexto')}</small>
+            </>
+          )
+        )}
       </div>
       {r.meaning && <p>{r.meaning[lang]}</p>}
       {r.tone && <Contour tone={r.tone} />}
@@ -91,8 +110,8 @@ function PracticeReading({ r }: { r: Pronunciation }) {
       {!recorded && (
         <small>
           {local(
-            'No reference audio for this reading. Use the tone template to guide your voice.',
-            'Esta lectura no tiene audio de referencia. Usa la curva del tono para guiar tu voz.',
+            'This syllable has no isolated recording. Use the tone template to guide your voice.',
+            'No hay grabación aislada de esta sílaba. Usa la curva del tono para guiar tu voz.',
           )}
         </small>
       )}

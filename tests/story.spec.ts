@@ -259,3 +259,47 @@ test('3,500 characters share as text with all three assistants and stay out of p
   await expect(dialog).toBeHidden()
   expect(await saved(page)).toBe(exportProgress(full))
 })
+
+test('Ask AI is local and shares just the selected character and topic', async ({ page, baseURL }) => {
+  const opened = await mockSharing(page)
+  const progress = viewLesson(newProgress(), '火')
+  progress.settings.lang = 'es'
+  progress.settings.script = 'traditional'
+  await profile(page, progress)
+  const external: string[] = []
+  page.on('request', (req) => {
+    if (new URL(req.url()).origin !== new URL(baseURL!).origin) external.push(req.url())
+  })
+  for (const [id, target] of [
+    ['请', '請 (请) · qǐng'],
+    ['电', '電 (电) · diàn'],
+  ]) {
+    await page.goto('/learn?id=' + id + '&private=abc')
+    const ask = page.getByRole('button', { name: 'Preguntar a la IA' })
+    await ask.click()
+    const dialog = page.getByRole('dialog')
+    const preview = dialog.getByRole('textbox')
+    await expect(preview).toHaveValue(/ilustración original/)
+    expect(await preview.inputValue()).toContain(target)
+    await expect(preview).toHaveValue(/tradicionales/)
+    await dialog.getByRole('radio', { name: 'Parecidos' }).check()
+    await expect(preview).toHaveValue(/visualmente parecidos/)
+    await dialog.getByRole('radio', { name: 'Gramática' }).check()
+    await expect(preview).toHaveValue(/tres oraciones/)
+    expect(await preview.inputValue()).not.toMatch(/火|private|abc|127\.0\.0\.1/)
+    await expect(dialog.getByRole('button', { name: /Copiar enlace/ })).toHaveCount(0)
+    await dialog.getByRole('button', { name: 'Copiar mensaje', exact: true }).click()
+    expect(await page.evaluate(() => navigator.clipboard.readText())).toBe(await preview.inputValue())
+    await expect(dialog.getByRole('button', { name: /Claude|Gemini|ChatGPT/ })).toHaveCount(3)
+    expect(await opened()).toEqual([])
+    expect(await dialog.evaluate((el) => el.scrollWidth - el.clientWidth)).toBeLessThanOrEqual(1)
+    if (id === '电') {
+      await dialog.getByRole('button', { name: /ChatGPT/ }).click()
+      const [[url]] = await opened()
+      expect(new URL(url).searchParams.get('q')).toBe(await preview.inputValue())
+    }
+    await page.keyboard.press('Escape')
+    await expect(dialog).toBeHidden()
+  }
+  expect(external).toEqual([])
+})

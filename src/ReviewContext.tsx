@@ -44,15 +44,9 @@ function ContextLine({ id, revealed, example, renderGlyph }: Props & { example: 
 
 // Keep the word list out of both the initial page and the guided lessons.
 const DictionaryExample = lazy(async () => {
-  const { default: rows } = await import('./data/word-context.json')
-  const words = new Map(
-    rows.map(([id, simplified, traditional, pinyin, en]) => [
-      id,
-      { simplified, traditional, pinyin, en },
-    ]),
-  )
+  const { wordExample } = await import('./data/lessonContexts')
   function Word(props: Props) {
-    const example = words.get(props.id)
+    const example = wordExample(props.id)
     return example ? <ContextLine {...props} example={example} /> : null
   }
   return { default: Word }

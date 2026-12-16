@@ -62,11 +62,17 @@ test('production limits permissions, loads pinned first-party assets and keeps s
     expect(policy).toContain(directive)
   expect(policy).not.toContain('unsafe-')
   expect(await page.locator('meta[name=referrer]').getAttribute('content')).toBe('no-referrer')
-  const assets = await page.locator('script,link[rel=stylesheet]').evaluateAll((nodes) =>
-    nodes.map((node) => ({
-      path: node.getAttribute('src') ?? node.getAttribute('href'),
-      integrity: node.getAttribute('integrity'),
-    })),
+  // Inspect the served HTML before Vite adds preloads for lazy imports at runtime.
+  const assets = await page.evaluate(
+    (html) => {
+      const document = new DOMParser().parseFromString(html, 'text/html')
+      const nodes = document.querySelectorAll('script,link[rel=stylesheet],link[rel=modulepreload]')
+      return Array.from(nodes, (node) => ({
+        path: node.getAttribute('src') ?? node.getAttribute('href'),
+        integrity: node.getAttribute('integrity'),
+      }))
+    },
+    await response!.text(),
   )
   expect(assets.length).toBeGreaterThanOrEqual(2)
   for (const { path, integrity } of assets) {

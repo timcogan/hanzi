@@ -1,3 +1,5 @@
+import { lazy } from 'react'
+import { PromptDialog } from './PromptDialog'
 import { Check, ChevronLeft, Minus, Plus } from 'lucide-react'
 import { Link, useApp } from './context'
 import {
@@ -74,15 +76,25 @@ export function ReviewControl({ id, skill = 'recognition', tileGlyph, onRemove }
   )
 }
 
-export function LessonBackLink({ id }: { id: string }) {
+const LessonPrompt = lazy(() => import('./StoryForm').then((m) => ({ default: m.LessonPrompt })))
+
+export function LessonHeader({ id, form, readings }: { id: string; form: string; readings: string[] }) {
   const { t, local, path, reviewCard } = useApp()
   const fromReview = path === 'learn' && reviewCard === id
   const fromExplore = path === 'hanzi'
   return (
-    <Link className="link" to={fromReview ? '/review' : fromExplore ? '/hanzi' : pathUrl(id)}>
-      <ChevronLeft size={16} />
-      {fromReview ? local('Back to review', 'Volver al repaso') : t(fromExplore ? 'explore' : 'path')}
-    </Link>
+    <div className="between wrap lesson-header">
+      <Link className="link" to={fromReview ? '/review' : fromExplore ? '/hanzi' : pathUrl(id)}>
+        <ChevronLeft size={16} />
+        {fromReview ? local('Back to review', 'Volver al repaso') : t(fromExplore ? 'explore' : 'path')}
+      </Link>
+      <PromptDialog
+        button={local('Ask AI', 'Preguntar a la IA')}
+        title={local('Explore ', 'Explora ') + form}
+      >
+        <LessonPrompt id={id} form={form} readings={readings} />
+      </PromptDialog>
+    </div>
   )
 }
 
