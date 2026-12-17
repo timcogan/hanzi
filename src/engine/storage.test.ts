@@ -5,6 +5,7 @@ import { introductoryIds } from '../data/commonIds'
 import {
   activeCards,
   addSeconds,
+  completeCharacter,
   day,
   due,
   encounter,
@@ -231,7 +232,7 @@ test('save, reset and import support local recovery, even after a corrupt main w
   assert.throws(() => resetProgress(p))
 })
 
-test('new practice skips rated recognition, while the lesson path only skips viewed characters', () => {
+test('new practice skips rated recognition, while the lesson path only skips completed characters', () => {
   let p = newProgress()
   assert.deepEqual(nextCharacters(p, 6), [...'木火山水日月'])
   p = rate(p, '火', 'recognition', 'good', start)
@@ -244,7 +245,7 @@ test('new practice skips rated recognition, while the lesson path only skips vie
   assert.deepEqual(nextCharacters(p), ['木'])
   assert.deepEqual(nextUnpracticed(p), ['山'])
   p = viewLesson(p, '山', start)
-  assert.deepEqual(nextCharacters(p, 3), [...'木火水'])
+  assert.deepEqual(nextCharacters(p, 3), [...'木火山'])
   assert.deepEqual(nextUnpracticed(p), ['水'])
   assert.deepEqual(
     due(p, start + 600_000).map((c) => c.id),
@@ -252,10 +253,10 @@ test('new practice skips rated recognition, while the lesson path only skips vie
   )
 })
 
-test('the path continues into the dictionary and skips lessons viewed out of order', () => {
+test('the path continues into the dictionary and skips lessons completed out of order', () => {
   let p = newProgress()
-  for (const id of introductoryIds) p = viewLesson(p, id, start)
-  p = viewLesson(p, '了', start)
+  for (const id of introductoryIds) p = completeCharacter(p, id, start)
+  p = completeCharacter(p, '了', start)
   const next = nextCharacters(importProgress(exportProgress(p)), 3500)
   assert.equal(next.length, 3500 - introductoryIds.length - 1)
   assert.equal(new Set(next).size, next.length)

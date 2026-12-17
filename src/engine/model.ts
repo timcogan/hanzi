@@ -60,6 +60,7 @@ export interface Progress {
   cards: Record<string, Card>
   removedCharacters: string[]
   viewedCharacters: string[]
+  completedCharacters: string[]
   history: Review[]
   time: Record<string, number>
 }
@@ -78,6 +79,7 @@ export function newProgress(): Progress {
     cards: {},
     removedCharacters: [],
     viewedCharacters: [],
+    completedCharacters: [],
     history: [],
     time: {},
   }
@@ -165,10 +167,12 @@ export function viewLesson(p: Progress, id: string, at = Date.now()): Progress {
   return { ...seen, viewedCharacters: [...seen.viewedCharacters, id] }
 }
 
-// Done also selects the character for review without recording a practice attempt.
+// Only Done advances the path. Repeating it can restore a removed review.
 export function completeCharacter(p: Progress, id: string, at = Date.now()): Progress {
   if (!commonIds.has(id)) return p
-  return enqueue(viewLesson(p, id, at), id, 'recognition', at)
+  const updated = enqueue(viewLesson(p, id, at), id, 'recognition', at)
+  if (updated.completedCharacters.includes(id)) return updated
+  return { ...updated, completedCharacters: [...updated.completedCharacters, id] }
 }
 
 // Four choices correspond to SM-2 qualities 2, 3, 4 and 5. See docs/REVIEW.md.

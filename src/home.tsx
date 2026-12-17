@@ -72,7 +72,7 @@ export function CharacterCard({
           </div>
         </div>
         <Link className="btn" to={lessonUrl(id)}>
-          {han[id] ? t('start') : t('openCharacter')} <ArrowRight size={19} />
+          {t(learned ? 'resumeLesson' : han[id] ? 'start' : 'openCharacter')} <ArrowRight size={19} />
         </Link>
       </section>
     )

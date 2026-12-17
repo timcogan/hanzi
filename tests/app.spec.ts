@@ -3,7 +3,7 @@ import { createHash } from 'node:crypto'
 import { readFileSync } from 'node:fs'
 import { preview } from 'vite'
 import { introductoryIds } from '../src/data/commonIds'
-import { exportProgress, importProgress, newProgress, viewLesson } from '../src/engine'
+import { completeCharacter, exportProgress, importProgress, newProgress } from '../src/engine'
 import { art } from '../src/graph'
 import { AxeBuilder } from '@axe-core/playwright'
 
@@ -248,6 +248,8 @@ test('Learn shows the water illustration on both the banner and the 水 card', a
   await button(page, 'Done').click()
   await button(page, 'Done').click()
   await expect(page.locator('h1')).toContainText('山')
+  await button(page, 'Done').click()
+  await expect(page.locator('h1')).toContainText('水')
   await link(page, 'Learn').click()
 
   const banner = page.locator('.hero')
@@ -259,11 +261,11 @@ test('Learn shows the water illustration on both the banner and the 水 card', a
   await expect(water.locator('img')).toHaveAttribute('src', art('水')!)
 })
 
-test('after the introductory cards Learn picks up at the next unviewed dictionary character', async ({
+test('after the introductory cards Learn picks up at the first unfinished dictionary character', async ({
   page,
 }) => {
   let progress = newProgress()
-  for (const id of introductoryIds) progress = viewLesson(progress, id)
+  for (const id of introductoryIds) progress = completeCharacter(progress, id)
   await page.addInitScript((data) => {
     if (!localStorage.getItem('mandarin.progress.v1')) localStorage.setItem('mandarin.progress.v1', data)
   }, exportProgress(progress))
@@ -275,11 +277,14 @@ test('after the introductory cards Learn picks up at the next unviewed dictionar
   await link(page, 'Study character').click()
   await expect(page.locator('.dictionary-detail .brush')).toHaveText('的')
   await expect(link(page, 'Practice')).toHaveCount(0)
+  await page.goto('/')
+  await expect(page.locator('.hero .brush')).toHaveText('的')
+  await link(page, 'Continue lesson').click()
   await button(page, 'Done').click()
   await expect(page.locator('h1')).toContainText('Character 39')
   await page.goto('/')
-  await expect(page.locator('.hero .brush')).toHaveText('在')
-  await expect(page.locator('.hero .eyebrow')).toContainText('Character 40')
+  await expect(page.locator('.hero .brush')).toHaveText('了')
+  await expect(page.locator('.hero .eyebrow')).toContainText('Character 39')
   await expect(page.locator('.reading-summary strong')).toHaveText('39 / 3,500')
   await expect(page.locator('#path .tile').nth(7).locator('.state')).toBeVisible()
 })

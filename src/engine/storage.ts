@@ -68,15 +68,13 @@ function characterSet(list: string[]) {
 }
 
 function decode(json: string): Progress {
-  const p: Progress & { completedCharacters?: string[] } = JSON.parse(json)
+  const p: Progress = JSON.parse(json)
   check(p && typeof p === 'object' && !Array.isArray(p))
   if (!Object.hasOwn(p, 'removedCharacters')) p.removedCharacters = []
+  // A visit or review schedule alone cannot establish that the learner chose Done.
+  if (!Object.hasOwn(p, 'completedCharacters')) p.completedCharacters = []
   const legacy = !Object.hasOwn(p, 'viewedCharacters')
-  if (legacy) {
-    // Earlier v1 backups recorded Done, or predate both kinds of lesson tracking.
-    p.viewedCharacters = Object.hasOwn(p, 'completedCharacters') ? p.completedCharacters! : []
-    delete p.completedCharacters
-  }
+  if (legacy) p.viewedCharacters = p.completedCharacters
   fields(p, Object.keys(newProgress()))
   check(p.version === 1)
   validateSettings(p.settings)
@@ -91,6 +89,7 @@ function decode(json: string): Progress {
   check(p.cards && typeof p.cards === 'object' && !Array.isArray(p.cards))
   const removed = characterSet(p.removedCharacters)
   const views = characterSet(p.viewedCharacters)
+  const completed = characterSet(p.completedCharacters)
   const expected = new Map<string, Card>()
   for (const key of Object.keys(p.cards)) {
     const card = p.cards[key]
@@ -123,11 +122,12 @@ function decode(json: string): Progress {
     }
   }
 
-  // Old Done entries always scheduled recognition, even if later removed from review.
   for (const id of views) {
-    check(commonIds.has(id))
-    const card = expected.get(cardKey(id, 'recognition'))
-    check(card && (!legacy || card.due !== null))
+    check(commonIds.has(id) && expected.has(cardKey(id, 'recognition')))
+  }
+  // Done always schedules recognition, even if later removed from review.
+  for (const id of completed) {
+    check(views.has(id) && expected.get(cardKey(id, 'recognition'))?.due != null)
   }
   if (legacy) {
     // Queueing and rating can each create a card without opening the lesson.
